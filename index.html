@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>鼠人 Ratfolk：一个只有老鼠的世界</title>
+<meta name="description" content="一个只有老鼠的世界。偷、抢、打全凭你，可每只鼠都认得你、记得你干过什么。2027 年 3 月 11 日 Steam 抢先体验。">
+<meta property="og:title" content="鼠人 Ratfolk">
+<meta property="og:description" content="一个只有老鼠的世界。每只鼠都认得你、记得你干过什么。">
+<meta property="og:image" content="shots/s01.webp">
+<link rel="stylesheet" href="style.css">
+<style>
+.hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:#fff;background:var(--night) center/cover no-repeat;background-image:url(shots/s01.webp)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,8,.05) 30%,rgba(15,12,8,.82) 100%),linear-gradient(90deg,rgba(15,12,8,.55),transparent 65%)}
+.hero .wrap{position:relative;width:100%;padding-block:0 56px}
+.hero h1{font-family:var(--f-head);font-weight:900;font-size:clamp(3.4rem,11vw,7rem);line-height:1;margin:0;letter-spacing:.06em;text-shadow:0 3px 18px rgba(0,0,0,.45)}
+.hero h1 span{display:block;font-family:var(--f-body);font-size:clamp(.8rem,2vw,1rem);letter-spacing:.6em;font-weight:500;margin-top:12px;opacity:.85}
+.hero p.lede{font-size:clamp(1.05rem,2.4vw,1.3rem);max-width:30em;margin:22px 0 26px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero .steam{margin-top:18px;font-size:.95rem;opacity:.92}
+.hero .steam b{color:#ffd9c7}
+section.blk{padding:64px 0 8px}
+section.blk h2{font-family:var(--f-head);font-weight:900;font-size:clamp(1.6rem,4vw,2.2rem);margin:0 0 6px;letter-spacing:.04em}
+section.blk .sub{color:var(--muted);margin:0 0 26px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px 34px}
+.feat h3{font-family:var(--f-head);font-size:1.2rem;margin:0 0 6px;padding-left:12px;border-left:4px solid var(--accent)}
+.feat p{margin:0;color:var(--ink)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.gal figure{margin:0;cursor:zoom-in}
+.gal img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;background:var(--line)}
+.gal figcaption{font-size:.85rem;color:var(--muted);margin-top:4px}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card h3{margin:0 0 4px;font-size:1.25rem}
+.card .meta{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+.card .alt{display:block;margin-top:10px;font-size:.92rem}
+.card ol{margin:14px 0 0;padding-left:1.3em;font-size:.92rem;color:var(--muted)}
+.card code{font-size:.85em;background:var(--bg);padding:1px 5px;border-radius:4px;word-break:break-all}
+.note{background:var(--accent-soft);border-radius:10px;padding:14px 18px;margin-top:18px;font-size:.95rem}
+.wikibox{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px}
+.wikibox p{margin:0;max-width:40em}
+@media (max-width:620px){.sitebar nav a.hide-s{display:none}.hero .wrap{padding-bottom:36px}}
+</style>
+
+<header class="sitebar"><div class="wrap">
+  <a class="logo" href="./">鼠人<small>RATFOLK</small></a>
+  <nav><a href="#about" class="hide-s">介绍</a><a href="#shots" class="hide-s">截图</a><a href="#download">下载</a><a href="wiki.html">百科</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>鼠人<span>RATFOLK</span></h1>
+  <p class="lede">一个只有老鼠的世界。偷、抢、打全凭你，可每只鼠都认得你、记得你干过什么。</p>
+  <div class="row">
+    <a class="btn" href="#download">免费下载 <small>完整版（开发中）</small></a>
+    <a class="btn ghost" href="wiki.html">翻翻百科</a>
+  </div>
+  <div class="steam"><b>2027 年 3 月 11 日</b> 登陆 Steam 抢先体验 · 国区 20 元 / 4.99 美元</div>
+</div></div>
+
+<main class="wrap">
+<section class="blk" id="about">
+  <h2>这是个什么游戏</h2>
+  <p class="sub">3D 沙盒，单人。你亲手操控一只鼠，在一个会自己过日子的鼠镇里活下去，或者把它搅得天翻地覆。</p>
+  <div class="feats">
+    <div class="feat"><h3>打砸抢，没人拦你</h3><p>想偷就偷，想抢就抢，想打谁就打谁，放把火也行。但地上会留下痕迹，你身上沾的东西会成为别人认出你的证据。</p></div>
+    <div class="feat"><h3>每只鼠都是活的</h3><p>村里每只鼠长相都不一样，有自己的性子和日子。它们聊天、交朋友、谈恋爱、托你办事，记得你帮过谁、害过谁。你干的坏事，它们也一样会干。</p></div>
+    <div class="feat"><h3>被看见才算犯事</h3><p>没人看见，就没人知道。被看见了，卫兵会来抓你，关进牢里，押到宝座前过堂，判你罚钱、关笼、挨板子、上枷示众。</p></div>
+    <div class="feat"><h3>从野人到中世纪</h3><p>世界从野人时代开始一代代往前走。房子一块块砌，镇子自己长大、修墙、挖护城河。手艺长在每只鼠身上，师傅死了没传下去就失传。</p></div>
+    <div class="feat"><h3>当上领主</h3><p>拉小弟、拉帮派，当领主的路不止一条。坐上宝座，城堡归你摆，税归你收，规矩归你定。</p></div>
+    <div class="feat"><h3>命只有一条</h3><p>捏好脸、选好出身就开局。你死了，换成你的孩子接着活；没有后代，这个世界就没了，写成一本史册。</p></div>
+  </div>
+</section>
+
+<section class="blk" id="shots">
+  <h2>截图</h2>
+  <p class="sub">都是游戏里直接截的，点开看大图。</p>
+  <div class="gal" id="gal"></div>
+</section>
+
+<section class="blk" id="download">
+  <h2>下载</h2>
+  <p class="sub">完整版（开发中），2026-12-06 打包，免费。还在开发中，会有 bug。</p>
+  <div class="dl" id="dl"></div>
+  <div class="note">下载慢？每个按钮下面有网盘备用链接（如果有）。存档在你自己电脑上，换新版能接着玩，偶尔新版读不了老档就开新世界。</div>
+</section>
+
+<section class="blk" id="wiki">
+  <div class="wikibox">
+    <div><h2>鼠人百科</h2><p>游戏里能干的事、按什么键、去哪找什么，都在这里，能搜。</p></div>
+    <a class="btn" href="wiki.html">打开百科</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">鼠人 Ratfolk · 独立开发中 · 页面更新于 2026-12-07</div></footer>
+<div id="big"><img alt=""><p></p></div>
+
+<script>
+const SHOTS = [{"src": "shots/s01.webp", "thumb": "shots/s01-s.webp", "cap": "跟在自己肩后，走在镇上"}, {"src": "shots/s02.webp", "thumb": "shots/s02-s.webp", "cap": "镇子和城堡是一块块砌起来的"}, {"src": "shots/s03.webp", "thumb": "shots/s03-s.webp", "cap": "夜里，有人的屋子烧起来了"}, {"src": "shots/s04.webp", "thumb": "shots/s04-s.webp", "cap": "被抓住的下场：上枷示众"}, {"src": "shots/s05.webp", "thumb": "shots/s05-s.webp", "cap": "押到宝座前，领主亲自审"}, {"src": "shots/s06.webp", "thumb": "shots/s06-s.webp", "cap": "每只鼠都认得你，记得你干过什么"}, {"src": "shots/s07.webp", "thumb": "shots/s07-s.webp", "cap": "关一晚，明早过堂"}, {"src": "shots/s08.webp", "thumb": "shots/s08-s.webp", "cap": "镇子会自己长大"}], DL = {"win": {"label": "Windows 版", "size": "约 140 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Windows.zip", "pan": ""}, "mac": {"label": "Mac 版", "size": "约 200 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Mac.zip", "pan": ""}};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("gal").innerHTML = SHOTS.map((s,i) => `<figure data-i="${i}"><img loading="lazy" src="${s.thumb}" alt="${esc(s.cap)}"><figcaption>${esc(s.cap)}</figcaption></figure>`).join("");
+$("gal").addEventListener("click", e => { const f = e.target.closest("figure"); if(!f) return; const s = SHOTS[f.dataset.i];
+  $("big").querySelector("img").src = s.src; $("big").querySelector("p").textContent = s.cap; $("big").style.display = "flex"; });
+$("big").addEventListener("click", () => $("big").style.display = "none");
+const HOW = {
+  win: `<ol><li>解压整个文件夹（别只拿出 exe），双击 <b>Ratfolk.exe</b>。</li><li>弹出“Windows 已保护你的电脑”：点“更多信息”，再点“仍要运行”。</li></ol>`,
+  mac: `<ol><li>解压后把“鼠人”拖进“应用程序”。</li><li>macOS 15 及以后：先双击一次，被拦后去“系统设置 → 隐私与安全性”，拉到最底下点“仍要打开”。</li><li>macOS 14 及以前：在“鼠人”上点右键 → 打开 → 打开。</li><li>还不行：打开“终端”，粘贴 <code>xattr -cr /Applications/鼠人.app</code> 回车，再双击。</li></ol>`
+};
+$("dl").innerHTML = Object.entries(DL).map(([k,d]) => `<div class="card"><h3>${esc(d.label)}</h3><div class="meta">${esc(d.size)} · zip</div>
+  <a class="btn" href="${esc(d.url)}">下载 ${esc(d.label)}</a>
+  ${d.pan ? `<a class="alt" href="${esc(d.pan)}" target="_blank" rel="noopener">网盘备用下载</a>` : ""}
+  ${HOW[k] || ""}</div>`).join("");
+</script>
+</html>

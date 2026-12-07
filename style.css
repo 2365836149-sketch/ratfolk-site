@@ -1,0 +1,32 @@
+/* 鼠人官网：像一本村志。纸色底、墨色字、铁锈红点缀；不连外网字体（国内打不开 Google Fonts）。 */
+:root{
+  --bg:#f2efe7; --paper:#fbf9f3; --ink:#23211c; --muted:#6b665b; --line:#dcd6c8;
+  --accent:#9a3b24; --accent-ink:#fff7f0; --accent-soft:#f1dfd6; --kbd:#fff;
+  --night:#17150f;
+  --f-head:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  --f-body:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#1b1a16; --paper:#24221d; --ink:#ebe6da; --muted:#a39d90; --line:#3a372f;
+  --accent:#e08a6c; --accent-ink:#1b1a16; --accent-soft:#3d2820; --kbd:#2f2c26; color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+.sitebar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.sitebar .wrap{display:flex;align-items:center;gap:18px;height:52px}
+.sitebar .logo{font-family:var(--f-head);font-weight:900;font-size:1.25rem;color:var(--ink);text-decoration:none;letter-spacing:.08em;margin-right:auto}
+.sitebar .logo small{font-family:var(--f-body);font-weight:500;font-size:.7rem;color:var(--muted);letter-spacing:.2em;margin-left:6px}
+.sitebar nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
+.sitebar nav a:hover,.sitebar nav a.on{color:var(--ink)}
+.sitebar nav{display:flex;gap:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:8px;background:var(--accent);color:var(--accent-ink);border:2px solid var(--accent);cursor:pointer;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn small{font-weight:400;opacity:.8;font-size:.8rem}
+kbd{font-family:ui-monospace,Menlo,monospace;font-size:.82em;background:var(--kbd);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;margin:0 1px;color:var(--ink)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padding:24px 0 40px;margin-top:40px}
+#big{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:30;cursor:zoom-out;padding:12px}
+#big img{max-width:96vw;max-height:86vh;border-radius:6px}
+#big p{color:#ddd;margin:10px 0 0}
