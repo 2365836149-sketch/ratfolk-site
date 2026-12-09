@@ -26,7 +26,7 @@ section.blk .sub{color:var(--muted);margin:0 0 26px}
 .gal figure{margin:0;cursor:zoom-in}
 .gal img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;background:var(--line)}
 .gal figcaption{font-size:.85rem;color:var(--muted);margin-top:4px}
-.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px}
 .card h3{margin:0 0 4px;font-size:1.25rem}
 .card .meta{color:var(--muted);font-size:.9rem;margin-bottom:14px}
@@ -88,11 +88,11 @@ section.blk .sub{color:var(--muted);margin:0 0 26px}
 </section>
 </main>
 
-<footer><div class="wrap">鼠人 Ratfolk · 独立开发中 · 页面更新于 2026-12-07</div></footer>
+<footer><div class="wrap">鼠人 Ratfolk · 独立开发中 · 页面更新于 2026-12-09</div></footer>
 <div id="big"><img alt=""><p></p></div>
 
 <script>
-const SHOTS = [{"src": "shots/s01.webp", "thumb": "shots/s01-s.webp", "cap": "跟在自己肩后，走在镇上"}, {"src": "shots/s02.webp", "thumb": "shots/s02-s.webp", "cap": "镇子和城堡是一块块砌起来的"}, {"src": "shots/s03.webp", "thumb": "shots/s03-s.webp", "cap": "夜里，有人的屋子烧起来了"}, {"src": "shots/s04.webp", "thumb": "shots/s04-s.webp", "cap": "被抓住的下场：上枷示众"}, {"src": "shots/s05.webp", "thumb": "shots/s05-s.webp", "cap": "押到宝座前，领主亲自审"}, {"src": "shots/s06.webp", "thumb": "shots/s06-s.webp", "cap": "每只鼠都认得你，记得你干过什么"}, {"src": "shots/s07.webp", "thumb": "shots/s07-s.webp", "cap": "关一晚，明早过堂"}, {"src": "shots/s08.webp", "thumb": "shots/s08-s.webp", "cap": "镇子会自己长大"}], DL = {"win": {"label": "Windows 版", "size": "约 140 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Windows.zip", "pan": ""}, "mac": {"label": "Mac 版", "size": "约 200 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Mac.zip", "pan": ""}};
+const SHOTS = [{"src": "shots/s01.webp", "thumb": "shots/s01-s.webp", "cap": "跟在自己肩后，走在镇上"}, {"src": "shots/s02.webp", "thumb": "shots/s02-s.webp", "cap": "镇子和城堡是一块块砌起来的"}, {"src": "shots/s03.webp", "thumb": "shots/s03-s.webp", "cap": "夜里，有人的屋子烧起来了"}, {"src": "shots/s04.webp", "thumb": "shots/s04-s.webp", "cap": "被抓住的下场：上枷示众"}, {"src": "shots/s05.webp", "thumb": "shots/s05-s.webp", "cap": "押到宝座前，领主亲自审"}, {"src": "shots/s06.webp", "thumb": "shots/s06-s.webp", "cap": "每只鼠都认得你，记得你干过什么"}, {"src": "shots/s07.webp", "thumb": "shots/s07-s.webp", "cap": "关一晚，明早过堂"}, {"src": "shots/s08.webp", "thumb": "shots/s08-s.webp", "cap": "镇子会自己长大"}], DL = {"win": {"label": "Windows 版", "size": "约 150 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Windows.zip", "pan": ""}, "mac": {"label": "Mac 版", "size": "约 200 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Mac.zip", "pan": ""}, "linux": {"label": "Linux 版", "size": "约 150 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Linux.zip", "pan": ""}};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 $("gal").innerHTML = SHOTS.map((s,i) => `<figure data-i="${i}"><img loading="lazy" src="${s.thumb}" alt="${esc(s.cap)}"><figcaption>${esc(s.cap)}</figcaption></figure>`).join("");
@@ -101,7 +101,8 @@ $("gal").addEventListener("click", e => { const f = e.target.closest("figure"); 
 $("big").addEventListener("click", () => $("big").style.display = "none");
 const HOW = {
   win: `<ol><li>解压整个文件夹（别只拿出 exe），双击 <b>Ratfolk.exe</b>。</li><li>弹出“Windows 已保护你的电脑”：点“更多信息”，再点“仍要运行”。</li></ol>`,
-  mac: `<ol><li>解压后把“鼠人”拖进“应用程序”。</li><li>macOS 15 及以后：先双击一次，被拦后去“系统设置 → 隐私与安全性”，拉到最底下点“仍要打开”。</li><li>macOS 14 及以前：在“鼠人”上点右键 → 打开 → 打开。</li><li>还不行：打开“终端”，粘贴 <code>xattr -cr /Applications/鼠人.app</code> 回车，再双击。</li></ol>`
+  mac: `<ol><li>解压后把“鼠人”拖进“应用程序”。</li><li>macOS 15 及以后：先双击一次，被拦后去“系统设置 → 隐私与安全性”，拉到最底下点“仍要打开”。</li><li>macOS 14 及以前：在“鼠人”上点右键 → 打开 → 打开。</li><li>还不行：打开“终端”，粘贴 <code>xattr -cr /Applications/鼠人.app</code> 回车，再双击。</li><li>为什么会拦：游戏还没花钱做苹果签名，系统认不出开发者，不是病毒。</li></ol>`,
+  linux: `<ol><li>解压，终端里进到文件夹，运行 <code>chmod +x Ratfolk.x86_64 && ./Ratfolk.x86_64</code>。</li><li>要显卡支持 Vulkan。</li></ol>`
 };
 $("dl").innerHTML = Object.entries(DL).map(([k,d]) => `<div class="card"><h3>${esc(d.label)}</h3><div class="meta">${esc(d.size)} · zip</div>
   <a class="btn" href="${esc(d.url)}">下载 ${esc(d.label)}</a>
