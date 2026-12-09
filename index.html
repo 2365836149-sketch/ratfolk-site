@@ -75,7 +75,7 @@ section.blk .sub{color:var(--muted);margin:0 0 26px}
 
 <section class="blk" id="download">
   <h2>下载</h2>
-  <p class="sub">完整版（开发中），2026-12-06 打包，免费。还在开发中，会有 bug。</p>
+  <p class="sub">完整版（开发中），2026-12-09 打包，免费。还在开发中，会有 bug。</p>
   <div class="dl" id="dl"></div>
   <div class="note">下载慢？每个按钮下面有网盘备用链接（如果有）。存档在你自己电脑上，换新版能接着玩，偶尔新版读不了老档就开新世界。</div>
 </section>
@@ -92,7 +92,7 @@ section.blk .sub{color:var(--muted);margin:0 0 26px}
 <div id="big"><img alt=""><p></p></div>
 
 <script>
-const SHOTS = [{"src": "shots/s01.webp", "thumb": "shots/s01-s.webp", "cap": "跟在自己肩后，走在镇上"}, {"src": "shots/s02.webp", "thumb": "shots/s02-s.webp", "cap": "镇子和城堡是一块块砌起来的"}, {"src": "shots/s03.webp", "thumb": "shots/s03-s.webp", "cap": "夜里，有人的屋子烧起来了"}, {"src": "shots/s04.webp", "thumb": "shots/s04-s.webp", "cap": "被抓住的下场：上枷示众"}, {"src": "shots/s05.webp", "thumb": "shots/s05-s.webp", "cap": "押到宝座前，领主亲自审"}, {"src": "shots/s06.webp", "thumb": "shots/s06-s.webp", "cap": "每只鼠都认得你，记得你干过什么"}, {"src": "shots/s07.webp", "thumb": "shots/s07-s.webp", "cap": "关一晚，明早过堂"}, {"src": "shots/s08.webp", "thumb": "shots/s08-s.webp", "cap": "镇子会自己长大"}], DL = {"win": {"label": "Windows 版", "size": "约 150 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Windows.zip", "pan": ""}, "mac": {"label": "Mac 版", "size": "约 200 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Mac.zip", "pan": ""}, "linux": {"label": "Linux 版", "size": "约 150 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Linux.zip", "pan": ""}};
+const SHOTS = [{"src": "shots/s01.webp", "thumb": "shots/s01-s.webp", "cap": "跟在自己肩后，走在镇上"}, {"src": "shots/s02.webp", "thumb": "shots/s02-s.webp", "cap": "镇子和城堡是一块块砌起来的"}, {"src": "shots/s03.webp", "thumb": "shots/s03-s.webp", "cap": "夜里，有人的屋子烧起来了"}, {"src": "shots/s04.webp", "thumb": "shots/s04-s.webp", "cap": "被抓住的下场：上枷示众"}, {"src": "shots/s05.webp", "thumb": "shots/s05-s.webp", "cap": "押到宝座前，领主亲自审"}, {"src": "shots/s06.webp", "thumb": "shots/s06-s.webp", "cap": "每只鼠都认得你，记得你干过什么"}, {"src": "shots/s07.webp", "thumb": "shots/s07-s.webp", "cap": "关一晚，明早过堂"}, {"src": "shots/s08.webp", "thumb": "shots/s08-s.webp", "cap": "镇子会自己长大"}], DL = {"win": {"label": "Windows 版", "size": "约 160 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Windows.zip", "pan": ""}, "mac": {"label": "Mac 版", "size": "约 220 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Mac.zip", "pan": ""}, "linux": {"label": "Linux 版", "size": "约 150 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Linux.zip", "pan": ""}};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 $("gal").innerHTML = SHOTS.map((s,i) => `<figure data-i="${i}"><img loading="lazy" src="${s.thumb}" alt="${esc(s.cap)}"><figcaption>${esc(s.cap)}</figcaption></figure>`).join("");
