@@ -36,12 +36,23 @@ section.blk .sub{color:var(--muted);margin:0 0 26px}
 .note{background:var(--accent-soft);border-radius:10px;padding:14px 18px;margin-top:18px;font-size:.95rem}
 .wikibox{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px}
 .wikibox p{margin:0;max-width:40em}
+.news{display:grid;gap:18px}
+.post{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.post h3{font-family:var(--f-head);font-size:1.3rem;margin:0 0 2px}
+.post time{color:var(--muted);font-size:.9rem}
+.post ul{margin:14px 0 0;padding-left:1.2em}
+.post li{margin:8px 0}
+.post li b{color:var(--accent)}
+details.post summary{cursor:pointer;list-style:none}
+details.post summary::-webkit-details-marker{display:none}
+details.post summary h3::after{content:"  展开";font-size:.85rem;color:var(--muted);font-family:var(--f-body)}
+details.post[open] summary h3::after{content:""}
 @media (max-width:620px){.sitebar nav a.hide-s{display:none}.hero .wrap{padding-bottom:36px}}
 </style>
 
 <header class="sitebar"><div class="wrap">
   <a class="logo" href="./">鼠人<small>RATFOLK</small></a>
-  <nav><a href="#about" class="hide-s">介绍</a><a href="#shots" class="hide-s">截图</a><a href="#download">下载</a><a href="wiki.html">百科</a></nav>
+  <nav><a href="#about" class="hide-s">介绍</a><a href="#news">公告</a><a href="#shots" class="hide-s">截图</a><a href="#download">下载</a><a href="wiki.html">百科</a></nav>
 </div></header>
 
 <div class="hero"><div class="wrap">
@@ -67,6 +78,12 @@ section.blk .sub{color:var(--muted);margin:0 0 26px}
   </div>
 </section>
 
+<section class="blk" id="news">
+  <h2>更新公告</h2>
+  <p class="sub">每次出新包写在这里，最新的在最上面。</p>
+  <div class="news" id="newslist"></div>
+</section>
+
 <section class="blk" id="shots">
   <h2>截图</h2>
   <p class="sub">都是游戏里直接截的，点开看大图。</p>
@@ -75,7 +92,7 @@ section.blk .sub{color:var(--muted);margin:0 0 26px}
 
 <section class="blk" id="download">
   <h2>下载</h2>
-  <p class="sub">完整版（开发中），2026-12-16 打包，免费。还在开发中，会有 bug。</p>
+  <p class="sub">完整版（开发中），2026-12-21 打包，免费。还在开发中，会有 bug。</p>
   <div class="dl" id="dl"></div>
   <h3 style="margin:40px 0 6px;font-size:1.4rem">试玩版</h3>
   <p class="sub">只开中世纪开局，能玩 7 天，过完第 7 天弹收场画面。想先看看合不合口味就下这个。</p>
@@ -91,11 +108,11 @@ section.blk .sub{color:var(--muted);margin:0 0 26px}
 </section>
 </main>
 
-<footer><div class="wrap">鼠人 Ratfolk · 独立开发中 · 页面更新于 2026-12-16</div></footer>
+<footer><div class="wrap">鼠人 Ratfolk · 独立开发中 · 页面更新于 2026-12-21</div></footer>
 <div id="big"><img alt=""><p></p></div>
 
 <script>
-const SHOTS = [{"src": "shots/s01.webp", "thumb": "shots/s01-s.webp", "cap": "跟在自己肩后，走在镇上"}, {"src": "shots/s02.webp", "thumb": "shots/s02-s.webp", "cap": "每只鼠长相、穿戴都不一样"}, {"src": "shots/s03.webp", "thumb": "shots/s03-s.webp", "cap": "镇子和城堡是一块块砌起来的"}, {"src": "shots/s04.webp", "thumb": "shots/s04-s.webp", "cap": "夜里，有人的屋子烧起来了"}, {"src": "shots/s05.webp", "thumb": "shots/s05-s.webp", "cap": "被抓住的下场：上枷示众"}, {"src": "shots/s06.webp", "thumb": "shots/s06-s.webp", "cap": "犯了事：按在长凳上挨板子"}, {"src": "shots/s07.webp", "thumb": "shots/s07-s.webp", "cap": "押到宝座前，领主亲自审"}, {"src": "shots/s08.webp", "thumb": "shots/s08-s.webp", "cap": "每只鼠都认得你，记得你干过什么"}, {"src": "shots/s09.webp", "thumb": "shots/s09-s.webp", "cap": "关一晚，明早过堂"}, {"src": "shots/s10.webp", "thumb": "shots/s10-s.webp", "cap": "屋子能进，家具都有用处"}, {"src": "shots/s11.webp", "thumb": "shots/s11-s.webp", "cap": "镇子会自己长大"}], DL = {"win": {"label": "Windows 版", "size": "约 180 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Windows.zip", "pan": ""}, "mac": {"label": "Mac 版", "size": "约 240 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Mac.zip", "pan": ""}, "linux": {"label": "Linux 版", "size": "约 170 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Linux.zip", "pan": ""}}, DLD = {"win": {"label": "Windows 试玩版", "size": "约 180 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Demo-Windows.zip", "pan": ""}, "mac": {"label": "Mac 试玩版", "size": "约 240 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Demo-Mac.zip", "pan": ""}, "linux": {"label": "Linux 试玩版", "size": "约 170 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Demo-Linux.zip", "pan": ""}};
+const SHOTS = [{"src": "shots/s01.webp", "thumb": "shots/s01-s.webp", "cap": "跟在自己肩后，走在镇上"}, {"src": "shots/s02.webp", "thumb": "shots/s02-s.webp", "cap": "每只鼠长相、穿戴都不一样"}, {"src": "shots/s03.webp", "thumb": "shots/s03-s.webp", "cap": "镇子和城堡是一块块砌起来的"}, {"src": "shots/s04.webp", "thumb": "shots/s04-s.webp", "cap": "夜里，有人的屋子烧起来了"}, {"src": "shots/s05.webp", "thumb": "shots/s05-s.webp", "cap": "被抓住的下场：上枷示众"}, {"src": "shots/s06.webp", "thumb": "shots/s06-s.webp", "cap": "犯了事：按在长凳上挨板子"}, {"src": "shots/s07.webp", "thumb": "shots/s07-s.webp", "cap": "押到宝座前，领主亲自审"}, {"src": "shots/s08.webp", "thumb": "shots/s08-s.webp", "cap": "每只鼠都认得你，记得你干过什么"}, {"src": "shots/s09.webp", "thumb": "shots/s09-s.webp", "cap": "关一晚，明早过堂"}, {"src": "shots/s10.webp", "thumb": "shots/s10-s.webp", "cap": "屋子能进，家具都有用处"}, {"src": "shots/s11.webp", "thumb": "shots/s11-s.webp", "cap": "镇子会自己长大"}], DL = {"win": {"label": "Windows 版", "size": "约 190 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Windows.zip", "pan": ""}, "mac": {"label": "Mac 版", "size": "约 250 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Mac.zip", "pan": ""}, "linux": {"label": "Linux 版", "size": "约 180 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Linux.zip", "pan": ""}}, DLD = {"win": {"label": "Windows 试玩版", "size": "约 190 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Demo-Windows.zip", "pan": ""}, "mac": {"label": "Mac 试玩版", "size": "约 250 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Demo-Mac.zip", "pan": ""}, "linux": {"label": "Linux 试玩版", "size": "约 180 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Demo-Linux.zip", "pan": ""}}, NEWS = [{"date": "2026-12-21", "title": "钱、血脉、作息", "items": [["钱有用了", "卫兵收的人头税、地租、集市摊位费都进城堡里的公家钱库，公家拿它给干活的鼠发工钱、给卫兵发饷。钱库被偷空，公家作坊停工，卫兵也领不到饷。交不上税一家人凑钱还，欠多了要卖身给领主。"], ["自己做买卖", "谁家有余粮余货都能背去集市占个空摊摆卖，也能直接上门谈买卖。新的交易面板一单里能同时买和卖，找多少钱、包里还剩几格都替你算好。粮便宜时公家收，粮贵了公家放。"], ["种领主的地", "中世纪镇边有三片大田，领主按每家几张嘴分长条地，割了麦要交租。割完的地上能拾穗，没地没钱的鼠也有口饭吃。"], ["血脉", "长相、个头、力气、寿命、性子都是爹给一份、娘给一份，同一窝兄弟姐妹长得不一样，爷爷奶奶的样子会隔代冒出来。力气大的手就笨，没有样样都强的鼠。挑对象也会看长相合不合自己的口味。"], ["一辈子四段", "幼年、青年、壮年、老年。老了才开始掉体质，跑得慢、力气小，一般活四十多天。天生长寿的鼠小时候长得也慢。"], ["作息和体力", "不再到点就睡。醒得越久、活越重就越困，每只鼠还有自己的生物钟，有早睡的也有夜猫子。手上的活先干完这一趟再睡；困了走得慢、手上没劲，熬到底会当场倒地睡着。左上角“精神”条看自己困不困。"], ["还有", "界面按时代换样子、不再挡画面；新手提示补了几条；同一条道走多了会踩出路；屋后能加盖一间。"]]}, {"date": "2026-12-16", "title": "出了试玩版", "items": [["试玩版", "只开中世纪开局，能玩 7 天，想先看看合不合口味就下这个。"], ["换镜头更顺", "看过场、镜头跟去看别的鼠、换成后代时，镜头都慢慢滑过去，不再一下跳。"]]}];
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 $("gal").innerHTML = SHOTS.map((s,i) => `<figure data-i="${i}"><img loading="lazy" src="${s.thumb}" alt="${esc(s.cap)}"><figcaption>${esc(s.cap)}</figcaption></figure>`).join("");
@@ -111,6 +128,12 @@ const card = ([k,d]) => `<div class="card"><h3>${esc(d.label)}</h3><div class="m
   <a class="btn" href="${esc(d.url)}">下载 ${esc(d.label)}</a>
   ${d.pan ? `<a class="alt" href="${esc(d.pan)}" target="_blank" rel="noopener">网盘备用下载</a>` : ""}
   ${HOW[k] || ""}</div>`;
+const post = (p, i) => {
+  const head = `<h3>${esc(p.date)} 更新：${esc(p.title)}</h3>`;
+  const body = `<ul>${p.items.map(([h,t]) => `<li><b>${esc(h)}</b>　${esc(t)}</li>`).join("")}</ul>`;
+  return i === 0 ? `<article class="post">${head}${body}</article>` : `<details class="post"><summary>${head}</summary>${body}</details>`;
+};
+$("newslist").innerHTML = NEWS.map(post).join("");
 $("dl-demo").innerHTML = Object.entries(DLD).map(card).join("");
 $("dl").innerHTML = Object.entries(DL).map(([k,d]) => `<div class="card"><h3>${esc(d.label)}</h3><div class="meta">${esc(d.size)} · zip</div>
   <a class="btn" href="${esc(d.url)}">下载 ${esc(d.label)}</a>
