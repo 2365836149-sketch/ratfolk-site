@@ -4,21 +4,61 @@
 <meta name="claude:search" content="沙盒游戏《鼠人》的带图百科：按分类翻条目，每页右边有信息框和图片，写着能干什么、按什么键、东西用什么料做。能搜，条目之间互相能点。灰褐色底，像游戏维基、灰机 wiki 或 Fandom。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="鼠人游戏百科：能干的事、按键、去哪找什么、东西怎么做。">
-<link rel="stylesheet" href="style.css">
+<style>
+/* 鼠人官网和百科共用。字体和配色照《鼠人素材总清单》：站酷小薇体标题，灰褐底、深褐栏、暗红。字体裁成子集自己带，不连外网。 */
+@font-face{font-family:"XiaoWei";src:url(font/xiaowei.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--bg:#998f7f;--ink:#15100c;--dim:#2f2720;--line:#7f7566;--field:#aaa090;--rule:#15100c;
+--deep:#1d1511;--deep2:#2a201a;--cream:#f0e7d9;--cream2:#d8ccba;--red:#b3261a;--redt:#7d1309;--pic:#998f7f;
+--head:"XiaoWei","Songti SC","STSong","Noto Serif CJK SC",serif;--body:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",system-ui,sans-serif}
+/* 暗色两处写一样的：跟系统走、手动选。不用 light-dark()，老手机和微信、抖音里的浏览器不认 */
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1d1814;--ink:#f0e7d9;--dim:#b9ad9c;--line:#3d342c;--field:#2a231d;--rule:#8d8071;--redt:#ff9a86}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1d1814;--ink:#f0e7d9;--dim:#b9ad9c;--line:#3d342c;--field:#2a231d;--rule:#8d8071;--redt:#ff9a86}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--body);overflow-x:hidden;overflow-x:clip}
+h1,h2,h3.x{font-family:var(--head);font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.in{max-width:1240px;margin:auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.site{position:sticky;top:0;z-index:20;background:var(--deep);color:var(--cream)}
+.site .in{display:flex;align-items:center;gap:8px 20px;min-height:60px}
+.logo{font:400 30px/1 var(--head);text-decoration:none;margin-inline-end:auto;padding:8px 0}
+.site nav{display:flex;gap:2px}
+.site nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:var(--cream2);border-radius:4px}
+.site nav a:hover{color:var(--cream);background:#ffffff14}.site nav a.on{color:var(--cream);box-shadow:inset 0 -3px var(--red);border-radius:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:4px;border:1.5px solid var(--red);background:var(--red);color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{background:#96190f;border-color:#96190f}
+.btn.line{background:none;border-color:currentColor;color:inherit}.btn.line:hover{background:#15100c1f}
+.pic{background:var(--pic);border-radius:4px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+kbd{font:600 .86em/1.4 var(--body);display:inline-block;min-width:1.7em;text-align:center;padding:0 .4em;margin:0 1px;border-radius:4px;background:var(--deep);color:var(--cream)}
+footer{background:var(--deep);color:var(--cream2);padding:26px 0 calc(30px + env(safe-area-inset-bottom));font-size:14px}
+footer .in{display:flex;gap:6px 22px;flex-wrap:wrap}
+dialog.big{border:0;padding:0;background:none;color:var(--cream);max-width:96vw;max-height:96vh;max-height:96dvh;margin:auto}
+dialog.big::backdrop{background:#0d0906e6}
+dialog.big img{max-width:96vw;max-height:84vh;max-height:84dvh;margin:auto;border-radius:4px}
+dialog.big p{margin:10px 0 0;text-align:center}
+dialog.big button{display:block;margin:8px auto 0;min-height:44px;padding:0 22px;border:1.5px solid #8d8071;border-radius:4px;background:none;color:inherit}
+@media(max-width:620px){.site nav a{padding:0 8px;font-size:15px}.logo{font-size:26px}.site .in{gap:6px}.hs{display:none!important}}
+@media(max-height:480px){.site{position:static}html{scroll-padding-top:12px}}
+</style>
 <style>
 .mast{padding:22px 0 0}
 .mast .in{display:grid;grid-template-columns:auto minmax(240px,460px);justify-content:space-between;gap:12px 40px;align-items:center}
 .mast a.t{font:400 clamp(34px,5vw,50px)/1 var(--head);text-decoration:none}
 .find{position:relative}
 #q{width:100%;height:48px;padding:0 14px;border:1.5px solid var(--ink);border-radius:4px;background:var(--field)}#q::placeholder{color:var(--dim);opacity:1}
-#sug{position:absolute;inset:52px 0 auto;z-index:15;background:var(--deep);color:var(--cream);border-radius:4px;overflow:hidden;box-shadow:0 10px 30px #0006}
+#sug{position:absolute;top:52px;left:0;right:0;z-index:15;background:var(--deep);color:var(--cream);border-radius:4px;overflow:hidden;box-shadow:0 10px 30px #0006}
 #sug a{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:6px 12px 6px 6px;text-decoration:none}#sug a:hover,#sug a.on{background:#ffffff1f}
 #sug .pic{width:48px;height:48px}#sug small{color:var(--cream2)}#sug p{margin:0;padding:12px 14px}
 .tabs{margin-top:18px;background:var(--deep);color:var(--cream);position:sticky;top:60px;z-index:10}
 .tabs .in{display:flex;overflow-x:auto;scrollbar-width:none}.tabs .in::-webkit-scrollbar{display:none}
 .tabs button,.tabs .in>a{flex:none;display:flex;align-items:center;min-height:48px;padding:0 16px;border:0;background:none;color:var(--cream2);text-decoration:none;font:400 20px/1 var(--head)}
 .tabs button:hover,.tabs button[aria-expanded=true]{color:var(--cream);background:var(--deep2)}.tabs button.on,.tabs .in>a.on{color:var(--cream);box-shadow:inset 0 -3px var(--red)}
-#drop{position:absolute;inset:48px 0 auto;background:var(--deep2);box-shadow:0 14px 24px #0005}
+#drop{position:absolute;top:48px;left:0;right:0;background:var(--deep2);box-shadow:0 14px 24px #0005}
 #drop .in{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 16px;padding-top:12px;padding-bottom:16px;overflow:visible}
 #drop a{display:flex;gap:12px;align-items:center;text-decoration:none;padding:6px;border-radius:4px}#drop a:hover{background:#ffffff1a}#drop .pic{width:52px;height:52px;flex:none}#drop small{display:block;color:var(--cream2);line-height:1.3}
 #page{padding-top:24px;padding-bottom:60px;min-height:70vh}
@@ -56,6 +96,7 @@ h2.s{font-size:29px;margin:30px 0 12px;padding-bottom:7px;border-bottom:1.5px so
 .pn{display:flex;justify-content:space-between;gap:16px;margin-top:20px;flex-wrap:wrap}.pn a{min-height:44px;display:flex;align-items:center}
 @media(max-width:960px){.home{grid-template-columns:minmax(0,1fr)}.homeside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start}.art{grid-template-columns:minmax(0,1fr) 270px;gap:0 24px}}
 @media(max-width:720px){.mast .in,.cover,.art{grid-template-columns:minmax(0,1fr)}.cover img{height:190px;order:-1}.cover div{padding-top:14px}.box{grid-column:1;grid-row:auto;margin-bottom:18px}.homeside{grid-template-columns:minmax(0,1fr)}.cats,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs button,.tabs .in>a{padding:0 13px}#drop .in{grid-template-columns:repeat(2,minmax(0,1fr))}#drop{max-height:70vh;overflow-y:auto}.tabs{top:60px}.make a,.make span.p{width:78px}}
+@media(max-height:480px){.tabs{position:relative;top:0}}
 </style></head><body>
 <header class="site"><div class="in"><a class="logo" href="./">鼠人</a><nav><a class="hs" href="./#about">介绍</a><a href="./#news">公告</a><a class="hs" href="./#shots">截图</a><a href="./#download">下载</a><a class="on" href="#home">百科</a></nav></div></header>
 <div class="mast"><div class="in"><a class="t" href="#home">鼠人百科</a><div class="find"><input id="q" type="search" placeholder="搜：宵禁、铁锭、领主、睡觉" aria-label="搜百科" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sug"><div id="sug" hidden></div></div></div></div>
@@ -63,7 +104,7 @@ h2.s{font-size:29px;margin:30px 0 12px;padding-bottom:7px;border-bottom:1.5px so
 <main class="in" id="page"></main>
 <footer><div class="in"><span>鼠人百科，2026-12-22 更新</span><a href="./">回首页</a><a href="./#download">下载游戏</a><span>标题字体：站酷小薇体（OFL）</span></div></footer>
 <dialog class="big" id="big" aria-label="看大图"><img alt=""><p></p><button>关上</button></dialog>
-<script src="data.js"></script>
+<script src="data.js?v=1fef9d98"></script>
 <script>
 {
 const {pages:P,cats:C,groups:G,start:ST,fresh:FR}=WIKI,$=i=>document.getElementById(i),page=$('page');
@@ -152,6 +193,7 @@ function route(first){
   if(p)entry(p);else if(c)cat(c);else if(h==='search')results();else home();
   const g=p||c?G.findIndex(g=>g.c.includes(p?p.c:c.id)):-1;
   $('tabs').querySelectorAll('[data-g]').forEach(b=>b.classList.toggle('on',b.dataset.g===(g>=0?String(g):p||c||h==='search'?'':'home')));
+  const on=$('tabs').querySelector('.on');if(on)$('tabs').scrollLeft=on.offsetLeft-($('tabs').clientWidth-on.offsetWidth)/2;
   document.title=(p?p.n+'，':c?c.n+'，':'')+'鼠人百科';if(first!==true)scrollTo(0,0);
 }
 addEventListener('hashchange',route);route(true);
