@@ -1,32 +1,36 @@
-/* 鼠人官网：像一本村志。纸色底、墨色字、铁锈红点缀；不连外网字体（国内打不开 Google Fonts）。 */
-:root{
-  --bg:#f2efe7; --paper:#fbf9f3; --ink:#23211c; --muted:#6b665b; --line:#dcd6c8;
-  --accent:#9a3b24; --accent-ink:#fff7f0; --accent-soft:#f1dfd6; --kbd:#fff;
-  --night:#17150f;
-  --f-head:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
-  --f-body:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
-}
-@media (prefers-color-scheme: dark){:root{
-  --bg:#1b1a16; --paper:#24221d; --ink:#ebe6da; --muted:#a39d90; --line:#3a372f;
-  --accent:#e08a6c; --accent-ink:#1b1a16; --accent-soft:#3d2820; --kbd:#2f2c26; color-scheme:dark}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%}
-a{color:var(--accent)}
-.wrap{max-width:1100px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
-.sitebar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.sitebar .wrap{display:flex;align-items:center;gap:18px;height:52px}
-.sitebar .logo{font-family:var(--f-head);font-weight:900;font-size:1.25rem;color:var(--ink);text-decoration:none;letter-spacing:.08em;margin-right:auto}
-.sitebar .logo small{font-family:var(--f-body);font-weight:500;font-size:.7rem;color:var(--muted);letter-spacing:.2em;margin-left:6px}
-.sitebar nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
-.sitebar nav a:hover,.sitebar nav a.on{color:var(--ink)}
-.sitebar nav{display:flex;gap:16px}
-.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:8px;background:var(--accent);color:var(--accent-ink);border:2px solid var(--accent);cursor:pointer;white-space:nowrap}
-.btn:hover{filter:brightness(1.08)}
-.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
-.btn small{font-weight:400;opacity:.8;font-size:.8rem}
-kbd{font-family:ui-monospace,Menlo,monospace;font-size:.82em;background:var(--kbd);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;margin:0 1px;color:var(--ink)}
-footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padding:24px 0 40px;margin-top:40px}
-#big{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:30;cursor:zoom-out;padding:12px}
-#big img{max-width:96vw;max-height:86vh;border-radius:6px}
-#big p{color:#ddd;margin:10px 0 0}
+/* 鼠人官网和百科共用。字体和配色照《鼠人素材总清单》：站酷小薇体标题，灰褐底、深褐栏、暗红。字体裁成子集自己带，不连外网。 */
+@font-face{font-family:"XiaoWei";src:url(font/xiaowei.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#998f7f,#1d1814);--ink:light-dark(#15100c,#f0e7d9);--dim:light-dark(#2f2720,#b9ad9c);--line:light-dark(#7f7566,#3d342c);--field:light-dark(#aaa090,#2a231d);--rule:light-dark(#15100c,#8d8071);
+--deep:#1d1511;--deep2:#2a201a;--cream:#f0e7d9;--cream2:#d8ccba;--red:#b3261a;--redt:light-dark(#7d1309,#ff9a86);--pic:#998f7f;
+--head:"XiaoWei","Songti SC","STSong","Noto Serif CJK SC",serif;--body:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--body);overflow-x:clip}
+h1,h2,h3.x{font-family:var(--head);font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.in{max-width:1240px;margin:auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.site{position:sticky;top:0;z-index:20;background:var(--deep);color:var(--cream)}
+.site .in{display:flex;align-items:center;gap:8px 20px;min-height:60px}
+.logo{font:400 30px/1 var(--head);text-decoration:none;margin-inline-end:auto;padding:8px 0}
+.site nav{display:flex;gap:2px}
+.site nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:var(--cream2);border-radius:4px}
+.site nav a:hover{color:var(--cream);background:#ffffff14}.site nav a.on{color:var(--cream);box-shadow:inset 0 -3px var(--red);border-radius:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:4px;border:1.5px solid var(--red);background:var(--red);color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{background:#96190f;border-color:#96190f}
+.btn.line{background:none;border-color:currentColor;color:inherit}.btn.line:hover{background:#15100c1f}
+.pic{background:var(--pic);border-radius:4px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+kbd{font:600 .86em/1.4 var(--body);display:inline-block;min-width:1.7em;text-align:center;padding:0 .4em;margin:0 1px;border-radius:4px;background:var(--deep);color:var(--cream)}
+footer{background:var(--deep);color:var(--cream2);padding:26px 0 calc(30px + env(safe-area-inset-bottom));font-size:14px}
+footer .in{display:flex;gap:6px 22px;flex-wrap:wrap}
+dialog.big{border:0;padding:0;background:none;color:var(--cream);max-width:96vw;max-height:96dvh;margin:auto}
+dialog.big::backdrop{background:#0d0906e6}
+dialog.big img{max-width:96vw;max-height:84dvh;margin:auto;border-radius:4px}
+dialog.big p{margin:10px 0 0;text-align:center}
+dialog.big button{display:block;margin:8px auto 0;min-height:44px;padding:0 22px;border:1.5px solid #8d8071;border-radius:4px;background:none;color:inherit}
+@media(max-width:620px){.site nav a{padding:0 8px;font-size:15px}.logo{font-size:26px}.site .in{gap:6px}.hs{display:none!important}}

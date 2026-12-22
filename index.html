@@ -1,143 +1,96 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>鼠人 Ratfolk：一个只有老鼠的世界</title>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>鼠人 Ratfolk</title>
+<meta name="claude:search" content="沙盒游戏《鼠人》的官网首页：游戏介绍、更新公告、截图、各系统的下载按钮，还有百科入口。灰褐色底，一排穿着各式衣服的老鼠站在大标题下面。像独立游戏的官方主页或发布页。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="一个只有老鼠的世界。偷、抢、打全凭你，可每只鼠都认得你、记得你干过什么。">
-<meta property="og:title" content="鼠人 Ratfolk">
-<meta property="og:description" content="一个只有老鼠的世界。每只鼠都认得你、记得你干过什么。">
-<meta property="og:image" content="shots/s01.webp">
+<meta property="og:title" content="鼠人 Ratfolk"><meta property="og:description" content="一个只有老鼠的世界。每只鼠都认得你、记得你干过什么。"><meta property="og:image" content="https://ratfolk.app/shots/s01.webp">
 <link rel="stylesheet" href="style.css">
 <style>
-.hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:#fff;background:var(--night) center/cover no-repeat;background-image:url(shots/s01.webp)}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,8,.05) 30%,rgba(15,12,8,.82) 100%),linear-gradient(90deg,rgba(15,12,8,.55),transparent 65%)}
-.hero .wrap{position:relative;width:100%;padding-block:0 56px}
-.hero h1{font-family:var(--f-head);font-weight:900;font-size:clamp(3.4rem,11vw,7rem);line-height:1;margin:0;letter-spacing:.06em;text-shadow:0 3px 18px rgba(0,0,0,.45)}
-.hero h1 span{display:block;font-family:var(--f-body);font-size:clamp(.8rem,2vw,1rem);letter-spacing:.6em;font-weight:500;margin-top:12px;opacity:.85}
-.hero p.lede{font-size:clamp(1.05rem,2.4vw,1.3rem);max-width:30em;margin:22px 0 26px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
-.hero .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-section.blk{padding:64px 0 8px}
-section.blk h2{font-family:var(--f-head);font-weight:900;font-size:clamp(1.6rem,4vw,2.2rem);margin:0 0 6px;letter-spacing:.04em}
-section.blk .sub{color:var(--muted);margin:0 0 26px}
-.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px 34px}
-.feat h3{font-family:var(--f-head);font-size:1.2rem;margin:0 0 6px;padding-left:12px;border-left:4px solid var(--accent)}
-.feat p{margin:0;color:var(--ink)}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.gal figure{margin:0;cursor:zoom-in}
-.gal img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;background:var(--line)}
-.gal figcaption{font-size:.85rem;color:var(--muted);margin-top:4px}
-.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px}
-.card h3{margin:0 0 4px;font-size:1.25rem}
-.card .meta{color:var(--muted);font-size:.9rem;margin-bottom:14px}
-.card .alt{display:block;margin-top:10px;font-size:.92rem}
-.card ol{margin:14px 0 0;padding-left:1.3em;font-size:.92rem;color:var(--muted)}
-.card code{font-size:.85em;background:var(--bg);padding:1px 5px;border-radius:4px;word-break:break-all}
-.note{background:var(--accent-soft);border-radius:10px;padding:14px 18px;margin-top:18px;font-size:.95rem}
-.wikibox{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px}
-.wikibox p{margin:0;max-width:40em}
-.news{display:grid;gap:18px}
-.post{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
-.post h3{font-family:var(--f-head);font-size:1.3rem;margin:0 0 2px}
-.post time{color:var(--muted);font-size:.9rem}
-.post ul{margin:14px 0 0;padding-left:1.2em}
-.post li{margin:8px 0}
-.post li b{color:var(--accent)}
-details.post summary{cursor:pointer;list-style:none}
-details.post summary::-webkit-details-marker{display:none}
-details.post summary h3::after{content:"  展开";font-size:.85rem;color:var(--muted);font-family:var(--f-body)}
-details.post[open] summary h3::after{content:""}
-@media (max-width:620px){.sitebar nav a.hide-s{display:none}.hero .wrap{padding-bottom:36px}}
-</style>
+.hero{background:#998f7f;color:#15100c;overflow:clip}
+.hero .in{padding-top:clamp(28px,5vw,60px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 56px;align-items:end}
+.hero h1{font-size:clamp(104px,19vw,232px);line-height:.9}
+.hero p{font-size:clamp(18px,2vw,22px);line-height:1.6;margin:0 0 20px;max-width:25em}
+.hero .go{display:flex;gap:10px;flex-wrap:wrap;padding-bottom:8px}
+.lineup{display:block;width:max(100%,860px);max-width:none;margin:22px 0 0 50%;transform:translateX(-50%);max-height:560px;object-fit:cover;object-position:50% 100%}
+section{padding:clamp(40px,6vw,76px) 0 0}
+section h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:10px}
+.sub{margin:0 0 26px;color:var(--dim);max-width:46em}
+.dark{background:var(--deep);color:var(--cream);margin-top:clamp(40px,6vw,76px);padding-bottom:clamp(40px,6vw,76px)}
+.dark .sub{color:var(--cream2)}
+.hero+.dark{margin-top:0}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 28px;margin-top:28px}
+.feat{grid-template-rows:auto 1fr;display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 16px;align-items:start}
+.feat .pic{width:112px;height:112px;grid-row:span 2}
+.feat h3{font:400 25px/1.2 var(--head);margin:0 0 6px}.feat p{margin:0;color:var(--cream2);font-size:15.5px;line-height:1.65}
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 12px}
+.gal button{border:0;padding:0;background:none;text-align:start;display:block}
+.gal .pic{aspect-ratio:16/9}.gal span{display:block;margin-top:6px;font-size:14.5px;line-height:1.45}
+.gal button{grid-column:span 2}.gal button:nth-child(-n+2){grid-column:span 3}
+.post{display:grid;grid-template-columns:230px minmax(0,1fr);gap:6px 40px;border-top:1.5px solid var(--rule);padding:20px 0 26px}
+.post h3{font:400 28px/1.2 var(--head);margin:0}.post time{color:var(--dim)}
+.post dl{margin:0;columns:2;column-gap:36px}.post dl div{break-inside:avoid;padding-bottom:14px}
+.post dt{font-weight:600}.post dd{margin:0;font-size:15.5px;line-height:1.7}
+details.post{display:block;padding:0}details.post summary{display:flex;align-items:baseline;gap:4px 18px;flex-wrap:wrap;min-height:60px;padding:16px 0;cursor:pointer;list-style:none}
+details.post summary::-webkit-details-marker{display:none}details.post summary::after{content:"展开";margin-inline-start:auto;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}details.post[open] summary::after{content:"收起"}
+details.post dl{padding-bottom:20px}
+.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.dl h3{font:400 32px/1.1 var(--head);margin:0 0 12px}
+.dl .btn{width:100%;flex-direction:column;min-height:64px;line-height:1.35}.dl .btn small{font-weight:400;font-size:13.5px}
+.dl .demo{width:100%;margin-top:8px;min-height:48px;border-color:#8d8071}.dl .demo:hover{background:#ffffff14}
+.dl ol{margin:16px 0 0;padding-inline-start:1.3em;color:var(--cream2);font-size:14.5px;line-height:1.65}.dl li{margin-bottom:5px}
+.dl code{font-size:13px;background:#000;padding:1px 6px;border-radius:3px;overflow-wrap:anywhere}
+.fine{margin:28px 0 0;color:var(--cream2);max-width:52em}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 12px}
+.tiles a{text-decoration:none;text-align:center;font:400 21px/1.2 var(--head)}.tiles .pic{aspect-ratio:1;margin-bottom:6px}.tiles a:hover{color:var(--redt)}
+#wiki{padding-bottom:clamp(44px,6vw,80px)}#wiki .top{display:flex;gap:16px 40px;align-items:end;justify-content:space-between;flex-wrap:wrap;margin-bottom:24px}#wiki .sub{margin:0}
+@media(max-width:980px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.post dl{columns:1}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal button:nth-child(n){grid-column:auto}.gal button:first-child{grid-column:1/-1}}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.feats,.dl{grid-template-columns:minmax(0,1fr)}.feats{gap:24px}.feat{grid-template-columns:88px minmax(0,1fr)}.feat .pic{width:88px;height:88px}.post{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles a{font-size:18px}.lineup{margin-top:14px}}
+</style></head><body>
+<header class="site"><div class="in"><a class="logo" href="#top">鼠人</a><nav><a class="hs" href="#about">介绍</a><a href="#news">公告</a><a class="hs" href="#shots">截图</a><a href="#download">下载</a><a href="wiki.html">百科</a></nav></div></header>
+<div class="hero" id="top"><div class="in"><h1>鼠人</h1><div><p>一个只有老鼠的世界。偷、抢、打全凭你，可每只鼠都认得你、记得你干过什么。</p><div class="go"><a class="btn" href="#download">免费下载</a><a class="btn line" href="wiki.html">翻翻百科</a></div></div></div>
+<img class="lineup" src="img/lineup.webp" width="2240" height="430" alt="九只鼠站成一排：佃农、市民、刽子手、卫兵、领主、贵族、商人和小孩"></div>
 
-<header class="sitebar"><div class="wrap">
-  <a class="logo" href="./">鼠人<small>RATFOLK</small></a>
-  <nav><a href="#about" class="hide-s">介绍</a><a href="#news">公告</a><a href="#shots" class="hide-s">截图</a><a href="#download">下载</a><a href="wiki.html">百科</a></nav>
-</div></header>
+<div class="dark" id="about" style="padding-top:clamp(40px,6vw,72px)"><div class="in"><h2 style="font-size:clamp(32px,4.4vw,48px)">这是个什么游戏</h2>
+<p class="sub" style="margin-top:10px">3D 沙盒，单人。你亲手操控一只鼠，在一个会自己过日子的鼠镇里活下去，或者把它搅得天翻地覆。</p>
+<div class="feats">
+<div class="feat"><div class="pic"><img src="img/item_FireJar0.webp" alt="燃烧罐"></div><h3>打砸抢没人拦你</h3><p>想偷就偷，想抢就抢，放把火也行。但地上会留下痕迹，你身上沾的东西会成为别人认出你的证据。</p></div>
+<div class="feat"><div class="pic"><img src="img/fit_rat_tenant1.webp" alt="一只佃农鼠"></div><h3>每只鼠都是活的</h3><p>长相都不一样，有自己的性子和日子。它们聊天、交朋友、谈恋爱、托你办事。你干的坏事，它们也一样会干。</p></div>
+<div class="feat"><div class="pic"><img src="img/pub_stocks.webp" alt="示众枷"></div><h3>被看见才算犯事</h3><p>没人看见，就没人知道。被看见了，卫兵来抓你，关进牢里，押到宝座前过堂：罚钱、关笼、挨板子、上枷示众。</p></div>
+<div class="feat"><div class="pic"><img src="img/org_heart.webp" alt="一颗心脏"></div><h3>开膛破肚</h3><p>把尸首扛上手术台，自己拿刀划开肚皮，心肝肺肠一件件掏出来。活的捆住了也能开。</p></div>
+<div class="feat"><div class="pic"><img src="img/arm_rathead.webp" alt="砍下来的鼠头"></div><h3>当众砍头</h3><p>重罪押上刑台，刽子手当着全镇落斧，再把头举起来给大家看。押上去的也可能是你。</p></div>
+<div class="feat"><div class="pic"><img src="img/item_Hide0.webp" alt="一张皮子"></div><h3>剥皮吃肉</h3><p>尸首能剥皮、剔肉、剔骨头。皮做成衣服穿出去，死者家里认得出，会跟你结血仇。</p></div>
+<div class="feat"><div class="pic"><img src="img/b_keep.webp" alt="城堡主楼"></div><h3>从野人到中世纪</h3><p>房子一块块砌，镇子自己长大、修墙、挖护城河。手艺长在每只鼠身上，师傅死了没传下去就失传。</p></div>
+<div class="feat"><div class="pic"><img src="img/furn_Throne.webp" alt="宝座"></div><h3>当上领主</h3><p>拉小弟、拉帮派，当领主的路不止一条。坐上宝座，城堡归你摆，税归你收，规矩归你定。</p></div>
+<div class="feat"><div class="pic"><img src="img/rat_child.webp" alt="小孩鼠"></div><h3>命只有一条</h3><p>捏好脸、选好出身就开局。你死了，换成你的孩子接着活；没有后代，这个世界就没了，写成一本史册。</p></div>
+</div></div></div>
 
-<div class="hero"><div class="wrap">
-  <h1>鼠人<span>RATFOLK</span></h1>
-  <p class="lede">一个只有老鼠的世界。偷、抢、打全凭你，可每只鼠都认得你、记得你干过什么。</p>
-  <div class="row">
-    <a class="btn" href="#download">免费下载 <small>完整版（开发中）</small></a>
-    <a class="btn ghost" href="wiki.html">翻翻百科</a>
-  </div>
-</div></div>
-
-<main class="wrap">
-<section class="blk" id="about">
-  <h2>这是个什么游戏</h2>
-  <p class="sub">3D 沙盒，单人。你亲手操控一只鼠，在一个会自己过日子的鼠镇里活下去，或者把它搅得天翻地覆。</p>
-  <div class="feats">
-    <div class="feat"><h3>打砸抢，没人拦你</h3><p>想偷就偷，想抢就抢，想打谁就打谁，放把火也行。但地上会留下痕迹，你身上沾的东西会成为别人认出你的证据。</p></div>
-    <div class="feat"><h3>每只鼠都是活的</h3><p>村里每只鼠长相都不一样，有自己的性子和日子。它们聊天、交朋友、谈恋爱、托你办事，记得你帮过谁、害过谁。你干的坏事，它们也一样会干。</p></div>
-    <div class="feat"><h3>被看见才算犯事</h3><p>没人看见，就没人知道。被看见了，卫兵会来抓你，关进牢里，押到宝座前过堂，判你罚钱、关笼、挨板子、上枷示众。</p></div>
-    <div class="feat"><h3>从野人到中世纪</h3><p>世界从野人时代开始一代代往前走。房子一块块砌，镇子自己长大、修墙、挖护城河。手艺长在每只鼠身上，师傅死了没传下去就失传。</p></div>
-    <div class="feat"><h3>当上领主</h3><p>拉小弟、拉帮派，当领主的路不止一条。坐上宝座，城堡归你摆，税归你收，规矩归你定。</p></div>
-    <div class="feat"><h3>命只有一条</h3><p>捏好脸、选好出身就开局。你死了，换成你的孩子接着活；没有后代，这个世界就没了，写成一本史册。</p></div>
-  </div>
-</section>
-
-<section class="blk" id="news">
-  <h2>更新公告</h2>
-  <p class="sub">每次出新包写在这里，最新的在最上面。</p>
-  <div class="news" id="newslist"></div>
-</section>
-
-<section class="blk" id="shots">
-  <h2>截图</h2>
-  <p class="sub">都是游戏里直接截的，点开看大图。</p>
-  <div class="gal" id="gal"></div>
-</section>
-
-<section class="blk" id="download">
-  <h2>下载</h2>
-  <p class="sub">完整版（开发中），2026-12-21 打包，免费。还在开发中，会有 bug。</p>
-  <div class="dl" id="dl"></div>
-  <h3 style="margin:40px 0 6px;font-size:1.4rem">试玩版</h3>
-  <p class="sub">只开中世纪开局，能玩 7 天，过完第 7 天弹收场画面。想先看看合不合口味就下这个。</p>
-  <div class="dl" id="dl-demo"></div>
-  <div class="note">下载慢？每个按钮下面有网盘备用链接（如果有）。存档在你自己电脑上，换新版能接着玩，偶尔新版读不了老档就开新世界。</div>
-</section>
-
-<section class="blk" id="wiki">
-  <div class="wikibox">
-    <div><h2>鼠人百科</h2><p>游戏里能干的事、按什么键、去哪找什么，都在这里，能搜。</p></div>
-    <a class="btn" href="wiki.html">打开百科</a>
-  </div>
-</section>
+<main>
+<section id="shots"><div class="in"><h2>截图</h2><p class="sub">都是游戏里直接截的，点开看大图。</p><div class="gal" id="gal"></div></div></section>
+<section id="news"><div class="in"><h2>更新公告</h2><p class="sub">每次出新包写在这里，最新的在最上面。</p><div id="posts"></div></div></section>
+<div class="dark" id="download" style="padding-top:clamp(40px,6vw,72px)"><div class="in"><h2 style="font-size:clamp(32px,4.4vw,48px);margin-bottom:10px">下载</h2>
+<p class="sub">完整版（开发中），2026-12-21 打包，免费。还在开发中，会有 bug。试玩版只开中世纪开局，能玩 7 天，想先看看合不合口味就下它。</p>
+<div class="dl" id="dl"></div>
+<p class="fine">存档在你自己电脑上，换新版能接着玩，偶尔新版读不了老档就开新世界。</p></div></div>
+<section id="wiki"><div class="in"><div class="top"><div><h2>鼠人百科</h2><p class="sub">游戏里能干的事、按什么键、东西怎么做，396 页，都带图，能搜。</p></div><a class="btn" href="wiki.html">打开百科</a></div><div class="tiles" id="tiles"></div></div></section>
 </main>
-
-<footer><div class="wrap">鼠人 Ratfolk · 独立开发中 · 页面更新于 2026-12-21</div></footer>
-<div id="big"><img alt=""><p></p></div>
-
+<footer><div class="in"><span>鼠人 Ratfolk，独立开发中</span><span>页面更新于 2026-12-22</span><span>标题字体：站酷小薇体（OFL）</span></div></footer>
+<dialog class="big" id="big" aria-label="看大图"><img alt=""><p></p><button>关上</button></dialog>
 <script>
-const SHOTS = [{"src": "shots/s01.webp", "thumb": "shots/s01-s.webp", "cap": "跟在自己肩后，走在镇上"}, {"src": "shots/s02.webp", "thumb": "shots/s02-s.webp", "cap": "每只鼠长相、穿戴都不一样"}, {"src": "shots/s03.webp", "thumb": "shots/s03-s.webp", "cap": "镇子和城堡是一块块砌起来的"}, {"src": "shots/s04.webp", "thumb": "shots/s04-s.webp", "cap": "夜里，有人的屋子烧起来了"}, {"src": "shots/s05.webp", "thumb": "shots/s05-s.webp", "cap": "被抓住的下场：上枷示众"}, {"src": "shots/s06.webp", "thumb": "shots/s06-s.webp", "cap": "犯了事：按在长凳上挨板子"}, {"src": "shots/s07.webp", "thumb": "shots/s07-s.webp", "cap": "押到宝座前，领主亲自审"}, {"src": "shots/s08.webp", "thumb": "shots/s08-s.webp", "cap": "每只鼠都认得你，记得你干过什么"}, {"src": "shots/s09.webp", "thumb": "shots/s09-s.webp", "cap": "关一晚，明早过堂"}, {"src": "shots/s10.webp", "thumb": "shots/s10-s.webp", "cap": "屋子能进，家具都有用处"}, {"src": "shots/s11.webp", "thumb": "shots/s11-s.webp", "cap": "镇子会自己长大"}], DL = {"win": {"label": "Windows 版", "size": "约 190 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Windows.zip", "pan": ""}, "mac": {"label": "Mac 版", "size": "约 250 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Mac.zip", "pan": ""}, "linux": {"label": "Linux 版", "size": "约 180 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Linux.zip", "pan": ""}}, DLD = {"win": {"label": "Windows 试玩版", "size": "约 190 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Demo-Windows.zip", "pan": ""}, "mac": {"label": "Mac 试玩版", "size": "约 250 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Demo-Mac.zip", "pan": ""}, "linux": {"label": "Linux 试玩版", "size": "约 180 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Demo-Linux.zip", "pan": ""}}, NEWS = [{"date": "2026-12-21", "title": "钱、血脉、作息", "items": [["钱有用了", "卫兵收的人头税、地租、集市摊位费都进城堡里的公家钱库，公家拿它给干活的鼠发工钱、给卫兵发饷。钱库被偷空，公家作坊停工，卫兵也领不到饷。交不上税一家人凑钱还，欠多了要卖身给领主。"], ["自己做买卖", "谁家有余粮余货都能背去集市占个空摊摆卖，也能直接上门谈买卖。新的交易面板一单里能同时买和卖，找多少钱、包里还剩几格都替你算好。粮便宜时公家收，粮贵了公家放。"], ["种领主的地", "中世纪镇边有三片大田，领主按每家几张嘴分长条地，割了麦要交租。割完的地上能拾穗，没地没钱的鼠也有口饭吃。"], ["血脉", "长相、个头、力气、寿命、性子都是爹给一份、娘给一份，同一窝兄弟姐妹长得不一样，爷爷奶奶的样子会隔代冒出来。力气大的手就笨，没有样样都强的鼠。挑对象也会看长相合不合自己的口味。"], ["一辈子四段", "幼年、青年、壮年、老年。老了才开始掉体质，跑得慢、力气小，一般活四十多天。天生长寿的鼠小时候长得也慢。"], ["作息和体力", "不再到点就睡。醒得越久、活越重就越困，每只鼠还有自己的生物钟，有早睡的也有夜猫子。手上的活先干完这一趟再睡；困了走得慢、手上没劲，熬到底会当场倒地睡着。左上角“精神”条看自己困不困。"], ["还有", "界面按时代换样子、不再挡画面；新手提示补了几条；同一条道走多了会踩出路；屋后能加盖一间。"]]}, {"date": "2026-12-16", "title": "出了试玩版", "items": [["试玩版", "只开中世纪开局，能玩 7 天，想先看看合不合口味就下这个。"], ["换镜头更顺", "看过场、镜头跟去看别的鼠、换成后代时，镜头都慢慢滑过去，不再一下跳。"]]}];
-const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-$("gal").innerHTML = SHOTS.map((s,i) => `<figure data-i="${i}"><img loading="lazy" src="${s.thumb}" alt="${esc(s.cap)}"><figcaption>${esc(s.cap)}</figcaption></figure>`).join("");
-$("gal").addEventListener("click", e => { const f = e.target.closest("figure"); if(!f) return; const s = SHOTS[f.dataset.i];
-  $("big").querySelector("img").src = s.src; $("big").querySelector("p").textContent = s.cap; $("big").style.display = "flex"; });
-$("big").addEventListener("click", () => $("big").style.display = "none");
-const HOW = {
-  win: `<ol><li>解压整个文件夹（别只拿出 exe），双击 <b>Ratfolk.exe</b>。</li><li>弹出“Windows 已保护你的电脑”：点“更多信息”，再点“仍要运行”。</li></ol>`,
-  mac: `<ol><li>解压后把“鼠人”拖进“应用程序”。</li><li>macOS 15 及以后：先双击一次，被拦后去“系统设置 → 隐私与安全性”，拉到最底下点“仍要打开”。</li><li>macOS 14 及以前：在“鼠人”上点右键 → 打开 → 打开。</li><li>还不行：打开“终端”，粘贴 <code>xattr -cr /Applications/鼠人.app</code> 回车，再双击。</li><li>为什么会拦：游戏还没花钱做苹果签名，系统认不出开发者，不是病毒。</li></ol>`,
-  linux: `<ol><li>解压，终端里进到文件夹，运行 <code>chmod +x Ratfolk.x86_64 && ./Ratfolk.x86_64</code>。</li><li>要显卡支持 Vulkan。</li></ol>`
-};
-const card = ([k,d]) => `<div class="card"><h3>${esc(d.label)}</h3><div class="meta">${esc(d.size)} · zip</div>
-  <a class="btn" href="${esc(d.url)}">下载 ${esc(d.label)}</a>
-  ${d.pan ? `<a class="alt" href="${esc(d.pan)}" target="_blank" rel="noopener">网盘备用下载</a>` : ""}
-  ${HOW[k] || ""}</div>`;
-const post = (p, i) => {
-  const head = `<h3>${esc(p.date)} 更新：${esc(p.title)}</h3>`;
-  const body = `<ul>${p.items.map(([h,t]) => `<li><b>${esc(h)}</b>　${esc(t)}</li>`).join("")}</ul>`;
-  return i === 0 ? `<article class="post">${head}${body}</article>` : `<details class="post"><summary>${head}</summary>${body}</details>`;
-};
-$("newslist").innerHTML = NEWS.map(post).join("");
-$("dl-demo").innerHTML = Object.entries(DLD).map(card).join("");
-$("dl").innerHTML = Object.entries(DL).map(([k,d]) => `<div class="card"><h3>${esc(d.label)}</h3><div class="meta">${esc(d.size)} · zip</div>
-  <a class="btn" href="${esc(d.url)}">下载 ${esc(d.label)}</a>
-  ${d.pan ? `<a class="alt" href="${esc(d.pan)}" target="_blank" rel="noopener">网盘备用下载</a>` : ""}
-  ${HOW[k] || ""}</div>`).join("");
-</script>
-</html>
+{
+const SHOTS=[{"src": "shots/s01.webp", "thumb": "shots/s01-s.webp", "cap": "跟在自己肩后，走在镇上"}, {"src": "shots/s02.webp", "thumb": "shots/s02-s.webp", "cap": "每只鼠长相、穿戴都不一样"}, {"src": "shots/s03.webp", "thumb": "shots/s03-s.webp", "cap": "犯了重罪，当着全镇砍头"}, {"src": "shots/s04.webp", "thumb": "shots/s04-s.webp", "cap": "手术台上开膛，内脏一件件掏"}, {"src": "shots/s05.webp", "thumb": "shots/s05-s.webp", "cap": "砍下来的头举给大家看"}, {"src": "shots/s06.webp", "thumb": "shots/s06-s.webp", "cap": "镇子和城堡是一块块砌起来的"}, {"src": "shots/s07.webp", "thumb": "shots/s07-s.webp", "cap": "夜里，有人的屋子烧起来了"}, {"src": "shots/s08.webp", "thumb": "shots/s08-s.webp", "cap": "被抓住的下场：上枷示众"}, {"src": "shots/s09.webp", "thumb": "shots/s09-s.webp", "cap": "犯了事：按在长凳上挨板子"}, {"src": "shots/s10.webp", "thumb": "shots/s10-s.webp", "cap": "押到宝座前，领主亲自审"}, {"src": "shots/s11.webp", "thumb": "shots/s11-s.webp", "cap": "每只鼠都认得你，记得你干过什么"}, {"src": "shots/s12.webp", "thumb": "shots/s12-s.webp", "cap": "关一晚，明早过堂"}, {"src": "shots/s13.webp", "thumb": "shots/s13-s.webp", "cap": "屋子能进，家具都有用处"}, {"src": "shots/s14.webp", "thumb": "shots/s14-s.webp", "cap": "镇子会自己长大"}],DL={"win": {"label": "Windows 版", "size": "约 190 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Windows.zip", "pan": ""}, "mac": {"label": "Mac 版", "size": "约 250 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Mac.zip", "pan": ""}, "linux": {"label": "Linux 版", "size": "约 180 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Linux.zip", "pan": ""}},DLD={"win": {"label": "Windows 试玩版", "size": "约 190 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Demo-Windows.zip", "pan": ""}, "mac": {"label": "Mac 试玩版", "size": "约 250 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Demo-Mac.zip", "pan": ""}, "linux": {"label": "Linux 试玩版", "size": "约 180 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Demo-Linux.zip", "pan": ""}},NEWS=[{"date": "2026-12-21", "title": "钱、血脉、作息", "items": [["钱有用了", "卫兵收的人头税、地租、集市摊位费都进城堡里的公家钱库，公家拿它给干活的鼠发工钱、给卫兵发饷。钱库被偷空，公家作坊停工，卫兵也领不到饷。交不上税一家人凑钱还，欠多了要卖身给领主。"], ["自己做买卖", "谁家有余粮余货都能背去集市占个空摊摆卖，也能直接上门谈买卖。新的交易面板一单里能同时买和卖，找多少钱、包里还剩几格都替你算好。粮便宜时公家收，粮贵了公家放。"], ["种领主的地", "中世纪镇边有三片大田，领主按每家几张嘴分长条地，割了麦要交租。割完的地上能拾穗，没地没钱的鼠也有口饭吃。"], ["血脉", "长相、个头、力气、寿命、性子都是爹给一份、娘给一份，同一窝兄弟姐妹长得不一样，爷爷奶奶的样子会隔代冒出来。力气大的手就笨，没有样样都强的鼠。挑对象也会看长相合不合自己的口味。"], ["一辈子四段", "幼年、青年、壮年、老年。老了才开始掉体质，跑得慢、力气小，一般活四十多天。天生长寿的鼠小时候长得也慢。"], ["作息和体力", "不再到点就睡。醒得越久、活越重就越困，每只鼠还有自己的生物钟，有早睡的也有夜猫子。手上的活先干完这一趟再睡；困了走得慢、手上没劲，熬到底会当场倒地睡着。左上角“精神”条看自己困不困。"], ["还有", "界面按时代换样子、不再挡画面；新手提示补了几条；同一条道走多了会踩出路；屋后能加盖一间。"]]}, {"date": "2026-12-16", "title": "出了试玩版", "items": [["试玩版", "只开中世纪开局，能玩 7 天，想先看看合不合口味就下这个。"], ["换镜头更顺", "看过场、镜头跟去看别的鼠、换成后代时，镜头都慢慢滑过去，不再一下跳。"]]}],TILES=[{"id": "c-b7b0595", "n": "基本操作", "im": "s_keys"}, {"id": "c-657b183", "n": "NPC 的日子", "im": "fit_rat_tenant1"}, {"id": "c-f62e320", "n": "犯罪和王法", "im": "pub_stocks"}, {"id": "c-5336db5", "n": "建筑和城镇", "im": "b_keep"}, {"id": "c-7a4c4af", "n": "野外资源图鉴", "im": "res_Bush0"}, {"id": "c-a3f497b", "n": "钱和过日子", "im": "item_Coin0"}, {"id": "c-44a3d9a", "n": "武器", "im": "item_Greatsword0"}, {"id": "c-e51e7c0", "n": "衣服和甲", "im": "wear_bascinet"}, {"id": "c-20dce2c", "n": "工具", "im": "item_IronPick0"}, {"id": "c-99e7b5b", "n": "吃喝和药", "im": "item_Honey0"}, {"id": "c-da0b5bf", "n": "鼠肉和下水", "im": "item_Heart0"}, {"id": "c-600ef49", "n": "家具", "im": "furn_Throne"}],WIKI="wiki.html";
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$('gal').innerHTML=SHOTS.map((s,i)=>`<button data-i="${i}"><div class="pic"><img loading="lazy" src="${i>1?s.thumb:s.src}" alt=""></div><span>${esc(s.cap)}</span></button>`).join('');
+const big=$('big');
+$('gal').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=SHOTS[b.dataset.i];big.querySelector('img').src=s.src;big.querySelector('img').alt=s.cap;big.querySelector('p').textContent=s.cap;big.showModal()};
+big.onclick=e=>{if(e.target.tagName!=='IMG')big.close()};
+const dl=p=>`<dl>${p.items.map(([h,t])=>`<div><dt>${esc(h)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>`;
+$('posts').innerHTML=NEWS.map((p,i)=>i?`<details class="post"><summary><h3>${esc(p.title)}</h3><time>${esc(p.date)}</time></summary>${dl(p)}</details>`:`<article class="post"><div><h3>${esc(p.title)}</h3><time>${esc(p.date)}</time></div>${dl(p)}</article>`).join('');
+const HOW={
+win:`<ol><li>解压整个文件夹（别只拿出 exe），双击 <b>Ratfolk.exe</b>。</li><li>弹出“Windows 已保护你的电脑”：点“更多信息”，再点“仍要运行”。</li></ol>`,
+mac:`<ol><li>解压后把“鼠人”拖进“应用程序”。</li><li>macOS 15 及以后：先双击一次，被拦后去“系统设置 → 隐私与安全性”，拉到最底下点“仍要打开”。</li><li>macOS 14 及以前：在“鼠人”上点右键 → 打开 → 打开。</li><li>还不行：打开“终端”，粘贴 <code>xattr -cr /Applications/鼠人.app</code> 回车，再双击。</li><li>会拦是因为游戏还没花钱做苹果签名，不是病毒。</li></ol>`,
+linux:`<ol><li>解压，终端里进到文件夹，运行 <code>chmod +x Ratfolk.x86_64 && ./Ratfolk.x86_64</code>。</li><li>要显卡支持 Vulkan。</li></ol>`};
+$('dl').innerHTML=Object.entries(DL).map(([k,d])=>`<div><h3>${esc(d.label.replace(' 版',''))}</h3><a class="btn" href="${esc(d.url)}">下载完整版<small>${esc(d.size)}，zip</small></a>${DLD[k]?`<a class="btn line demo" href="${esc(DLD[k].url)}">下载试玩版</a>`:''}${d.pan?`<a href="${esc(d.pan)}">网盘备用下载</a>`:''}${HOW[k]||''}</div>`).join('');
+$('tiles').innerHTML=TILES.map(t=>`<a href="${WIKI}#${t.id}"><div class="pic"><img loading="lazy" src="img/${t.im}.webp" alt=""></div>${esc(t.n)}</a>`).join('');
+}
+</script></body></html>
