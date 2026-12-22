@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <title>鼠人 Ratfolk</title>
-<meta name="claude:search" content="沙盒游戏《鼠人》的官网首页：游戏介绍、更新公告、截图、各系统的下载按钮，还有百科入口。灰褐色底，一排穿着各式衣服的老鼠站在大标题下面。像独立游戏的官方主页或发布页。">
+<meta name="claude:search" content="沙盒游戏《鼠人》的官网首页：游戏介绍、更新公告、截图、各系统的下载按钮，还有百科入口。灰褐色底，大标题下面站着一排穿各式衣服的 3D 老鼠，会盯着鼠标看、眨眼；点一下打飞帽子，按住能拎起来扔，惹急了会一起扑到屏幕上。像独立游戏的官方主页或发布页。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="一个只有老鼠的世界。偷、抢、打全凭你，可每只鼠都认得你、记得你干过什么。">
 <meta property="og:title" content="鼠人 Ratfolk"><meta property="og:description" content="一个只有老鼠的世界。每只鼠都认得你、记得你干过什么。"><meta property="og:image" content="https://ratfolk.app/shots/s01.webp">
@@ -52,7 +52,13 @@ dialog.big button{display:block;margin:8px auto 0;min-height:44px;padding:0 22px
 .hero h1{font-size:clamp(104px,19vw,232px);line-height:.9}
 .hero p{font-size:clamp(18px,2vw,22px);line-height:1.6;margin:0 0 20px;max-width:25em}
 .hero .go{display:flex;gap:10px;flex-wrap:wrap;padding-bottom:8px}
-.lineup{display:block;width:max(100%,860px);max-width:none;margin:22px 0 0 50%;transform:translateX(-50%);max-height:560px;object-fit:cover;object-position:50% 100%}
+.hero{position:relative}.hero .in{position:relative;z-index:1;pointer-events:none}.hero .in a{pointer-events:auto}
+.stage{position:relative;height:clamp(330px,37vw,560px);margin-top:-34px}
+.lineup{position:absolute;left:50%;bottom:0;width:max(100%,860px);max-width:none;height:calc(100% - 34px);transform:translateX(-50%);object-fit:cover;object-position:50% 100%;transition:opacity .5s}
+.stage canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;animation:in .6s}
+.jail{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:#15100c;color:#e9dfcd;font:400 clamp(40px,7vw,84px)/1.1 var(--head);opacity:0;pointer-events:none;transition:opacity .5s}.jail.on{opacity:1;transition-duration:.09s}.live .lineup{opacity:0}@keyframes in{from{opacity:0}}
+#say{position:relative;z-index:1;pointer-events:none;margin:0;max-width:none;min-height:2.3em;text-align:center;font:400 clamp(21px,2vw,26px)/1.2 var(--head);padding:8px 16px 14px}#say:not(:empty){animation:say .35s}@keyframes say{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.stage canvas,#say:not(:empty){animation:none}.lineup{transition:none}}
 section{padding:clamp(40px,6vw,76px) 0 0}
 section h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:10px}
 .sub{margin:0 0 26px;color:var(--dim);max-width:46em}
@@ -85,11 +91,11 @@ details.post dl{padding-bottom:20px}
 .tiles a{text-decoration:none;text-align:center;font:400 21px/1.2 var(--head)}.tiles .pic{aspect-ratio:1;margin-bottom:6px}.tiles a:hover{color:var(--redt)}
 #wiki{padding-bottom:clamp(44px,6vw,80px)}#wiki .top{display:flex;gap:16px 40px;align-items:end;justify-content:space-between;flex-wrap:wrap;margin-bottom:24px}#wiki .sub{margin:0}
 @media(max-width:980px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.post dl{columns:1}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal button:nth-child(n){grid-column:auto}.gal button:first-child{grid-column:1/-1}}
-@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.feats,.dl{grid-template-columns:minmax(0,1fr)}.feats{gap:24px}.feat{grid-template-columns:88px minmax(0,1fr)}.feat .pic{width:88px;height:88px}.post{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles a{font-size:18px}.lineup{margin-top:14px}}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.feats,.dl{grid-template-columns:minmax(0,1fr)}.feats{gap:24px}.feat{grid-template-columns:88px minmax(0,1fr)}.feat .pic{width:88px;height:88px}.post{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles a{font-size:18px}}
 </style></head><body>
 <header class="site"><div class="in"><a class="logo" href="#top">鼠人</a><nav><a class="hs" href="#about">介绍</a><a href="#news">公告</a><a class="hs" href="#shots">截图</a><a href="#download">下载</a><a href="wiki.html">百科</a></nav></div></header>
 <div class="hero" id="top"><div class="in"><h1>鼠人</h1><div><p>一个只有老鼠的世界。偷、抢、打全凭你，可每只鼠都认得你、记得你干过什么。</p><div class="go"><a class="btn" href="#download">免费下载</a><a class="btn line" href="wiki.html">翻翻百科</a></div></div></div>
-<img class="lineup" src="img/lineup.webp" width="2240" height="430" alt="九只鼠站成一排：佃农、市民、刽子手、卫兵、领主、贵族、商人和小孩"></div>
+<div class="stage" id="stage"><img class="lineup" src="img/lineup.webp" width="2240" height="430" alt="九只鼠站成一排：佃农、市民、刽子手、卫兵、领主、贵族、商人和小孩"></div><p id="say" role="status"></p></div>
 
 <div class="dark" id="about" style="padding-top:clamp(40px,6vw,72px)"><div class="in"><h2 style="font-size:clamp(32px,4.4vw,48px)">这是个什么游戏</h2>
 <p class="sub" style="margin-top:10px">3D 沙盒，单人。你亲手操控一只鼠，在一个会自己过日子的鼠镇里活下去，或者把它搅得天翻地覆。</p>
@@ -133,4 +139,10 @@ linux:`<ol><li>解压，终端里进到文件夹，运行 <code>chmod +x Ratfolk
 $('dl').innerHTML=Object.entries(DL).map(([k,d])=>`<div><h3>${esc(d.label.replace(' 版',''))}</h3><a class="btn" href="${esc(d.url)}">下载完整版<small>${esc(d.size)}，zip</small></a>${DLD[k]?`<a class="btn line demo" href="${esc(DLD[k].url)}">下载试玩版</a>`:''}${d.pan?`<a href="${esc(d.pan)}">网盘备用下载</a>`:''}${HOW[k]||''}</div>`).join('');
 $('tiles').innerHTML=TILES.map(t=>`<a href="${WIKI}#${t.id}"><div class="pic"><img loading="lazy" src="img/${t.im}.webp" alt=""></div>${esc(t.n)}</a>`).join('');
 }
+</script>
+<script type="module">
+// 首页那排鼠：图先顶着，页面好了再换成真 3D 的（会动的鼠/）。换不成就一直是图
+const box=document.getElementById('stage'),say=document.getElementById('say');
+const go=async()=>{if(navigator.connection?.saveData)return;try{const m=await import('./rats.js?v=54ac10aa');box.shu=await m.start(box,{url:'rats.bin?v=54ac10aa',say:t=>{say.textContent='';void say.offsetWidth;say.textContent=t}})}catch(e){console.warn('鼠没动起来',e)}};
+if(document.readyState==='complete')go();else addEventListener('load',go);
 </script></body></html>
