@@ -4486,7 +4486,192 @@ togglePause(){paused=!paused;if(!paused)kick();return paused},
 snap(){ren.render(sc,cam);return cv.toDataURL("image/png")},
 cv,dispose
 }}
-export{Yx as start,preview,nm as ratIds};
+const _m3dIdxCache=new Map(),_m3dBufCache=new Map();
+async function _m3dIndex(base){
+  if(!_m3dIdxCache.has(base))_m3dIdxCache.set(base,fetch(`${base}/index.json?v=1`).then(r=>{if(!r.ok)throw r.status;return r.json()}));
+  return _m3dIdxCache.get(base);
+}
+async function _m3dFetch(base,id){
+  const k=base+"/"+id;
+  if(!_m3dBufCache.has(k))_m3dBufCache.set(k,fetch(`${base}/${id}.gz?v=1`).then(r=>{
+    if(!r.ok)throw r.status;
+    return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+  }));
+  return _m3dBufCache.get(k);
+}
+function _m3dMat(){
+  const mat=new Ds({side:Mn,roughness:1,metalness:1});
+  mat.onBeforeCompile=sh=>{
+    sh.vertexShader=`attribute vec3 aCol;attribute vec2 aRM;varying vec3 vC;varying vec2 vRM;\n`+sh.vertexShader.replace("#include <begin_vertex>",`#include <begin_vertex>\nvC=pow(aCol,vec3(2.2));vRM=aRM;`);
+    sh.fragmentShader=`varying vec3 vC;varying vec2 vRM;\n`+sh.fragmentShader.replace("#include <color_fragment>",`#include <color_fragment>\ndiffuseColor.rgb*=vC;`).replace("#include <roughnessmap_fragment>",`float roughnessFactor=clamp(vRM.x,.22,1.);`).replace("#include <metalnessmap_fragment>",`float metalnessFactor=clamp(vRM.y,.0,.92);`).replace("#include <opaque_fragment>",`{float fr=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);outgoingLight+=diffuseColor.rgb*fr*.32;}\n#include <opaque_fragment>`);
+  };
+  return mat;
+}
+async function _m3dGeo(base,id,meta,withSkin){
+  const buf=await _m3dFetch(base,id);
+  const n=meta.n,ni=meta.ni,sk=meta.sk;
+  const p16=new Int16Array(buf,0,n*3),pos=new Float32Array(n*3);
+  for(let i=0;i<n*3;i++)pos[i]=p16[i]/8e3;
+  const geo=new Ln;
+  geo.setAttribute("position",new Le(pos,3));
+  geo.setAttribute("normal",new Le(new Int8Array(buf,n*6,n*3),3,!0));
+  geo.setAttribute("aCol",new Le(new Uint8Array(buf,n*9,n*3),3,!0));
+  geo.setAttribute("aRM",new Le(new Uint8Array(buf,n*12,n*2),2,!0));
+  let vb=n*14;
+  if(sk){
+    if(withSkin){
+      geo.setAttribute("skinIndex",new Le(new Uint8Array(buf,n*14,n*4),4));
+      geo.setAttribute("skinWeight",new Le(new Uint8Array(buf,n*18,n*4),4,!0));
+    }
+    vb=n*22;
+  }
+  const idxOff=vb+(vb&1);
+  geo.setIndex(new Le(new Uint16Array(buf,idxOff,ni),1));
+  return geo;
+}
+async function previewItem(box,{base="m3d",id}){
+  const idx=await _m3dIndex(base),meta=idx.items[id];
+  if(!meta)throw new Error("unknown item: "+id);
+  const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const cv=document.createElement("canvas");
+  cv.tabIndex=0;cv.setAttribute("aria-label","3D 物品预览，拖动旋转");
+  const ren=new qa({canvas:cv,alpha:!0,antialias:!0,powerPreference:"high-performance"});
+  ren.outputColorSpace=en;ren.toneMapping=Sn;ren.shadowMap.enabled=!0;ren.shadowMap.type=Ti;
+  const sc=new Ss,cam=new nn(30,1,.02,20);
+  sc.add(new Fs(16774370,7166536,1.85));
+  const key=new ns(16773336,3.0);key.position.set(-2.2,3.8,3.2);sc.add(key);
+  const rim=new ns(12570879,1.6);rim.position.set(2.4,1.8,-2.8);sc.add(rim);
+  const geo=await _m3dGeo(base,id,meta,!1);
+  const mat=_m3dMat();
+  const mesh=new ln(geo,mat);mesh.frustumCulled=!1;
+  const bb=meta.bb,cx=(bb[0]+bb[3])/2,cy=(bb[1]+bb[4])/2,cz=(bb[2]+bb[5])/2;
+  const span=Math.max(bb[3]-bb[0],bb[4]-bb[1],bb[5]-bb[2],.08);
+  const scl=1.05/span;
+  mesh.position.set(-cx*scl,-cy*scl,-cz*scl);mesh.scale.setScalar(scl);
+  const piv=new Qn;piv.add(mesh);sc.add(piv);
+  let yaw=.55,pitch=.22,spin=!reduced,drag=!1,px=0,py=0,velX=0,dead=!1,vis=!0,inView=!0,raf=0,lastT=0;
+  function resize(){const w=box.clientWidth||300,h=box.clientHeight||300;ren.setPixelRatio(Math.min(devicePixelRatio||1,2));ren.setSize(w,h,!1);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  function render(){piv.rotation.set(pitch,yaw,0);cam.position.set(0,.12,2.55);cam.lookAt(0,0,0);ren.render(sc,cam)}
+  const loop=t=>{if(dead||!vis||!inView||(!spin&&!drag&&Math.abs(velX)<1e-4)){raf=0;return}raf=requestAnimationFrame(loop);const dt=Math.max(0,Math.min(.05,(t-lastT)/1e3));lastT=t;if(!drag){if(spin)yaw+=dt*.55;if(Math.abs(velX)>1e-4){yaw+=velX*dt*60;velX*=Math.pow(.9,dt*60)}}render()};
+  const kick=()=>{if(!dead&&vis&&inView&&!raf&&(spin||drag||Math.abs(velX)>1e-4)){lastT=performance.now();raf=requestAnimationFrame(loop)}};
+  const onDown=e=>{if(e.button&&e.button!==0)return;drag=!0;velX=0;px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId)};
+  const onMove=e=>{if(!drag)return;const dx=e.clientX-px,dy=e.clientY-py;px=e.clientX;py=e.clientY;yaw+=dx*.013;pitch=qe(pitch+dy*.01,-1.35,1.35);velX=dx*.013;render()};
+  const onUp=()=>{if(!drag)return;drag=!1;kick()};
+  cv.addEventListener("pointerdown",onDown);cv.addEventListener("pointermove",onMove);cv.addEventListener("pointerup",onUp);cv.addEventListener("pointercancel",onUp);
+  const ro=new ResizeObserver(()=>{resize();render()});ro.observe(box);
+  const io=new IntersectionObserver(es=>{inView=es[0].isIntersecting;kick()});io.observe(box);
+  const onVis=()=>{vis=!document.hidden;kick()};document.addEventListener("visibilitychange",onVis);
+  const onLost=()=>{dispose()};cv.addEventListener("webglcontextlost",onLost);
+  resize();render();box.append(cv);kick();
+  function dispose(){if(dead)return;dead=!0;if(raf)cancelAnimationFrame(raf);ro.disconnect();io.disconnect();document.removeEventListener("visibilitychange",onVis);cv.removeEventListener("pointerdown",onDown);cv.removeEventListener("pointermove",onMove);cv.removeEventListener("pointerup",onUp);cv.removeEventListener("pointercancel",onUp);cv.removeEventListener("webglcontextlost",onLost);geo.dispose();mat.dispose();ren.dispose();cv.remove()}
+  return{
+    toggleSpin(){spin=!spin;if(spin)kick();return spin},
+    reset(){yaw=.55;pitch=.22;velX=0;render()},
+    snap(){render();return cv.toDataURL("image/png")},
+    cv,dispose
+  };
+}
+async function wardrobe(box,{base="m3d"}){
+  const idx=await _m3dIndex(base),bm=idx.items._bare;
+  if(!bm)throw new Error("missing _bare");
+  const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const cv=document.createElement("canvas");
+  cv.tabIndex=0;cv.setAttribute("aria-label","3D 鼠人试衣间，拖动旋转，点击互动");
+  const ren=new qa({canvas:cv,alpha:!0,antialias:!0,powerPreference:"high-performance"});
+  ren.outputColorSpace=en;ren.toneMapping=Sn;ren.shadowMap.enabled=!0;ren.shadowMap.type=Ti;
+  const sc=new Ss,cam=new nn(27,1,.1,20);
+  sc.add(new Fs(16774370,7166536,1.85));
+  const key=new ns(16773336,2.9);key.position.set(-2.4,4.6,3.8);key.castShadow=!0;
+  key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-1.6,right:1.6,top:1.6,bottom:-1.6,near:1,far:12});
+  key.shadow.radius=4;key.shadow.bias=-6e-4;key.shadow.normalBias=.012;sc.add(key);
+  const rim=new ns(12570879,1.55);rim.position.set(2.8,2.6,-3.2);sc.add(rim);
+  const flr=new ln(new wi(6,6),new Ls({color:1904648,opacity:.38}));flr.rotation.x=-Math.PI/2;flr.receiveShadow=!0;sc.add(flr);
+  const bones=bm.bones.map(()=>new ts),baseQ=[];
+  bm.bones.forEach((b,i)=>{bones[i].position.set(b[1],b[2],b[3]);const q=new Je(b[4],b[5],b[6],b[7]);bones[i].quaternion.copy(q);baseQ.push(q);if(b[0]>=0)bones[b[0]].add(bones[i])});
+  const root=new Qn;root.add(bones[0]);sc.add(root);
+  root.updateMatrixWorld(!0);
+  const inv=bones.map(b=>b.matrixWorld.clone().invert());
+  const skel=new Rs(bones,inv);
+  const bareGeo=await _m3dGeo(base,"_bare",bm,!0);
+  const bareMat=_m3dMat();
+  const bareMesh=new Ts(bareGeo,bareMat);bareMesh.bind(skel,new ne);bareMesh.castShadow=bareMesh.receiveShadow=!0;bareMesh.frustumCulled=!1;root.add(bareMesh);
+  const handGrip=new Qn;handGrip.position.set(0,-.14,.02);bones[8].add(handGrip);
+  const worn=new Map(),eqMat=_m3dMat();
+  let heldMesh=null,heldId=null;
+  const qTmp=new Je,eTmp=new Pn,setB=(i,rx,ry,rz)=>{if(!bones[i])return;eTmp.set(rx,ry,rz);bones[i].quaternion.copy(baseQ[i]).multiply(qTmp.setFromEuler(eTmp))};
+  let yaw=.22,camY=.74,dist=2.82,pose="idle",paused=!1,F=0,hit=9,hx=1,gait=0,walk=0,mad=0;
+  let drag=!1,moved=0,px=0,py=0,vel=0,dead=!1,vis=!0,inView=!0,raf=0,lastT=0;
+  function resize(){const w=box.clientWidth||360,h=box.clientHeight||420;ren.setPixelRatio(Math.min(devicePixelRatio||1,2));ren.setSize(w,h,!1);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  function step(dt){
+    F+=dt;if(!drag&&Math.abs(vel)>1e-4){yaw+=vel*dt*60;vel*=Math.pow(.9,dt*60)}
+    hit+=dt;const me=hit<1.4?Math.exp(-hit*4.2):0;
+    const tgtMad=pose==="mad"?1:hit<.9?.65:0;mad+=(tgtMad-mad)*Math.min(1,dt*7);
+    const tgtWalk=pose==="walk"?1:0;walk+=(tgtWalk-walk)*Math.min(1,dt*8);if(walk>.01)gait+=dt*8.2;
+    const br=reduced?0:Math.sin(F*1.9),sw=reduced?0:Math.sin(F*.7),shk=me*Math.cos(hit*19);
+    const un=Math.sin(gait)*walk,ri=Math.abs(Math.cos(gait))*walk;
+    const ly=un*.75,ry=-un*.75,lk=Math.max(0,-un)*.7,rk=Math.max(0,un)*.7,roll=un*.07;
+    const hop=hit<.42?Math.sin(hit/.42*Math.PI)*.13:0,sq=1-me*.16*Math.cos(hit*22);
+    root.position.set(hx*me*.08*(hit<.05?hit*20:1),hop+ri*.028,0);
+    root.scale.set((2-sq)**.5,sq,(2-sq)**.5);
+    root.rotation.set(0,yaw,roll);
+    const lookX=reduced?0:Math.sin(F*.6)*.14;
+    setB(0,0,0,sw*.018);setB(1,-shk*.2+br*.008,0,-sw*.012+shk*hx*.12);
+    setB(2,br*.016-shk*.16+mad*.05,lookX*.2,-roll*.6);setB(3,-br*.008+mad*.05,lookX*.4,0);
+    setB(4,-shk*.35-br*.008,lookX*.6,sw*.03+shk*hx*.35-roll*.6);
+    const bs=1+br*.012;bones[2].scale.set(bs,1,bs);bones[3].scale.set(1/bs,1,1/bs);bones[5].scale.copy(bones[3].scale);bones[7].scale.copy(bones[3].scale);
+    const ar=me*.9+mad*.12,as=un*.45,hold=heldMesh?1:0;
+    setB(5,-br*.03-ar*.5-as,0,-ar*.7);setB(6,-ar*.6-mad*.22,0,0);
+    setB(7,-br*.03-ar*.5+as-hold*.55,0,ar*.7+hold*.12);setB(8,-ar*.6-mad*.22-hold*.65,0,0);
+    setB(9,ly,0,0);setB(12,ry,0,0);setB(10,lk,0,0);setB(13,rk,0,0);
+    for(let i=15;i<Math.min(22,bones.length);i++)setB(i,me*.12,reduced?0:Math.sin(F*(1.6+mad*3.2+walk*1.8)-(i-15)*.55)*(.1+mad*.07),0);
+    cam.position.set(0,camY,dist);cam.lookAt(0,.54,0);
+  }
+  const loop=t=>{if(dead||!vis||!inView||paused){raf=0;return}raf=requestAnimationFrame(loop);const dt=Math.max(0,Math.min(.05,(t-lastT)/1e3));lastT=t;step(dt);ren.render(sc,cam)};
+  const kick=()=>{if(!dead&&vis&&inView&&!paused&&!raf){lastT=performance.now();raf=requestAnimationFrame(loop)}};
+  const onDown=e=>{if(e.button&&e.button!==0)return;drag=!0;moved=0;vel=0;px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId)};
+  const onMove=e=>{if(!drag)return;const dx=e.clientX-px,dy=e.clientY-py;px=e.clientX;py=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);yaw+=dx*.013;vel=dx*.013;camY=qe(camY+dy*.004,.35,1.25);if(paused)ren.render(sc,cam)};
+  const onUp=()=>{if(!drag)return;drag=!1;if(moved<6){hit=0;hx=Math.random()<.5?-1:1;if(paused){paused=!1;kick()}}};
+  cv.addEventListener("pointerdown",onDown);cv.addEventListener("pointermove",onMove);cv.addEventListener("pointerup",onUp);cv.addEventListener("pointercancel",onUp);
+  const ro=new ResizeObserver(()=>{resize();ren.render(sc,cam)});ro.observe(box);
+  const io=new IntersectionObserver(es=>{inView=es[0].isIntersecting;kick()});io.observe(box);
+  const onVis=()=>{vis=!document.hidden;kick()};document.addEventListener("visibilitychange",onVis);
+  const onLost=()=>{dispose()};cv.addEventListener("webglcontextlost",onLost);
+  resize();step(.016);ren.render(sc,cam);box.append(cv);kick();
+  function removeWear(id){const o=worn.get(id);if(!o)return;root.remove(o.m);o.g.dispose();worn.delete(id)}
+  function clearHeld(){if(heldMesh){handGrip.remove(heldMesh.m);heldMesh.g.dispose();heldMesh=null;heldId=null}}
+  function dispose(){if(dead)return;dead=!0;if(raf)cancelAnimationFrame(raf);ro.disconnect();io.disconnect();document.removeEventListener("visibilitychange",onVis);cv.removeEventListener("pointerdown",onDown);cv.removeEventListener("pointermove",onMove);cv.removeEventListener("pointerup",onUp);cv.removeEventListener("pointercancel",onUp);cv.removeEventListener("webglcontextlost",onLost);for(const id of [...worn.keys()])removeWear(id);clearHeld();bareGeo.dispose();bareMat.dispose();eqMat.dispose();flr.geometry.dispose();flr.material.dispose();ren.dispose();cv.remove()}
+  return{
+    items:idx.items,
+    async equip(id){
+      const meta=idx.items[id];if(!meta)return;
+      if(meta.k==="wear"){
+        if(worn.has(id)){removeWear(id);return!1}
+        const slots=new Set(meta.slots||[meta.slot]);
+        for(const[oid,o]of[...worn.entries()]){const os=o.meta.slots||[o.meta.slot];if(os.some(s=>slots.has(s)))removeWear(oid)}
+        const g=await _m3dGeo(base,id,meta,!0);if(dead){g.dispose();return!1}
+        const m=new Ts(g,eqMat);m.bind(skel,new ne);m.castShadow=m.receiveShadow=!0;m.frustumCulled=!1;root.add(m);
+        worn.set(id,{m,g,meta});return!0;
+      }else if(meta.k==="weapon"||meta.k==="tool"){
+        if(heldId===id){clearHeld();return!1}
+        clearHeld();
+        const g=await _m3dGeo(base,id,meta,!1);if(dead){g.dispose();return!1}
+        const m=new ln(g,eqMat);m.castShadow=m.receiveShadow=!0;m.frustumCulled=!1;
+        const [roll,gripY]=meta.grip||[0,.22];
+        const piv=new Qn;piv.rotation.set(Math.PI*.35,0,roll);m.position.set(0,0,gripY);piv.add(m);
+        handGrip.add(piv);heldMesh={m:piv,g,meta};heldId=id;return!0;
+      }
+      return!1;
+    },
+    clearAll(){for(const id of [...worn.keys()])removeWear(id);clearHeld()},
+    equipped(){return[...worn.keys(),...(heldId?[heldId]:[])]},
+    setFur(rgb){bareMat.color.setRGB(rgb[0],rgb[1],rgb[2]);if(paused)ren.render(sc,cam)},
+    setPose(p){if(p==="poke"){hit=0;hx=Math.random()<.5?-1:1;if(paused){paused=!1;kick()}return}pose=p;if(paused){paused=!1;kick()}},
+    togglePause(){paused=!paused;if(!paused)kick();return paused},
+    snap(){ren.render(sc,cam);return cv.toDataURL("image/png")},
+    cv,dispose
+  };
+}
+export{Yx as start,preview,previewItem,wardrobe,nm as ratIds};
 /*! Bundled license information:
 
 three/build/three.core.js:
