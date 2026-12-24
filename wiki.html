@@ -85,6 +85,21 @@ h2.s{font-size:29px;margin:30px 0 12px;padding-bottom:7px;border-bottom:1.5px so
 .box{background:var(--deep);color:var(--cream);border-radius:4px;overflow:hidden;grid-column:2;grid-row:1/9}
 .box h2{font-size:27px;text-align:center;padding:12px}
 .box .main{border:0;padding:0;border-radius:0;width:100%;display:block;aspect-ratio:1;background:var(--pic)}.box .main.w{aspect-ratio:16/10}.box .main img{width:100%;height:100%;object-fit:cover}.box .main.f img{object-fit:contain}
+.box .media{position:relative}
+.box .btn3d{position:absolute;right:8px;bottom:8px;z-index:2;min-height:34px;padding:0 12px;border:1.5px solid #f0e7d9b0;border-radius:4px;background:#1d1511d9;color:var(--cream);font-size:13.5px;font-weight:600;letter-spacing:.02em;backdrop-filter:blur(4px)}
+.box .btn3d:hover{background:var(--red);border-color:var(--red);color:#fff}
+.box .stage3d{position:relative;width:100%;aspect-ratio:1;background:var(--pic);overflow:hidden;touch-action:none;cursor:grab}
+.box .stage3d:active{cursor:grabbing}
+.box .stage3d canvas{display:block;width:100%;height:100%;outline:none}
+.box .stage3d[data-bg="1"]{background:#1d1511}
+.box .stage3d[data-bg="2"]{background:#e6dccb}
+.box .stage3d[data-bg="3"]{background:repeating-conic-gradient(#7d7467 0 25%,#998f7f 0 50%) 0 0/20px 20px}
+.box .stage3d .hint3d{position:absolute;left:8px;top:8px;margin:0;padding:2px 8px;border-radius:3px;background:#1d1511b8;color:var(--cream2);font-size:12px;pointer-events:none}
+.box .ctrl3d{display:flex;flex-wrap:wrap;gap:5px;padding:8px 8px 6px;border-bottom:1px solid #ffffff24;background:#16100d}
+.box .ctrl3d button{min-height:30px;padding:0 9px;border:1px solid #ffffff33;border-radius:4px;background:none;color:var(--cream2);font-size:13px}
+.box .ctrl3d button:hover{color:var(--cream);border-color:var(--cream2)}
+.box .ctrl3d button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.box .ctrl3d .sp{margin-inline-start:auto}
 .th{display:flex;gap:4px;padding:4px;flex-wrap:wrap}.th button{width:58px;height:58px;padding:0;border:2px solid transparent;border-radius:4px;overflow:hidden;background:var(--pic)}.th button[aria-pressed=true]{border-color:var(--cream)}.th img{width:100%;height:100%;object-fit:cover}
 .box dl{margin:0;padding:4px 14px 12px}.box dl div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid #ffffff24;font-size:15px;line-height:1.55}.box dl div:first-child{border:0}.box dt{color:var(--cream2)}.box dd{margin:0}.box kbd{background:var(--cream);color:var(--deep)}
 .make{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}.make a,.make span.p{width:104px;text-align:center;text-decoration:none;font-size:14.5px;line-height:1.35}.make .pic{aspect-ratio:1;margin-bottom:4px;box-shadow:inset 0 0 0 1.5px var(--line)}.make i{font:400 30px/1 var(--head);padding-bottom:22px}.make a:hover{text-decoration:underline;text-decoration-color:var(--red)}
@@ -110,6 +125,10 @@ const {pages:P,cats:C,groups:G,start:ST,fresh:FR}=WIKI,$=i=>document.getElementB
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const by={},nm={},cb={};P.forEach(p=>{by[p.id]=p;nm[p.n]=p});C.forEach(c=>cb[c.id]=c);
 const src=i=>`img/${i}.webp`,wide=i=>/^[sg]_/.test(i),pic=i=>`<div class="pic"><img loading="lazy" src="${src(i)}" alt=""></div>`;
+const RAT3D=new Set(['tenant0','citizen0','tenant1','guard','lord','noble1','merchant1','citizen1']);
+const ratId=i=>{const m=/^fit_rat_([a-z0-9]+)$/.exec(i||'');return m&&RAT3D.has(m[1])?m[1]:null};
+let act3d=null,mod3d=null,bg3d=0;
+const kill3d=()=>{if(act3d){try{act3d.dispose()}catch{}act3d=null}};
 const inCat=c=>P.filter(p=>p.c===c.id);
 const plain=p=>(p.w||p.o||(p.r?'用'+p.r[0].in.map(x=>x[0]).join('、')+'做':'')||'').slice(0,60);
 const keys=s=>s.replace(/(?<![A-Za-z0-9])(?!X的|X家|N%|N”|T 字|T字)(Esc|Tab|RT|LT|RB|LB|F1|F9|[A-Z])(?![A-Za-z0-9])/g,'<kbd>$1</kbd>');
@@ -165,16 +184,55 @@ function entry(p){
   if(made.length)b+=`<h2 class="s">能拿来做<small>${made.length} 样</small></h2><div class="row">${made.map(small).join('')}</div>`;
   if(shots.length&&(p.im.length>1))b+=`<h2 class="s">游戏里的样子</h2><div class="shots">${shots.map(i=>`<button class="pic" data-big="${i}" aria-label="看大图"><img loading="lazy" src="${src(i)}" alt=""></button>`).join('')}</div>`;
   if(said.length)b+=`<h2 class="s">提到它的条目</h2><div class="row">${said.map(small).join('')}</div>`;
-  const f=p.im[0];
+  const f=p.im[0],rid=ratId(f);
   page.innerHTML=`<p class="crumb"><a href="#home">百科</a> / ${esc(g.n)} / <a href="#${c.id}">${esc(c.n)}</a></p><h1 class="ttl">${esc(p.n)}</h1>
-  <div class="art"><aside class="box"><h2>${esc(p.n)}</h2><button class="main ${wide(f)?'w':''}" id="main" data-big="${f}" aria-label="看大图"><img src="${src(f)}" alt="${esc(p.n)}"></button>${p.im.length>1?`<div class="th">${p.im.map((i,n)=>`<button data-im="${i}" aria-pressed="${!n}" aria-label="第 ${n+1} 张图"><img src="${src(i)}" alt=""></button>`).join('')}</div>`:''}<dl>${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl></aside><div class="txt">${b}</div></div>
+  <div class="art"><aside class="box"><h2>${esc(p.n)}</h2><div class="media"><button class="main ${wide(f)?'w':''}" id="main" data-big="${f}" aria-label="看大图"><img src="${src(f)}" alt="${esc(p.n)}"></button><div class="stage3d" id="stage3d" hidden><p class="hint3d">拖动旋转 · 点击互动</p></div><button class="btn3d" id="open3d" data-rat="${rid||''}" ${rid?'':'hidden'}>3D 查看</button></div><div class="ctrl3d" id="ctrl3d" hidden><button data-pose="idle" aria-pressed="true">待机</button><button data-pose="walk" aria-pressed="false">走路</button><button data-pose="mad" aria-pressed="false">瞪人</button><button data-pose="poke">戳一下</button><button class="sp" data-act3d="bg" title="切换背景 (按键 0)">换底</button><button data-act3d="snap" title="保存透明底 PNG">存图</button><button data-act3d="close">静图</button></div>${p.im.length>1?`<div class="th">${p.im.map((i,n)=>`<button data-im="${i}" aria-pressed="${!n}" aria-label="第 ${n+1} 张图"><img src="${src(i)}" alt=""></button>`).join('')}</div>`:''}<dl>${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl></aside><div class="txt">${b}</div></div>
   <details class="nav" open><summary>${esc(c.n)}</summary><p>${L.map(x=>`<a href="#${x.id}" class="${x===p?'on':''}">${esc(x.n)}</a>`).join(' ')}</p></details>
   <div class="pn">${L[i-1]?`<a href="#${L[i-1].id}">上一页：${esc(L[i-1].n)}</a>`:'<span></span>'}${L[i+1]?`<a href="#${L[i+1].id}">下一页：${esc(L[i+1].n)}</a>`:''}</div>`;
 }
+const close3d=()=>{kill3d();const st=$('stage3d'),ct=$('ctrl3d'),m=$('main'),ob=$('open3d');if(st)st.hidden=true;if(ct)ct.hidden=true;if(m)m.hidden=false;if(ob)ob.hidden=!ob.dataset.rat};
+async function open3d(id){
+  const st=$('stage3d'),ct=$('ctrl3d'),m=$('main'),ob=$('open3d');if(!st||!id)return;
+  kill3d();bg3d=0;st.dataset.bg='0';
+  m.hidden=true;ob.hidden=true;st.hidden=false;ct.hidden=false;
+  st.querySelector('.hint3d').textContent='3D 加载中…';
+  ct.querySelectorAll('[data-pose]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.pose==='idle'));
+  try{
+    mod3d=mod3d||await import('./rats.js?v=wiki3d');
+    if(!$('stage3d')||$('stage3d')!==st||st.hidden)return;
+    act3d=await mod3d.preview(st,{url:'rats.bin?v=54ac10aa',id});
+    st.querySelector('.hint3d').textContent='拖动旋转 · 点击互动';
+    act3d.cv.addEventListener('keydown',e=>{
+      if(!act3d)return;
+      if(e.key==='1')setPose3d('idle');
+      else if(e.key==='2')setPose3d('walk');
+      else if(e.key==='3')setPose3d('mad');
+      else if(e.key==='4')act3d.setPose('poke');
+      else if(e.key==='0'){bg3d=(bg3d+1)%4;st.dataset.bg=String(bg3d)}
+      else if(e.key===' '){e.preventDefault();act3d.togglePause()}
+    });
+  }catch(err){
+    close3d();
+    if(ob){ob.textContent='3D 不可用';ob.disabled=true}
+  }
+}
+const setPose3d=p=>{if(!act3d)return;act3d.setPose(p);if(p!=='poke'){const ct=$('ctrl3d');if(ct)ct.querySelectorAll('[data-pose]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.pose===p))}};
 const big=$('big');
-page.addEventListener('click',e=>{const t=e.target.closest('[data-im]'),b=e.target.closest('[data-big]');
-  if(t){const m=$('main'),i=t.dataset.im;m.dataset.big=i;m.className='main '+(wide(i)?'w':'');m.firstChild.src=src(i);t.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===t))}
-  else if(b){big.querySelector('img').src=src(b.dataset.big);big.showModal()}});
+page.addEventListener('click',e=>{
+  const o3=e.target.closest('#open3d'),p3=e.target.closest('[data-pose]'),a3=e.target.closest('[data-act3d]');
+  if(o3){open3d(o3.dataset.rat);return}
+  if(p3){setPose3d(p3.dataset.pose);return}
+  if(a3){
+    const act=a3.dataset.act3d,st=$('stage3d');
+    if(act==='close')close3d();
+    else if(act==='bg'&&st){bg3d=(bg3d+1)%4;st.dataset.bg=String(bg3d)}
+    else if(act==='snap'&&act3d){const a=document.createElement('a');a.href=act3d.snap();a.download=`ratfolk-${$('open3d')?.dataset.rat||'rat'}.png`;a.click()}
+    return;
+  }
+  const t=e.target.closest('[data-im]'),b=e.target.closest('[data-big]');
+  if(t){close3d();const m=$('main'),i=t.dataset.im,ob=$('open3d'),rid=ratId(i);m.dataset.big=i;m.className='main '+(wide(i)?'w':'');m.firstChild.src=src(i);if(ob){ob.dataset.rat=rid||'';ob.hidden=!rid;ob.disabled=false;ob.textContent='3D 查看'}t.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===t))}
+  else if(b){big.querySelector('img').src=src(b.dataset.big);big.showModal()}
+});
 big.onclick=e=>{if(e.target.tagName!=='IMG')big.close()};
 // 搜
 const score=(p,q)=>p.n===q?5:p.n.startsWith(q)?4:p.n.includes(q)?3:cb[p.c].n.includes(q)?2:((p.w||'')+(p.h||'')+(p.o||'')+(p.where||'')+(p.drop||'')).toLowerCase().includes(q)?1:0;
@@ -188,6 +246,7 @@ q.onkeydown=e=>{const A=[...sug.querySelectorAll('a')];if(e.key==='Escape')sug.h
 sug.onclick=e=>{if(e.target.closest('a')){sug.hidden=true;q.value=''}};
 function results(){const v=q.value.trim(),L=v?find(v):[];page.innerHTML=`<h1 class="ttl">${v?`搜“${esc(v)}”`:'搜百科'}<small>${L.length} 页</small></h1>${L.length?`<div class="grid">${L.map(tile).join('')}</div>`:'<p>没搜到。换个词试试，比如“偷”“领主”“铁锭”。</p>'}`}
 function route(first){
+  kill3d();
   const h=location.hash.slice(1),p=by[h],c=cb[h];
   if(p)entry(p);else if(c)cat(c);else if(h==='search')results();else home();
   const g=p||c?G.findIndex(g=>g.c.includes(p?p.c:c.id)):-1;
