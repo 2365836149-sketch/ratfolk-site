@@ -4595,36 +4595,92 @@ async function wardrobe(box,{base="m3d"}){
   const bareGeo=await _m3dGeo(base,"_bare",bm,!0);
   const bareMat=_m3dMat();
   const bareMesh=new Ts(bareGeo,bareMat);bareMesh.bind(skel,new ne);bareMesh.castShadow=bareMesh.receiveShadow=!0;bareMesh.frustumCulled=!1;root.add(bareMesh);
-  const handGrip=new Qn;handGrip.position.set(0,-.14,.02);bones[8].add(handGrip);
+  const wrist=new Qn;wrist.position.copy(bones[8].position);bones[8].add(wrist);
+  const handR=new Qn;handR.rotation.set(-75*Math.PI/180,0,0,"YXZ");wrist.add(handR);
+  const gripN=new Qn;gripN.rotation.set(113*Math.PI/180,0,0,"YXZ");handR.add(gripN);
   const worn=new Map(),eqMat=_m3dMat();
-  let heldMesh=null,heldId=null;
-  const qTmp=new Je,eTmp=new Pn,setB=(i,rx,ry,rz)=>{if(!bones[i])return;eTmp.set(rx,ry,rz);bones[i].quaternion.copy(baseQ[i]).multiply(qTmp.setFromEuler(eTmp))};
-  let yaw=.22,camY=.74,dist=2.82,pose="idle",paused=!1,F=0,hit=9,hx=1,gait=0,walk=0,mad=0;
+  let heldMesh=null,heldId=null,heldWield=0,heldLong=!1,heldShortPole=!1;
+  const WIELD1=new Set(["item_Sword0","item_Axe0","item_Axe1","item_Axe2","item_IronPick0","item_Club0","item_BoneClub0","item_ToothClub0","item_Hammer0","item_Hammer1","item_WarHammer0","item_Cleaver0","item_Sickle0","item_Flail0","item_Greatsword0"]);
+  const WIELD2=new Set(["item_Spear0","item_Spear1","item_Spear2","item_Pike0","item_Halberd0","item_Pitchfork0","item_Javelin0","item_Rapier0","item_Knife0","item_Knife1","item_Knife2","item_Hoe0","item_DungLadle0","item_Fork0"]);
+  const WIELD3=new Set(["item_Torch0","item_Bow0","item_Crossbow0","item_Gun0","item_Pistol0","item_Blowpipe0","item_Sling0","item_FishNet0"]);
+  const wieldOf=id=>WIELD1.has(id)?1:WIELD2.has(id)?2:WIELD3.has(id)?3:1;
+  const idleWrist=w=>w===1?1.88:w===2?1.0:w===3?-.25:0;
+  const swingWrist=(w,k)=>w===2?2.26+(2.88-2.26)*k:2.15+(1.98-2.15)*k;
+  const gaitFoot=(u,duty)=>{u=((u%1)+1)%1;if(u<duty)return[1-2*u/duty,-1];const w=(u-duty)/(1-duty),m=-2/duty*(1-duty),w2=w*w,w3=w2*w;return[(2*w3-3*w2+1)*-1+(w3-2*w2+w)*m+(-2*w3+3*w2)+(w3-w2)*m,w]};
+  const sm=(a0,b0,x)=>{x=qe((x-a0)/(b0-a0),0,1);return x*x*(3-2*x)};
+  const eTmp=new Pn,setR=(i,rx,ry=0,rz=0)=>{if(!bones[i])return;eTmp.set(rx,ry,rz,"YXZ");bones[i].quaternion.setFromEuler(eTmp)};
+  const hipRest=new z(bm.bones[0][1],bm.bones[0][2],bm.bones[0][3]);
+  let yaw=.22,camY=.74,dist=2.82,pose="idle",paused=!1,F=0,hit=9,hx=1,phase=0,mov=0,mad=0,swingT=0;
   let drag=!1,moved=0,px=0,py=0,vel=0,dead=!1,vis=!0,inView=!0,raf=0,lastT=0;
   function resize(){const w=box.clientWidth||360,h=box.clientHeight||420;ren.setPixelRatio(Math.min(devicePixelRatio||1,2));ren.setSize(w,h,!1);cam.aspect=w/h;cam.updateProjectionMatrix()}
   function step(dt){
     F+=dt;if(!drag&&Math.abs(vel)>1e-4){yaw+=vel*dt*60;vel*=Math.pow(.9,dt*60)}
     hit+=dt;const me=hit<1.4?Math.exp(-hit*4.2):0;
     const tgtMad=pose==="mad"?1:hit<.9?.65:0;mad+=(tgtMad-mad)*Math.min(1,dt*7);
-    const tgtWalk=pose==="walk"?1:0;walk+=(tgtWalk-walk)*Math.min(1,dt*8);if(walk>.01)gait+=dt*8.2;
-    const br=reduced?0:Math.sin(F*1.9),sw=reduced?0:Math.sin(F*.7),shk=me*Math.cos(hit*19);
-    const un=Math.sin(gait)*walk,ri=Math.abs(Math.cos(gait))*walk;
-    const ly=un*.75,ry=-un*.75,lk=Math.max(0,-un)*.7,rk=Math.max(0,un)*.7,roll=un*.07;
-    const hop=hit<.42?Math.sin(hit/.42*Math.PI)*.13:0,sq=1-me*.16*Math.cos(hit*22);
-    root.position.set(hx*me*.08*(hit<.05?hit*20:1),hop+ri*.028,0);
+    const tgtMov=pose==="walk"?1:0;mov+=(tgtMov-mov)*Math.min(1,dt*8);
+    if(mov>.01)phase=(phase+dt*7.6)%(Math.PI*2);
+    if(pose==="swing")swingT=(swingT+dt*1.15)%1;else swingT=0;
+    const duty=.55,legA=.55;
+    const [pL,wL]=gaitFoot(phase/(Math.PI*2),duty),[pR,wR]=gaitFoot(phase/(Math.PI*2)+.5,duty);
+    const s=(pL-pR)*.5;
+    const breath=reduced?0:Math.sin(F*1.6),shk=me*Math.cos(hit*19);
+    const hunch=.12+breath*.015-mad*.08;
+    const mid=Math.cos((phase/(Math.PI*2)-duty*.5)*Math.PI*4);
+    const bob=mid*.007*mov,sway=s*.022*mov;
+    const hop=hit<.42?Math.sin(hit/.42*Math.PI)*.11:0,sq=1-me*.14*Math.cos(hit*22);
+    root.position.set(hx*me*.07*(hit<.05?hit*20:1),hop,0);
     root.scale.set((2-sq)**.5,sq,(2-sq)**.5);
-    root.rotation.set(0,yaw,roll);
-    const lookX=reduced?0:Math.sin(F*.6)*.14;
-    setB(0,0,0,sw*.018);setB(1,-shk*.2+br*.008,0,-sw*.012+shk*hx*.12);
-    setB(2,br*.016-shk*.16+mad*.05,lookX*.2,-roll*.6);setB(3,-br*.008+mad*.05,lookX*.4,0);
-    setB(4,-shk*.35-br*.008,lookX*.6,sw*.03+shk*hx*.35-roll*.6);
-    const bs=1+br*.012;bones[2].scale.set(bs,1,bs);bones[3].scale.set(1/bs,1,1/bs);bones[5].scale.copy(bones[3].scale);bones[7].scale.copy(bones[3].scale);
-    const ar=me*.9+mad*.12,as=un*.45,hold=heldMesh?1:0;
-    setB(5,-br*.03-ar*.5-as,0,-ar*.7);setB(6,-ar*.6-mad*.22,0,0);
-    setB(7,-br*.03-ar*.5+as-hold*.55,0,ar*.7+hold*.12);setB(8,-ar*.6-mad*.22-hold*.65,0,0);
-    setB(9,ly,0,0);setB(12,ry,0,0);setB(10,lk,0,0);setB(13,rk,0,0);
-    for(let i=15;i<Math.min(22,bones.length);i++)setB(i,me*.12,reduced?0:Math.sin(F*(1.6+mad*3.2+walk*1.8)-(i-15)*.55)*(.1+mad*.07),0);
-    cam.position.set(0,camY,dist);cam.lookAt(0,.54,0);
+    root.rotation.set(0,yaw,0);
+    const wv=heldMesh?heldWield:0;
+    const shK=wv===1&&heldLong&&pose!=="swing"?1:0;
+    const idleW=wv===2?(heldShortPole?idleWrist(1):-.45):wv===1?(idleWrist(1)*(1-shK)+.85*shK):idleWrist(wv);
+    const pw=pose==="swing"?(1-swingT):0;
+    let sbl=0,sk=1,syaw=0,swrist=idleW;
+    if(wv>0&&pw>0){
+      sbl=sm(0,.3,pw)*(1-sm(.85,1,pw));
+      sk=wv===2?sm(.55,.85,pw):sm(.5,.88,pw);
+      syaw=wv===2?(-.3+.75*sk):(-.55+1.2*sk);
+      swrist=idleW+(swingWrist(wv,sk)-idleW)*sbl;
+    }
+    handR.rotation.set(-75*Math.PI/180+swrist,0,0,"YXZ");
+    const edgeTurn=wv===1?sm(0,.35,sbl)*Math.PI:0;
+    gripN.rotation.set(113*Math.PI/180,edgeTurn,0,"XYZ");
+    bones[0].position.set(hipRest.x+sway,hipRest.y+bob,hipRest.z+(wv===2?.1*(1-sk)*sbl:0));
+    const swingL=-pL*legA*mov,swingR=-pR*legA*mov,swing=(swingL-swingR)*.5;
+    const kneeL=.12+(wL>=0?Math.sin(wL*Math.PI)*.55:0)*mov;
+    const kneeR=.12+(wR>=0?Math.sin(wR*Math.PI)*.55:0)*mov;
+    const lookX=reduced?0:Math.sin(F*.7)*.12*(1-mov);
+    setR(0,hunch*.3+shk*.15,s*.07*mov,-s*.04*mov);
+    setR(1,hunch*.5-shk*.2,-s*.06*mov+syaw*.4*sbl,s*.03*mov+shk*hx*.1);
+    setR(2,hunch*.5-shk*.15+mad*.05,-s*.12*mov+syaw*.8*sbl,0);
+    setR(3,-hunch*.5+mad*.05,-syaw*sbl+lookX*.3,0);
+    setR(4,-hunch*.4+breath*.02+Math.cos(phase*2)*.035*mov-shk*.3,lookX,shk*hx*.25);
+    setR(9,-hunch*.3+swingL-kneeL*.5,0,-.04);setR(10,kneeL,0,0);setR(11,-kneeL*.5+Math.max(0,swingL)*.5,0,0);
+    setR(12,-hunch*.3+swingR-kneeR*.5,0,.04);setR(13,kneeR,0,0);setR(14,-kneeR*.5+Math.max(0,swingR)*.5,0,0);
+    const armBase=-hunch*.9,spread=.12+(worn.size?.14:0)+mad*.15;
+    const armSwing=swing*.8;
+    let aL=armBase+armSwing,aR=armBase-armSwing;
+    let eL=-.25-Math.max(0,-swing)*.5,eR=-.25-Math.max(0,swing)*.5;
+    let zL=-spread,zR=spread;
+    if(wv>0){
+      let iaR=aR*.6,ieR=-.35;
+      if(shK>0){iaR=-.75;ieR=-1.85}
+      const xR=wv===2?(-1.5+1.05*sk):(-.65-1.95*sk);
+      const zr=wv===2?(.02+.28*sk):(-.55+1.3*sk);
+      const fR=wv===2?(-.08-1.67*sk):(-.12-.78*sk);
+      aR=iaR+(xR-iaR)*sbl;zR=spread+(zr-spread)*sbl;eR=ieR+(fR-ieR)*sbl;
+      if(wv===2){aL=aL+(-1.45+.45*sk-aL)*sbl;zL=zL+(.55-zL)*sbl;eL=eL+(-.9-.5*sk-eL)*sbl}
+    }
+    const ar=me*.8;
+    setR(5,aL-ar*.5,0,zL-ar*.5);setR(6,eL-ar*.5,0,0);
+    setR(7,aR-ar*.5,0,zR+ar*.5);setR(8,eR-ar*.5,0,0);
+    for(let i=0;i<7&&15+i<bones.length;i++){
+      const wave=(reduced?0:Math.sin(F*(3+mad*2)-i*.7)*.16)+Math.sin(phase-i*.6)*.2*mov;
+      setR(15+i,i===0?.12:i<=3?-.09:.1,wave,0);
+    }
+    const tgtDist=heldMesh&&(heldWield===2||heldLong)?3.3:2.82;
+    dist+=(tgtDist-dist)*Math.min(1,dt*6);
+    cam.position.set(0,camY,dist);cam.lookAt(0,heldMesh&&heldWield===2?.66:.54,0);
   }
   const loop=t=>{if(dead||!vis||!inView||paused){raf=0;return}raf=requestAnimationFrame(loop);const dt=Math.max(0,Math.min(.05,(t-lastT)/1e3));lastT=t;step(dt);ren.render(sc,cam)};
   const kick=()=>{if(!dead&&vis&&inView&&!paused&&!raf){lastT=performance.now();raf=requestAnimationFrame(loop)}};
@@ -4638,7 +4694,7 @@ async function wardrobe(box,{base="m3d"}){
   const onLost=()=>{dispose()};cv.addEventListener("webglcontextlost",onLost);
   resize();step(.016);ren.render(sc,cam);box.append(cv);kick();
   function removeWear(id){const o=worn.get(id);if(!o)return;root.remove(o.m);o.g.dispose();worn.delete(id)}
-  function clearHeld(){if(heldMesh){handGrip.remove(heldMesh.m);heldMesh.g.dispose();heldMesh=null;heldId=null}}
+  function clearHeld(){if(heldMesh){gripN.remove(heldMesh.m);heldMesh.g.dispose();heldMesh=null;heldId=null;heldWield=0;heldLong=!1;heldShortPole=!1}}
   function dispose(){if(dead)return;dead=!0;if(raf)cancelAnimationFrame(raf);ro.disconnect();io.disconnect();document.removeEventListener("visibilitychange",onVis);cv.removeEventListener("pointerdown",onDown);cv.removeEventListener("pointermove",onMove);cv.removeEventListener("pointerup",onUp);cv.removeEventListener("pointercancel",onUp);cv.removeEventListener("webglcontextlost",onLost);for(const id of [...worn.keys()])removeWear(id);clearHeld();bareGeo.dispose();bareMat.dispose();eqMat.dispose();flr.geometry.dispose();flr.material.dispose();ren.dispose();cv.remove()}
   return{
     items:idx.items,
@@ -4657,8 +4713,15 @@ async function wardrobe(box,{base="m3d"}){
         const g=await _m3dGeo(base,id,meta,!1);if(dead){g.dispose();return!1}
         const m=new ln(g,eqMat);m.castShadow=m.receiveShadow=!0;m.frustumCulled=!1;
         const [roll,gripY]=meta.grip||[0,.22];
-        const piv=new Qn;piv.rotation.set(Math.PI*.35,0,roll);m.position.set(0,0,gripY);piv.add(m);
-        handGrip.add(piv);heldMesh={m:piv,g,meta};heldId=id;return!0;
+        const q1=new Je().setFromAxisAngle(new z(1,0,0),-Math.PI/2);
+        const q2=new Je().setFromAxisAngle(new z(0,0,1),-roll);
+        m.quaternion.copy(q1).multiply(q2);m.position.set(0,gripY,0);
+        gripN.add(m);heldMesh={m,g,meta};heldId=id;
+        heldWield=wieldOf(id);
+        const span=(meta.bb[5]-meta.bb[2]);
+        heldLong=heldWield===1&&span>.85;
+        heldShortPole=heldWield===2&&span<.45;
+        return!0;
       }
       return!1;
     },
