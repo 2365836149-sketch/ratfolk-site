@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Ratfolk</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A world of nothing but rats. Steal, rob, and brawl as you please—every rat knows your face and remembers what you did.">
+<meta property="og:title" content="Ratfolk"><meta property="og:description" content="A world of nothing but rats. Every rat knows your face and remembers what you did."><meta property="og:image" content="https://ratfolk.app/shots/s01.webp">
+<link rel="alternate" hreflang="zh-CN" href="https://ratfolk.app/">
+<link rel="alternate" hreflang="en" href="https://ratfolk.app/en/">
+<style>
+:root{color-scheme:light;--bg:#998f7f;--ink:#15100c;--dim:#2f2720;--line:#7f7566;--field:#aaa090;--rule:#15100c;
+--deep:#1d1511;--deep2:#2a201a;--cream:#f0e7d9;--cream2:#d8ccba;--red:#b3261a;--redt:#7d1309;--pic:#998f7f;
+--head:"Georgia","Palatino Linotype","Book Antiqua","Times New Roman",serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1d1814;--ink:#f0e7d9;--dim:#b9ad9c;--line:#3d342c;--field:#2a231d;--rule:#8d8071;--redt:#ff9a86}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1d1814;--ink:#f0e7d9;--dim:#b9ad9c;--line:#3d342c;--field:#2a231d;--rule:#8d8071;--redt:#ff9a86}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--body);overflow-x:hidden;overflow-x:clip}
+h1,h2,h3.x{font-family:var(--head);font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.in{max-width:1240px;margin:auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.site{position:sticky;top:0;z-index:20;background:var(--deep);color:var(--cream)}
+.site .in{display:flex;align-items:center;gap:8px 20px;min-height:60px}
+.logo{font:400 28px/1 var(--head);text-decoration:none;margin-inline-end:auto;padding:8px 0}
+.site nav{display:flex;gap:2px}
+.site nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:var(--cream2);border-radius:4px}
+.site nav a:hover{color:var(--cream);background:#ffffff14}.site nav a.on{color:var(--cream);box-shadow:inset 0 -3px var(--red);border-radius:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:4px;border:1.5px solid var(--red);background:var(--red);color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{background:#96190f;border-color:#96190f}
+.btn.line{background:none;border-color:currentColor;color:inherit}.btn.line:hover{background:#15100c1f}
+.pic{background:var(--pic);border-radius:4px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+kbd{font:600 .86em/1.4 var(--body);display:inline-block;min-width:1.7em;text-align:center;padding:0 .4em;margin:0 1px;border-radius:4px;background:var(--deep);color:var(--cream)}
+footer{background:var(--deep);color:var(--cream2);padding:26px 0 calc(30px + env(safe-area-inset-bottom));font-size:14px}
+footer .in{display:flex;gap:6px 22px;flex-wrap:wrap}
+dialog.big{border:0;padding:0;background:none;color:var(--cream);max-width:96vw;max-height:96vh;max-height:96dvh;margin:auto}
+dialog.big::backdrop{background:#0d0906e6}
+dialog.big img{max-width:96vw;max-height:84vh;max-height:84dvh;margin:auto;border-radius:4px}
+dialog.big p{margin:10px 0 0;text-align:center}
+dialog.big button{display:block;margin:8px auto 0;min-height:44px;padding:0 22px;border:1.5px solid #8d8071;border-radius:4px;background:none;color:inherit}
+@media(max-width:620px){.site nav a{padding:0 8px;font-size:15px}.logo{font-size:24px}.site .in{gap:6px}.hs{display:none!important}}
+@media(max-height:480px){.site{position:static}html{scroll-padding-top:12px}}
+</style>
+<style>
+.hero{background:#998f7f;color:#15100c;overflow:hidden;overflow:clip}
+.hero .in{padding-top:clamp(28px,5vw,60px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 56px;align-items:end}
+.hero h1{font-size:clamp(76px,13vw,168px);line-height:.92;letter-spacing:-.02em}
+.hero p{font-size:clamp(18px,2vw,22px);line-height:1.55;margin:0 0 20px;max-width:28em}
+.hero .go{display:flex;gap:10px;flex-wrap:wrap;padding-bottom:8px}
+.hero{position:relative}.hero .in{position:relative;z-index:1;pointer-events:none}.hero .in a{pointer-events:auto}
+.stage{position:relative;height:clamp(330px,37vw,560px);margin-top:-34px}
+.lineup{position:absolute;left:50%;bottom:0;width:max(100%,860px);max-width:none;height:calc(100% - 34px);transform:translateX(-50%);object-fit:cover;object-position:50% 100%;transition:opacity .5s}
+.stage canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;animation:in .6s}
+.jail{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:#15100c;color:#e9dfcd;font:400 clamp(36px,6vw,76px)/1.1 var(--head);opacity:0;pointer-events:none;transition:opacity .5s;text-align:center;padding:0 16px}.jail.on{opacity:1;transition-duration:.09s}.live .lineup{opacity:0}@keyframes in{from{opacity:0}}
+#say{position:relative;z-index:1;pointer-events:none;margin:0;max-width:none;min-height:2.3em;text-align:center;font:400 clamp(20px,2vw,25px)/1.25 var(--head);padding:8px 16px 14px}#say:not(:empty){animation:say .35s}@keyframes say{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.stage canvas,#say:not(:empty){animation:none}.lineup{transition:none}}
+section{padding:clamp(40px,6vw,76px) 0 0}
+section h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}
+.sub{margin:0 0 26px;color:var(--dim);max-width:48em}
+.dark{background:var(--deep);color:var(--cream);margin-top:clamp(40px,6vw,76px);padding-bottom:clamp(40px,6vw,76px)}
+.dark .sub{color:var(--cream2)}
+.hero+.dark{margin-top:0}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 28px;margin-top:28px}
+.feat{grid-template-rows:auto 1fr;display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 16px;align-items:start}
+.feat .pic{width:112px;height:112px;grid-row:span 2}
+.feat h3{font:400 22px/1.2 var(--head);margin:0 0 6px}.feat p{margin:0;color:var(--cream2);font-size:15px;line-height:1.6}
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 12px}
+.gal button{border:0;padding:0;background:none;text-align:start;display:block}
+.gal .pic{aspect-ratio:16/9}.gal span{display:block;margin-top:6px;font-size:14.5px;line-height:1.45}
+.gal button{grid-column:span 2}.gal button:nth-child(-n+2){grid-column:span 3}
+.post{display:grid;grid-template-columns:230px minmax(0,1fr);gap:6px 40px;border-top:1.5px solid var(--rule);padding:20px 0 26px}
+.post h3{font:400 25px/1.2 var(--head);margin:0}.post time{color:var(--dim)}
+.post dl{margin:0;columns:2;column-gap:36px}.post dl div{break-inside:avoid;padding-bottom:14px}
+.post dt{font-weight:600}.post dd{margin:0;font-size:15px;line-height:1.65}
+details.post{display:block;padding:0}details.post summary{display:flex;align-items:baseline;gap:4px 18px;flex-wrap:wrap;min-height:60px;padding:16px 0;cursor:pointer;list-style:none}
+details.post summary::-webkit-details-marker{display:none}details.post summary::after{content:"Expand";margin-inline-start:auto;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}details.post[open] summary::after{content:"Collapse"}
+details.post dl{padding-bottom:20px}
+.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.dl h3{font:400 30px/1.1 var(--head);margin:0 0 12px}
+.dl .btn{width:100%;flex-direction:column;min-height:64px;line-height:1.35}.dl .btn small{font-weight:400;font-size:13.5px}
+.dl .demo{width:100%;margin-top:8px;min-height:48px;border-color:#8d8071}.dl .demo:hover{background:#ffffff14}
+.dl ol{margin:16px 0 0;padding-inline-start:1.3em;color:var(--cream2);font-size:14.5px;line-height:1.6}.dl li{margin-bottom:5px}
+.dl code{font-size:13px;background:#000;padding:1px 6px;border-radius:3px;overflow-wrap:anywhere}
+.fine{margin:28px 0 0;color:var(--cream2);max-width:54em}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 12px}
+.tiles a{text-decoration:none;text-align:center;font:400 18px/1.25 var(--head)}.tiles .pic{aspect-ratio:1;margin-bottom:6px}.tiles a:hover{color:var(--redt)}
+#wiki{padding-bottom:clamp(44px,6vw,80px)}#wiki .top{display:flex;gap:16px 40px;align-items:end;justify-content:space-between;flex-wrap:wrap;margin-bottom:24px}#wiki .sub{margin:0}
+@media(max-width:980px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.post dl{columns:1}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal button:nth-child(n){grid-column:auto}.gal button:first-child{grid-column:1/-1}}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.feats,.dl{grid-template-columns:minmax(0,1fr)}.feats{gap:24px}.feat{grid-template-columns:88px minmax(0,1fr)}.feat .pic{width:88px;height:88px}.post{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles a{font-size:16px}}
+</style></head><body>
+<header class="site"><div class="in"><a class="logo" href="#top">Ratfolk</a><nav><a class="hs" href="#about">About</a><a href="#news">Updates</a><a class="hs" href="#shots">Screenshots</a><a href="#download">Download</a><a href="../wiki.html">Wiki</a><a href="../" lang="zh-CN">中文</a></nav></div></header>
+<div class="hero" id="top"><div class="in"><h1>Ratfolk</h1><div><p>A world of nothing but rats. Steal, rob, and brawl as you please—every rat knows your face and remembers what you did.</p><div class="go"><a class="btn" href="#download">Download Free</a><a class="btn line" href="../wiki.html">Browse Wiki</a></div></div></div>
+<div class="stage" id="stage"><img class="lineup" src="../img/lineup.webp" width="2240" height="430" alt="Nine rats standing in a lineup: tenant farmers, townsfolk, an executioner, a guard, the lord, a noble, a merchant, and a child."></div><p id="say" role="status"></p></div>
+
+<div class="dark" id="about" style="padding-top:clamp(40px,6vw,72px)"><div class="in"><h2 style="font-size:clamp(30px,4vw,44px)">What Is This Game?</h2>
+<p class="sub" style="margin-top:10px">A single-player 3D sandbox. Play as one rat in a living rat town—scrape by, fit in, or tear the whole place apart. Contains stylized gore and dismemberment (gore detail can be lowered in Settings).</p>
+<div class="feats">
+<div class="feat"><div class="pic"><img src="../img/item_FireJar0.webp" alt="Fire jar"></div><h3>No Invisible Walls on Crime</h3><p>Steal, mug, or torch a house—nobody stops your hand. But you leave tracks on the ground, and whatever gets on your coat can give you away.</p></div>
+<div class="feat"><div class="pic"><img src="../img/fit_rat_tenant1.webp" alt="Tenant rat"></div><h3>Every Rat Has a Life</h3><p>No two look alike. Each has its own temperament and routine—chatting, making friends, falling in love, asking favors. And every dirty trick you can pull, they can pull too.</p></div>
+<div class="feat"><div class="pic"><img src="../img/pub_stocks.webp" alt="Pillory stocks"></div><h3>It's Only a Crime If They See You</h3><p>No witnesses, no case. Get caught, and guards haul you to a cage and drag you before the throne: fines, lockup, flogging, or the pillory.</p></div>
+<div class="feat"><div class="pic"><img src="../img/org_heart.webp" alt="A heart"></div><h3>Open Them Up</h3><p>Haul a body onto an operating table, take a knife to the belly, and pull out the heart, liver, lungs, and guts one by one. Works on living rats too—if you tie them down first.</p></div>
+<div class="feat"><div class="pic"><img src="../img/arm_rathead.webp" alt="Severed rat head"></div><h3>Public Executions</h3><p>Commit a capital crime and you're marched to the scaffold. The executioner drops the axe in front of the whole town and holds the head up for all to see. Next time, it could be yours.</p></div>
+<div class="feat"><div class="pic"><img src="../img/item_Hide0.webp" alt="A rat hide"></div><h3>Skin, Butcher, Wear</h3><p>Flay corpses, carve the meat, strip the bones. Turn a pelt into a coat and walk through town—the victim's family will recognize it and swear a blood feud.</p></div>
+<div class="feat"><div class="pic"><img src="../img/b_keep.webp" alt="Castle keep"></div><h3>From Wild to Medieval</h3><p>Houses go up block by block as the town grows, builds walls, and digs moats on its own. Crafts live in each rat's head—if the last master dies without teaching anyone, the craft is lost.</p></div>
+<div class="feat"><div class="pic"><img src="../img/furn_Throne.webp" alt="Throne"></div><h3>Become the Lord</h3><p>Recruit followers, form a gang—there's more than one road to the throne. Once you sit in it, the castle is yours to furnish, the taxes yours to collect, and the laws yours to write.</p></div>
+<div class="feat"><div class="pic"><img src="../img/rat_child.webp" alt="Child rat"></div><h3>One Life, One Bloodline</h3><p>Customize your rat, pick an origin, and dive in. Die, and you continue as your child. Die with no heir, and the world ends—recorded as a chronicle.</p></div>
+</div></div></div>
+
+<main>
+<section id="shots"><div class="in"><h2>Screenshots</h2><p class="sub">Captured straight from gameplay. Click any image to enlarge.</p><div class="gal" id="gal"></div></div></section>
+<section id="news"><div class="in"><h2>Updates</h2><p class="sub">Every new build is posted here, newest first.</p><div id="posts"></div></div></section>
+<div class="dark" id="download" style="padding-top:clamp(40px,6vw,72px)"><div class="in"><h2 style="font-size:clamp(30px,4vw,44px);margin-bottom:10px">Download</h2>
+<p class="sub">Full build in development (packaged 2026-12-21), free to play—expect bugs. The Demo starts in the Medieval era and lasts 7 days if you just want to try it first.</p>
+<div class="dl" id="dl"></div>
+<p class="fine">Saves live on your own machine. Newer builds usually load old saves, though occasionally a major update will require starting a new world.</p></div></div>
+<section id="wiki"><div class="in"><div class="top"><div><h2>Ratfolk Wiki</h2><p class="sub">What you can do, what keys to press, and how to craft everything—404 illustrated pages, all searchable (currently in Chinese).</p></div><a class="btn" href="../wiki.html">Open Wiki</a></div><div class="tiles" id="tiles"></div></div></section>
+</main>
+<footer><div class="in"><span>Ratfolk — indie game in development</span><a href="mailto:contact@ratfolk.app">Contact: contact@ratfolk.app</a><span>Updated 2026-12-24</span></div></footer>
+<dialog class="big" id="big" aria-label="Full-size screenshot"><img alt=""><p></p><button>Close</button></dialog>
+<script>
+{
+const SHOTS=[
+  {"src": "../shots/s01.webp", "thumb": "../shots/s01-s.webp", "cap": "Over-the-shoulder view walking through town"},
+  {"src": "../shots/s02.webp", "thumb": "../shots/s02-s.webp", "cap": "Every rat has its own look and wardrobe"},
+  {"src": "../shots/s03.webp", "thumb": "../shots/s03-s.webp", "cap": "Public beheading for a capital crime"},
+  {"src": "../shots/s04.webp", "thumb": "../shots/s04-s.webp", "cap": "Opening a body on the table, organ by organ"},
+  {"src": "../shots/s05.webp", "thumb": "../shots/s05-s.webp", "cap": "Holding the severed head up to the crowd"},
+  {"src": "../shots/s06.webp", "thumb": "../shots/s06-s.webp", "cap": "Town and castle, built block by block"},
+  {"src": "../shots/s07.webp", "thumb": "../shots/s07-s.webp", "cap": "Someone's house goes up in flames at night"},
+  {"src": "../shots/s08.webp", "thumb": "../shots/s08-s.webp", "cap": "Caught red-handed: locked in the pillory"},
+  {"src": "../shots/s09.webp", "thumb": "../shots/s09-s.webp", "cap": "Sentenced to a flogging on the bench"},
+  {"src": "../shots/s10.webp", "thumb": "../shots/s10-s.webp", "cap": "Dragged before the throne to face the lord"},
+  {"src": "../shots/s11.webp", "thumb": "../shots/s11-s.webp", "cap": "Every rat knows you—and remembers what you did"},
+  {"src": "../shots/s12.webp", "thumb": "../shots/s12-s.webp", "cap": "A night in the cage before morning court"},
+  {"src": "../shots/s13.webp", "thumb": "../shots/s13-s.webp", "cap": "Enterable interiors with functional furniture"},
+  {"src": "../shots/s14.webp", "thumb": "../shots/s14-s.webp", "cap": "A town that grows on its own"}
+],
+DL={
+  "win": {"label": "Windows", "size": "~190 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Windows.zip", "pan": ""},
+  "mac": {"label": "Mac", "size": "~250 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Mac.zip", "pan": ""},
+  "linux": {"label": "Linux", "size": "~180 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Linux.zip", "pan": ""}
+},
+DLD={
+  "win": {"label": "Windows Demo", "size": "~190 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Demo-Windows.zip", "pan": ""},
+  "mac": {"label": "Mac Demo", "size": "~250 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Demo-Mac.zip", "pan": ""},
+  "linux": {"label": "Linux Demo", "size": "~180 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Demo-Linux.zip", "pan": ""}
+},
+NEWS=[
+  {"date": "2026-12-21", "title": "Coin, Bloodlines, and Sleep", "items": [
+    ["Coin Actually Matters", "Poll taxes, land rent, and stall fees collected by guards now go straight into the castle treasury, which pays workers' wages and guards' salaries. Rob the treasury dry and public workshops halt while guards go unpaid. Can't pay your taxes? Your family pitches in—owe too much, and you're bound into the lord's service."],
+    ["Trade on Your Own Terms", "Any household with surplus grain or goods can haul them to an empty market stall, or trade door-to-door. The new barter screen handles buying and selling in one deal, calculating change and bag space for you. The town buys grain when it's cheap and releases stock when prices climb."],
+    ["Work the Lord's Fields", "Three broad fields now surround the medieval town, parceled into strips by household size. Harvest the wheat and pay your rent. After the cut, anyone can glean the leftover ears—even rats with no land and no coin can scrape a meal."],
+    ["Bloodlines", "Looks, size, strength, lifespan, and temperament are inherited half from each parent. Littermates turn out differently, and traits from grandparents can skip a generation and resurface. Strong rats are clumsy with fine work—nobody gets to be good at everything. Rats even have preferences when picking a mate."],
+    ["Four Stages of Life", "Child, youth, prime, and elder. Physical decline only sets in during old age—slower feet, weaker swings—with most rats living forty-odd days. Naturally long-lived rats also grow up more slowly."],
+    ["Sleep & Stamina", "No more passing out on a fixed bedtime. The longer you stay awake and the harder you work, the sleepier you get, shaped by each rat's own body clock—early birds and night owls alike. Rats finish their current errand before turning in; pushing through exhaustion slows you down and weakens your swings until you collapse where you stand. Check the Stamina bar in the top-left corner."],
+    ["Also New", "Era-themed UI that stays out of the way; several new tutorial hints; well-trodden paths wear into real roads; you can now add a back room onto your house."]
+  ]},
+  {"date": "2026-12-16", "title": "Playable Demo Is Out", "items": [
+    ["Demo Build", "Starts in the Medieval era and runs for 7 in-game days—download this if you just want a quick taste."],
+    ["Smoother Camera", "Switching to cutscenes, spectating another rat, or taking over as your heir now glides smoothly instead of snapping."]
+  ]}
+],
+TILES=[
+  {"id": "c-b7b0595", "n": "Basics & Controls", "im": "s_keys"},
+  {"id": "c-657b183", "n": "NPC Daily Life", "im": "fit_rat_tenant1"},
+  {"id": "c-f62e320", "n": "Crime & Law", "im": "pub_stocks"},
+  {"id": "c-5336db5", "n": "Building & Towns", "im": "b_keep"},
+  {"id": "c-7a4c4af", "n": "Wild Resources", "im": "res_Bush0"},
+  {"id": "c-a3f497b", "n": "Coin & Livelihood", "im": "item_Coin0"},
+  {"id": "c-44a3d9a", "n": "Weapons", "im": "item_Greatsword0"},
+  {"id": "c-e51e7c0", "n": "Clothing & Armor", "im": "wear_bascinet"},
+  {"id": "c-20dce2c", "n": "Tools", "im": "item_IronPick0"},
+  {"id": "c-99e7b5b", "n": "Food & Medicine", "im": "item_Honey0"},
+  {"id": "c-da0b5bf", "n": "Rat Meat & Organs", "im": "item_Heart0"},
+  {"id": "c-600ef49", "n": "Furniture", "im": "furn_Throne"}
+],
+WIKI="../wiki.html";
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$('gal').innerHTML=SHOTS.map((s,i)=>`<button data-i="${i}"><div class="pic"><img loading="lazy" src="${i>1?s.thumb:s.src}" alt=""></div><span>${esc(s.cap)}</span></button>`).join('');
+const big=$('big');
+$('gal').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=SHOTS[b.dataset.i];big.querySelector('img').src=s.src;big.querySelector('img').alt=s.cap;big.querySelector('p').textContent=s.cap;big.showModal()};
+big.onclick=e=>{if(e.target.tagName!=='IMG')big.close()};
+const dl=p=>`<dl>${p.items.map(([h,t])=>`<div><dt>${esc(h)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>`;
+$('posts').innerHTML=NEWS.map((p,i)=>i?`<details class="post"><summary><h3>${esc(p.title)}</h3><time>${esc(p.date)}</time></summary>${dl(p)}</details>`:`<article class="post"><div><h3>${esc(p.title)}</h3><time>${esc(p.date)}</time></div>${dl(p)}</article>`).join('');
+const HOW={
+win:`<ol><li>Extract the entire folder (don't pull out just the .exe), then double-click <b>Ratfolk.exe</b>.</li><li>If Windows SmartScreen pops up ("Windows protected your PC"), click <b>More info</b> → <b>Run anyway</b>.</li></ol>`,
+mac:`<ol><li>Unzip and drag <b>鼠人</b> (Ratfolk) into your <b>Applications</b> folder.</li><li>macOS 15+: Double-click once to trigger the warning, then open <b>System Settings → Privacy &amp; Security</b>, scroll to the bottom, and click <b>Open Anyway</b>.</li><li>macOS 14 and earlier: Right-click the app → <b>Open</b> → <b>Open</b>.</li><li>Still blocked? Open Terminal, run <code>xattr -cr /Applications/鼠人.app</code>, then double-click again.</li><li>macOS blocks it only because the game isn't Apple-notarized yet—it's not a virus.</li></ol>`,
+linux:`<ol><li>Extract the archive, open a terminal in that folder, and run <code>chmod +x Ratfolk.x86_64 && ./Ratfolk.x86_64</code>.</li><li>Requires a Vulkan-capable GPU.</li></ol>`};
+$('dl').innerHTML=Object.entries(DL).map(([k,d])=>`<div><h3>${esc(d.label)}</h3><a class="btn" href="${esc(d.url)}">Download Full Build<small>${esc(d.size)}, zip</small></a>${DLD[k]?`<a class="btn line demo" href="${esc(DLD[k].url)}">Download Demo</a>`:''}${d.pan?`<a href="${esc(d.pan)}">Mirror Download</a>`:''}${HOW[k]||''}</div>`).join('');
+$('tiles').innerHTML=TILES.map(t=>`<a href="${WIKI}#${t.id}"><div class="pic"><img loading="lazy" src="../img/${t.im}.webp" alt=""></div>${esc(t.n)}</a>`).join('');
+}
+</script>
+<script type="module">
+// Interactive 3D rat lineup: translates rats.js Chinese lines into English without modifying rats.js
+const box=document.getElementById('stage'),say=document.getElementById('say');
+const WHO={'戴兜帽的佃农':'the hooded tenant','戴绿帽的市民':'the townsrat in the green cap','佃农':'the tenant','市民':'the townsrat','卫兵':'the guard','领主':'the lord','贵族':'the noble','商人':'the merchant'};
+const HAT={'王冠':'crown','头盔':'helmet','草帽':'straw hat','兜帽':'hood','帽子':'hat'};
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const trWho=s=>WHO[s]||s;
+const trList=s=>s.split('、').map(trWho).join(', ');
+const EXACT={
+  '卫兵：按住它！':'Guard: Hold it down!',
+  '全镇：按住它！':'The whole town: Grab it!',
+  '你被按住了。':"You're pinned.",
+  '关三天。':'Three days in the cage.',
+  '放你出来了。它们可没忘。':"You're out. They haven't forgotten.",
+  '全镇都还记着你的仇。':'The whole town still holds a grudge.'
+};
+function trSay(t){
+  if(!t)return '';
+  if(EXACT[t])return EXACT[t];
+  let m;
+  if((m=t.match(/^(.+?)都躺下了你还打，(\d+) 笔了。$/)))return `${cap(trWho(m[1]))} is already down and you're still hitting—that's ${m[2]} counts.`;
+  if((m=t.match(/^(.+?)的(王冠|头盔|草帽|兜帽|帽子)飞了。$/)))return `Knocked ${trWho(m[1])}'s ${HAT[m[2]]||m[2]} right off.`;
+  if((m=t.match(/^(.+?)又被撂倒了，(\d+) 笔都记着。$/)))return `Floored ${trWho(m[1])} again—all ${m[2]} counts noted.`;
+  if((m=t.match(/^(.+?)被你撂倒了。$/)))return `You floored ${trWho(m[1])}.`;
+  if((m=t.match(/^(.+?)记住你了。$/)))return `${cap(trWho(m[1]))} is going to remember that.`;
+  if((m=t.match(/^(.+?)：又是你。$/)))return `${cap(trWho(m[1]))}: You again.`;
+  if((m=t.match(/^(.+?)被你拎起来了。$/)))return `Picked up ${trWho(m[1])}.`;
+  if((m=t.match(/^(.+?)飞出去了。$/)))return `Sent ${trWho(m[1])} flying.`;
+  if((m=t.match(/^(.+?)撞倒了(.+?)。$/)))return `${cap(trWho(m[1]))} bowled straight into ${trWho(m[2])}.`;
+  if((m=t.match(/^一下撂倒 (\d+) 只。$/)))return `${m[1]} down in one throw.`;
+  if((m=t.match(/^(.+?)等还记着你上回干的事。$/)))return `${cap(trList(m[1]))} and others still remember what you pulled last time.`;
+  if((m=t.match(/^(.+?)还记着你上回干的事。$/)))return `${cap(trList(m[1]))} still remembers what you pulled last time.`;
+  return t;
+}
+new MutationObserver(()=>{
+  const j=box.querySelector('.jail');
+  if(j&&EXACT[j.textContent])j.textContent=EXACT[j.textContent];
+}).observe(box,{childList:true,subtree:true,characterData:true});
+const go=async()=>{if(navigator.connection?.saveData)return;try{const m=await import('../rats.js?v=54ac10aa');box.shu=await m.start(box,{url:'../rats.bin?v=54ac10aa',say:t=>{say.textContent='';void say.offsetWidth;say.textContent=trSay(t)}})}catch(e){console.warn('3D rats failed to load',e)}};
+if(document.readyState==='complete')go();else addEventListener('load',go);
+</script></body></html>
