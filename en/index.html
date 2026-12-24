@@ -202,6 +202,7 @@ const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
 const trWho=s=>WHO[s]||s;
 const trList=s=>s.split('、').map(trWho).join(', ');
 const EXACT={
+  '点一下是揍，按住能拎起来扔。它们都记仇。':'Click to punch, hold to pick one up and throw it. They all hold grudges.',
   '卫兵：按住它！':'Guard: Hold it down!',
   '全镇：按住它！':'The whole town: Grab it!',
   '你被按住了。':"You're pinned.",
@@ -231,6 +232,6 @@ new MutationObserver(()=>{
   const j=box.querySelector('.jail');
   if(j&&EXACT[j.textContent])j.textContent=EXACT[j.textContent];
 }).observe(box,{childList:true,subtree:true,characterData:true});
-const go=async()=>{if(navigator.connection?.saveData)return;try{const m=await import('../rats.js?v=54ac10aa');box.shu=await m.start(box,{url:'../rats.bin?v=54ac10aa',say:t=>{say.textContent='';void say.offsetWidth;say.textContent=trSay(t)}})}catch(e){console.warn('3D rats failed to load',e)}};
+const go=async()=>{if(navigator.connection?.saveData)return;try{const m=await import('../rats.js?v=95f1fc55');box.shu=await m.start(box,{url:'../rats.bin?v=95f1fc55',say:t=>{say.textContent='';void say.offsetWidth;say.textContent=trSay(t)}})}catch(e){console.warn('3D rats failed to load',e)}};
 if(document.readyState==='complete')go();else addEventListener('load',go);
 </script></body></html>

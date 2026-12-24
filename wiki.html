@@ -88,7 +88,7 @@ h2.s{font-size:29px;margin:30px 0 12px;padding-bottom:7px;border-bottom:1.5px so
 .box .media{position:relative}
 .box .btn3d{position:absolute;right:8px;bottom:8px;z-index:2;min-height:34px;padding:0 12px;border:1.5px solid #f0e7d9b0;border-radius:4px;background:#1d1511d9;color:var(--cream);font-size:13.5px;font-weight:600;letter-spacing:.02em;backdrop-filter:blur(4px)}
 .box .btn3d:hover{background:var(--red);border-color:var(--red);color:#fff}
-.box .stage3d{position:relative;width:100%;aspect-ratio:1;background:var(--pic);overflow:hidden;touch-action:none;cursor:grab}
+.box .stage3d{position:relative;width:100%;aspect-ratio:1;background:var(--pic);overflow:hidden;touch-action:pan-y;cursor:grab}
 .box .stage3d:active{cursor:grabbing}
 .box .stage3d canvas{display:block;width:100%;height:100%;outline:none}
 .box .stage3d[data-bg="1"]{background:#1d1511}
@@ -105,8 +105,8 @@ h2.s{font-size:29px;margin:30px 0 12px;padding-bottom:7px;border-bottom:1.5px so
 .box .trybar a:hover{background:var(--red);border-color:var(--red);color:#fff}
 /* 试衣间 */
 .wd{display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:24px 32px;align-items:start}
-.wd-left{position:sticky;top:120px;background:var(--deep);color:var(--cream);border-radius:4px;overflow:hidden}
-.wd-stage{position:relative;width:100%;aspect-ratio:4/5;max-height:520px;background:var(--pic);overflow:hidden;touch-action:none;cursor:grab}
+.wd-left{position:sticky;top:120px;color:var(--cream);border-radius:4px;overflow:hidden}
+.wd-stage{position:relative;width:100%;aspect-ratio:4/5;max-height:520px;background:var(--pic);overflow:hidden;touch-action:pan-y;cursor:grab}
 .wd-stage:active{cursor:grabbing}
 .wd-stage canvas{display:block;width:100%;height:100%;outline:none}
 .wd-stage[data-bg="1"]{background:#1d1511}
@@ -118,6 +118,7 @@ h2.s{font-size:29px;margin:30px 0 12px;padding-bottom:7px;border-bottom:1.5px so
 .wd-ctrl button:hover{color:var(--cream);border-color:var(--cream2)}
 .wd-ctrl button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
 .wd-ctrl .sp{margin-inline-start:auto}
+.wd-furs,.wd-worn{background:var(--deep)}
 .wd-furs{display:flex;align-items:center;gap:6px;padding:8px 10px;border-top:1px solid #ffffff1a;font-size:13px;color:var(--cream2)}
 .wd-furs button{width:24px;height:24px;padding:0;border-radius:50%;border:2px solid #ffffff44}
 .wd-furs button[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 2px var(--red)}
@@ -126,13 +127,14 @@ h2.s{font-size:29px;margin:30px 0 12px;padding-bottom:7px;border-bottom:1.5px so
 .wd-chip:hover{background:var(--red)}
 .wd-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 .wd-tabs button{min-height:38px;padding:0 14px;border:1.5px solid var(--rule);border-radius:4px;background:none;font-size:15px}
-.wd-tabs button[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:var(--cream)}
+.wd-tabs button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
 .wd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:12px 10px}
 .wd-item{display:block;width:100%;padding:5px;border:2px solid transparent;border-radius:4px;background:var(--field);text-align:center;font-size:13.5px;line-height:1.35}
 .wd-item:hover{border-color:var(--ink)}
 .wd-item[aria-pressed="true"]{border-color:var(--red);background:var(--deep);color:var(--cream)}
 .wd-item .pic{aspect-ratio:1;margin-bottom:5px}
-@media(max-width:860px){.wd{grid-template-columns:minmax(0,1fr)}.wd-left{position:static}.wd-stage{aspect-ratio:1;max-height:380px}}
+/* 手机：鼠钉在上头，往下翻着挑衣服也看得见穿上什么样 */
+@media(max-width:860px){.wd{display:block}.wd-left{display:contents}.wd-stage{position:sticky;top:108px;z-index:3;aspect-ratio:auto;height:40vh;height:40svh;min-height:240px;max-height:380px;border-bottom:1.5px solid var(--rule)}.wd-worn{margin-bottom:16px}}
 .th{display:flex;gap:4px;padding:4px;flex-wrap:wrap}.th button{width:58px;height:58px;padding:0;border:2px solid transparent;border-radius:4px;overflow:hidden;background:var(--pic)}.th button[aria-pressed=true]{border-color:var(--cream)}.th img{width:100%;height:100%;object-fit:cover}
 .box dl{margin:0;padding:4px 14px 12px}.box dl div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid #ffffff24;font-size:15px;line-height:1.55}.box dl div:first-child{border:0}.box dt{color:var(--cream2)}.box dd{margin:0}.box kbd{background:var(--cream);color:var(--deep)}
 .make{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}.make a,.make span.p{width:104px;text-align:center;text-decoration:none;font-size:14.5px;line-height:1.35}.make .pic{aspect-ratio:1;margin-bottom:4px;box-shadow:inset 0 0 0 1.5px var(--line)}.make i{font:400 30px/1 var(--head);padding-bottom:22px}.make a:hover{text-decoration:underline;text-decoration-color:var(--red)}
@@ -151,17 +153,21 @@ h2.s{font-size:29px;margin:30px 0 12px;padding-bottom:7px;border-bottom:1.5px so
 <main class="in" id="page"></main>
 <footer><div class="in"><span>鼠人百科，2026-12-24 更新</span><a href="./">回首页</a><a href="./#download">下载游戏</a><a href="mailto:contact@ratfolk.app">contact@ratfolk.app</a><span>标题字体：站酷小薇体（OFL）</span></div></footer>
 <dialog class="big" id="big" aria-label="看大图"><img alt=""><p></p><button>关上</button></dialog>
-<script src="data.js?v=2a809cd7"></script>
+<script src="data.js?v=1de72f58"></script>
 <script>
 {
 const {pages:P,cats:C,groups:G,start:ST,fresh:FR}=WIKI,$=i=>document.getElementById(i),page=$('page');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const by={},nm={},cb={};P.forEach(p=>{by[p.id]=p;nm[p.n]=p});C.forEach(c=>cb[c.id]=c);
 const src=i=>`img/${i}.webp`,wide=i=>/^[sg]_/.test(i),pic=i=>`<div class="pic"><img loading="lazy" src="${src(i)}" alt=""></div>`;
+// 3D 的包只跟官网走（V3 是包的指纹）；内部百科没有，点“试衣间”去官网
+const V3='099844cd';
 const RAT3D=new Set(['tenant0','citizen0','tenant1','guard','lord','noble1','merchant1','citizen1']);
-const ratId=i=>{const m=/^fit_rat_([a-z0-9]+)$/.exec(i||'');return m&&RAT3D.has(m[1])?m[1]:null};
-let act3d=null,mod3d=null,bg3d=0,m3dMap=null,m3dReady=null;
-const ensureM3d=()=>m3dReady||(m3dReady=fetch('m3d/index.json?v=3').then(r=>r.ok?r.json():null).then(d=>{m3dMap=d?d.items:{};return m3dMap}).catch(()=>{m3dMap={};return m3dMap}));
+const ratId=i=>{const m=/^fit_rat_([a-z0-9]+)$/.exec(i||'');return V3&&m&&RAT3D.has(m[1])?m[1]:null};
+let act3d=null,mod3d=null,bg3d=0,m3dMap=null,m3dReady=null,furs3d=[];
+const ensureM3d=()=>m3dReady||(m3dReady=!V3?Promise.resolve({}):fetch('m3d/index.json?v='+V3).then(r=>r.ok?r.json():null).then(d=>{m3dMap=d?d.items:{};furs3d=d?d.furs:[];return m3dMap}).catch(()=>{m3dMap={};return m3dMap}));
+// 石、铜、铁三档同名的家伙，名字后头注上料
+const name3d=k=>{const v=m3dMap[k]||{},n=v.name||k,m=/^item_.*?([012])$/.exec(k);return m&&Object.entries(m3dMap).some(([o,x])=>o!==k&&x.name===n&&x.k===v.k)?`${n}（${'石铜铁'[m[1]]}）`:n};
 const item3d=i=>m3dMap&&m3dMap[i]?m3dMap[i]:null;
 const kill3d=()=>{if(act3d){try{act3d.dispose()}catch{}act3d=null}};
 const inCat=c=>P.filter(p=>p.c===c.id);
@@ -176,7 +182,7 @@ const paras=(s,used)=>{const o=[];let b='';for(const x of s.split(/(?<=[。！�
 const tile=p=>`<a href="#${p.id}">${pic(p.im[0])}<b>${esc(p.n)}</b><small>${esc(plain(p))}</small></a>`;
 const small=p=>`<a href="#${p.id}">${pic(p.im[0])}${esc(p.n)}</a>`;
 
-$('tabs').innerHTML=`<a href="#home" data-g="home">百科首页</a><a href="#wardrobe" data-g="wardrobe">试衣间</a>`+G.map((g,i)=>`<button data-g="${i}" aria-expanded="false">${esc(g.n)}</button>`).join('');
+$('tabs').innerHTML=`<a href="#home" data-g="home">百科首页</a><a href="${V3?'':'https://ratfolk.app/wiki.html'}#wardrobe" data-g="wardrobe">试衣间</a>`+G.map((g,i)=>`<button data-g="${i}" aria-expanded="false">${esc(g.n)}</button>`).join('');
 const drop=$('drop');let opened=null;
 const shut=()=>{drop.hidden=true;opened=null;$('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-expanded',false))};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.g;if(opened===g)return shut();shut();opened=g;b.setAttribute('aria-expanded',true);
@@ -236,10 +242,11 @@ async function open3d(id,mode){
     ?`<button data-pose="idle" aria-pressed="true">待机</button><button data-pose="walk" aria-pressed="false">走路</button><button data-pose="mad" aria-pressed="false">瞪人</button><button data-pose="poke">戳一下</button><button class="sp" data-act3d="bg" title="切换背景 (按键 0)">换底</button><button data-act3d="snap" title="保存透明底 PNG">存图</button><button data-act3d="close">静图</button>`
     :`<button data-act3d="spin" aria-pressed="true">自动转</button><button data-act3d="reset">复位</button><button class="sp" data-act3d="bg" title="切换背景 (按键 0)">换底</button><button data-act3d="snap" title="保存透明底 PNG">存图</button><button data-act3d="close">静图</button>`;
   try{
-    mod3d=mod3d||await import('./rats.js?v=wiki3d8');
+    mod3d=mod3d||await import('./rats.js?v=95f1fc55');
     if(!$('stage3d')||$('stage3d')!==st||st.hidden)return;
     if(mode==='rat'){
-      act3d=await mod3d.preview(st,{url:'rats.bin?v=54ac10aa',id});
+      const got=await mod3d.preview(st,{url:'rats.bin?v=95f1fc55',id});
+      if(!st.isConnected||st.hidden){got.dispose();return}act3d=got;
       st.querySelector('.hint3d').textContent='拖动旋转 · 点击互动';
       act3d.cv.addEventListener('keydown',e=>{
         if(!act3d)return;
@@ -251,7 +258,8 @@ async function open3d(id,mode){
         else if(e.key===' '){e.preventDefault();act3d.togglePause()}
       });
     }else{
-      act3d=await mod3d.previewItem(st,{base:'m3d',id});
+      const got=await mod3d.previewItem(st,{base:'m3d',v:V3,id});
+      if(!st.isConnected||st.hidden){got.dispose();return}act3d=got;
       st.querySelector('.hint3d').textContent='拖动 360° 旋转';
       act3d.cv.addEventListener('keydown',e=>{
         if(!act3d)return;
@@ -273,13 +281,6 @@ const WD_TABS=[
   {id:'weapon',n:'武器',fn:x=>x.k==='weapon'},
   {id:'tool',n:'工具',fn:x=>x.k==='tool'},
 ];
-const WD_FURS=[
-  {n:'棕褐',rgb:[1,1,1],css:'#8c735c'},
-  {n:'灰鼠',rgb:[.78,.8,.84],css:'#7b7f86'},
-  {n:'白鼠',rgb:[1.45,1.4,1.34],css:'#d8d0c4'},
-  {n:'黑鼠',rgb:[.42,.4,.39],css:'#3b3735'},
-  {n:'奶油',rgb:[1.35,1.18,.88],css:'#caa976'},
-];
 async function showWardrobe(initId){
   const map=await ensureM3d();
   let curTab='head';
@@ -287,23 +288,23 @@ async function showWardrobe(initId){
   page.innerHTML=`<p class="crumb"><a href="#home">百科</a> / 试衣间</p><h1 class="ttl">鼠人试衣间<small>自由搭衣甲、盾牌、武器和工具，支持 360° 拖转和透明底存图</small></h1>
   <div class="wd"><div class="wd-left"><div class="wd-stage" id="wd-stage" data-bg="0"><p class="hint3d">3D 鼠人加载中…</p></div>
   <div class="wd-ctrl" id="wd-ctrl"><button data-pose="idle" aria-pressed="true">待机</button><button data-pose="walk" aria-pressed="false">走路</button><button data-pose="swing" aria-pressed="false">挥舞</button><button data-pose="mad" aria-pressed="false">瞪人</button><button data-pose="poke">戳一下</button><button class="sp" data-wd="rand">随机</button><button data-wd="clear">脱光</button><button data-wd="bg">换底</button><button data-wd="snap">存图</button></div>
-  <div class="wd-furs" id="wd-furs"><span>毛色</span>${WD_FURS.map((f,i)=>`<button data-fur="${i}" aria-pressed="${!i}" title="${f.n}" style="background:${f.css}"></button>`).join('')}</div>
+  <div class="wd-furs" id="wd-furs"><span>毛色</span>${furs3d.map((f,i)=>`<button data-fur="${i}" aria-pressed="${!i}" title="${f.n}" aria-label="${f.n}" style="background:rgb(${f.rgb.map(x=>Math.round(x*255))})"></button>`).join('')}</div>
   <div class="wd-worn" id="wd-worn"><span>未穿戴装备，点右侧任选一件</span></div></div>
   <div><div class="wd-tabs" id="wd-tabs">${WD_TABS.map(t=>`<button data-wtab="${t.id}" aria-pressed="${t.id===curTab}">${t.n}</button>`).join('')}</div><div class="wd-grid" id="wd-grid"></div></div></div>`;
   const st=$('wd-stage'),grid=$('wd-grid'),wornEl=$('wd-worn');
   const drawGrid=()=>{
     const tab=WD_TABS.find(t=>t.id===curTab)||WD_TABS[0];
     const eq=new Set(act3d&&act3d.equipped?act3d.equipped():[]);
-    const list=Object.entries(map).filter(([k,v])=>k!=='_bare'&&tab.fn(v));
-    grid.innerHTML=list.map(([k,v])=>`<button class="wd-item" data-equip="${k}" aria-pressed="${eq.has(k)}">${pic(k)}<span>${esc(v.name||k)}</span></button>`).join('');
+    const list=Object.entries(map).filter(([,v])=>tab.fn(v));
+    grid.innerHTML=list.map(([k,v])=>`<button class="wd-item" data-equip="${k}" aria-pressed="${eq.has(k)}">${pic(k)}<span>${esc(name3d(k))}</span></button>`).join('');
     if(!eq.size)wornEl.innerHTML='<span>未穿戴装备，点右侧任选一件</span>';
-    else wornEl.innerHTML=[...eq].map(k=>`<button class="wd-chip" data-equip="${k}" title="点击卸下">${esc((map[k]&&map[k].name)||k)} ×</button>`).join('');
+    else wornEl.innerHTML=[...eq].map(k=>`<button class="wd-chip" data-equip="${k}" title="点击卸下">${esc(name3d(k))} ×</button>`).join('');
   };
   drawGrid();
   try{
-    mod3d=mod3d||await import('./rats.js?v=wiki3d8');
+    mod3d=mod3d||await import('./rats.js?v=95f1fc55');
     if(!$('wd-stage')||$('wd-stage')!==st)return;
-    act3d=await mod3d.wardrobe(st,{base:'m3d'});
+    const got=await mod3d.wardrobe(st,{base:'m3d',v:V3});if(!st.isConnected){got.dispose();return}act3d=got;
     st.querySelector('.hint3d').textContent='拖动旋转 · 点击互动';
     if(initId&&map[initId]){await act3d.equip(initId);drawGrid()}
   }catch(err){
@@ -317,7 +318,7 @@ async function showWardrobe(initId){
     const eq=e.target.closest('[data-equip]');
     if(eq){await act3d.equip(eq.dataset.equip);drawGrid();return}
     const fur=e.target.closest('[data-fur]');
-    if(fur){const i=+fur.dataset.fur;act3d.setFur(WD_FURS[i].rgb);$('wd-furs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===fur));return}
+    if(fur){const i=+fur.dataset.fur;act3d.setFur(i);$('wd-furs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===fur));return}
     const wd=e.target.closest('[data-wd]');
     if(wd){
       const a=wd.dataset.wd;
@@ -326,11 +327,13 @@ async function showWardrobe(initId){
       else if(a==='snap'){const el=document.createElement('a');el.href=act3d.snap();el.download='ratfolk-wardrobe.png';el.click()}
       else if(a==='rand'){
         act3d.clearAll();
-        for(const t of WD_TABS){
-          if(t.id==='tool')continue;
-          const pool=Object.entries(map).filter(([k,v])=>k!=='_bare'&&t.fn(v));
-          if(pool.length&&Math.random()<.85){const pick=pool[Math.floor(Math.random()*pool.length)];await act3d.equip(pick[0])}
+        const all=Object.entries(map),odds={Head:.8,Body:.75,Chest:.7,Outer:.4,Feet:.6},any=l=>l[Math.floor(Math.random()*l.length)],full=new Set();
+        for(const slot of new Set(all.filter(([,v])=>v.k==='wear').map(([,v])=>v.slot))){
+          if(Math.random()>(odds[slot]??.35))continue;
+          const pool=all.filter(([,v])=>v.k==='wear'&&v.slot===slot&&!v.slots.some(x=>full.has(x)));if(!pool.length)continue;
+          const [k,v]=any(pool);v.slots.forEach(x=>full.add(x));await act3d.equip(k);if(!st.isConnected)return;drawGrid();
         }
+        if(Math.random()<.8)await act3d.equip(any(all.filter(([,v])=>v.k==='weapon'))[0]);
         drawGrid();
       }
     }
