@@ -4646,7 +4646,7 @@ async function wardrobe(box,{base="m3d"}){
     const edgeTurn=wv===1?sm(0,.35,sbl)*Math.PI:0;
     gripN.rotation.set(113*Math.PI/180,edgeTurn,0,"XYZ");
     bones[0].position.set(hipRest.x+sway,hipRest.y+bob,hipRest.z+(wv===2?.1*(1-sk)*sbl:0));
-    const swingL=-pL*legA*mov,swingR=-pR*legA*mov,swing=(swingL-swingR)*.5;
+    const swingL=-pL*legA*mov,swingR=-pR*legA*mov,swing=(swingR-swingL)*.5;
     const kneeL=.12+(wL>=0?Math.sin(wL*Math.PI)*.55:0)*mov;
     const kneeR=.12+(wR>=0?Math.sin(wR*Math.PI)*.55:0)*mov;
     const lookX=reduced?0:Math.sin(F*.7)*.12*(1-mov);

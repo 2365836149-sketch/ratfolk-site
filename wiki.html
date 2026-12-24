@@ -236,7 +236,7 @@ async function open3d(id,mode){
     ?`<button data-pose="idle" aria-pressed="true">待机</button><button data-pose="walk" aria-pressed="false">走路</button><button data-pose="mad" aria-pressed="false">瞪人</button><button data-pose="poke">戳一下</button><button class="sp" data-act3d="bg" title="切换背景 (按键 0)">换底</button><button data-act3d="snap" title="保存透明底 PNG">存图</button><button data-act3d="close">静图</button>`
     :`<button data-act3d="spin" aria-pressed="true">自动转</button><button data-act3d="reset">复位</button><button class="sp" data-act3d="bg" title="切换背景 (按键 0)">换底</button><button data-act3d="snap" title="保存透明底 PNG">存图</button><button data-act3d="close">静图</button>`;
   try{
-    mod3d=mod3d||await import('./rats.js?v=wiki3d5');
+    mod3d=mod3d||await import('./rats.js?v=wiki3d6');
     if(!$('stage3d')||$('stage3d')!==st||st.hidden)return;
     if(mode==='rat'){
       act3d=await mod3d.preview(st,{url:'rats.bin?v=54ac10aa',id});
@@ -301,7 +301,7 @@ async function showWardrobe(initId){
   };
   drawGrid();
   try{
-    mod3d=mod3d||await import('./rats.js?v=wiki3d5');
+    mod3d=mod3d||await import('./rats.js?v=wiki3d6');
     if(!$('wd-stage')||$('wd-stage')!==st)return;
     act3d=await mod3d.wardrobe(st,{base:'m3d'});
     st.querySelector('.hint3d').textContent='拖动旋转 · 点击互动';
