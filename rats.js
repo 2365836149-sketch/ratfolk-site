@@ -4502,8 +4502,22 @@ async function _m3dFetch(base,id){
 function _m3dMat(){
   const mat=new Ds({side:Mn,roughness:1,metalness:1});
   mat.onBeforeCompile=sh=>{
-    sh.vertexShader=`attribute vec3 aCol;attribute vec2 aRM;varying vec3 vC;varying vec2 vRM;\n`+sh.vertexShader.replace("#include <begin_vertex>",`#include <begin_vertex>\nvC=pow(aCol,vec3(2.2));vRM=aRM;`);
-    sh.fragmentShader=`varying vec3 vC;varying vec2 vRM;\n`+sh.fragmentShader.replace("#include <color_fragment>",`#include <color_fragment>\ndiffuseColor.rgb*=vC;`).replace("#include <roughnessmap_fragment>",`float roughnessFactor=clamp(vRM.x,.22,1.);`).replace("#include <metalnessmap_fragment>",`float metalnessFactor=clamp(vRM.y,.0,.92);`).replace("#include <opaque_fragment>",`{float fr=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);outgoingLight+=diffuseColor.rgb*fr*.32;}\n#include <opaque_fragment>`);
+    sh.vertexShader=`attribute vec3 aCol;attribute vec2 aRM;varying vec3 vC,vR;varying vec2 vRM;\n`+sh.vertexShader.replace("#include <begin_vertex>",`#include <begin_vertex>\nvR=position;vC=pow(aCol,vec3(2.2));vRM=aRM;`);
+    sh.fragmentShader=`varying vec3 vC,vR;varying vec2 vRM;\n`+sh.fragmentShader.replace("#include <color_fragment>",`#include <color_fragment>
+vec3 col=diffuseColor.rgb*vC;
+if(vRM.y<.15&&vRM.x>.68){vec3 q=vR*480.;float f=1.-smoothstep(.5,1.6,length(fwidth(q)));col*=1.-.14*f*(.5+.5*sin(q.x+q.z)*sin(q.y));}
+if(!gl_FrontFacing)col*=.35;
+diffuseColor.rgb=col;`).replace("#include <roughnessmap_fragment>",`float roughnessFactor=clamp(vRM.x,.2,1.);`).replace("#include <metalnessmap_fragment>",`float metalnessFactor=clamp(vRM.y,.0,.92);`).replace("#include <opaque_fragment>",`{vec3 V=normalize(vViewPosition),N=normalize(normal),R=reflect(-V,N);
+float fr=pow(1.-clamp(dot(N,V),0.,1.),3.);
+float gloss=1.-roughnessFactor;
+vec3 env=mix(vec3(.24,.19,.15),vec3(1.,.95,.88),smoothstep(-.35,.65,R.y));
+float k1=pow(max(dot(R,normalize(vec3(-.55,.72,.42))),0.),mix(4.,32.,gloss*gloss));
+float k2=pow(max(dot(R,normalize(vec3(.65,.42,-.62))),0.),mix(3.,18.,gloss*gloss));
+env+=vec3(1.2,.98,.78)*k1*.95+vec3(.7,.84,1.1)*k2*.55;
+vec3 F0=mix(vec3(.04),diffuseColor.rgb,metalnessFactor);
+outgoingLight+=env*F0*(.22+.78*gloss*gloss)*(metalnessFactor*.85+.18);
+outgoingLight+=diffuseColor.rgb*fr*.45;}
+#include <opaque_fragment>`);
   };
   return mat;
 }
@@ -4536,11 +4550,12 @@ async function previewItem(box,{base="m3d",id}){
   const cv=document.createElement("canvas");
   cv.tabIndex=0;cv.setAttribute("aria-label","3D 物品预览，拖动旋转");
   const ren=new qa({canvas:cv,alpha:!0,antialias:!0,powerPreference:"high-performance"});
-  ren.outputColorSpace=en;ren.toneMapping=Sn;ren.shadowMap.enabled=!0;ren.shadowMap.type=Ti;
+  ren.outputColorSpace=en;ren.toneMapping=Sn;ren.toneMappingExposure=1.08;ren.shadowMap.enabled=!0;ren.shadowMap.type=Ti;
   const sc=new Ss,cam=new nn(30,1,.02,20);
-  sc.add(new Fs(16774370,7166536,1.85));
-  const key=new ns(16773336,3.0);key.position.set(-2.2,3.8,3.2);sc.add(key);
-  const rim=new ns(12570879,1.6);rim.position.set(2.4,1.8,-2.8);sc.add(rim);
+  sc.add(new Fs(16774370,7166536,1.65));
+  const key=new ns(16773336,3.1);key.position.set(-2.2,3.8,3.2);sc.add(key);
+  const rim=new ns(12570879,1.75);rim.position.set(2.4,1.8,-2.8);sc.add(rim);
+  const fill=new ns(16768184,.65);fill.position.set(1.6,-1.2,2.4);sc.add(fill);
   const geo=await _m3dGeo(base,id,meta,!1);
   const mat=_m3dMat();
   const mesh=new ln(geo,mat);mesh.frustumCulled=!1;
@@ -4578,13 +4593,14 @@ async function wardrobe(box,{base="m3d"}){
   const cv=document.createElement("canvas");
   cv.tabIndex=0;cv.setAttribute("aria-label","3D 鼠人试衣间，拖动旋转，点击互动");
   const ren=new qa({canvas:cv,alpha:!0,antialias:!0,powerPreference:"high-performance"});
-  ren.outputColorSpace=en;ren.toneMapping=Sn;ren.shadowMap.enabled=!0;ren.shadowMap.type=Ti;
+  ren.outputColorSpace=en;ren.toneMapping=Sn;ren.toneMappingExposure=1.08;ren.shadowMap.enabled=!0;ren.shadowMap.type=Ti;
   const sc=new Ss,cam=new nn(27,1,.1,20);
-  sc.add(new Fs(16774370,7166536,1.85));
-  const key=new ns(16773336,2.9);key.position.set(-2.4,4.6,3.8);key.castShadow=!0;
+  sc.add(new Fs(16774370,7166536,1.65));
+  const key=new ns(16773336,3.1);key.position.set(-2.4,4.6,3.8);key.castShadow=!0;
   key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-1.6,right:1.6,top:1.6,bottom:-1.6,near:1,far:12});
   key.shadow.radius=4;key.shadow.bias=-6e-4;key.shadow.normalBias=.012;sc.add(key);
-  const rim=new ns(12570879,1.55);rim.position.set(2.8,2.6,-3.2);sc.add(rim);
+  const rim=new ns(12570879,1.75);rim.position.set(2.8,2.6,-3.2);sc.add(rim);
+  const fill=new ns(16768184,.65);fill.position.set(1.8,-1.0,2.6);sc.add(fill);
   const flr=new ln(new wi(6,6),new Ls({color:1904648,opacity:.38}));flr.rotation.x=-Math.PI/2;flr.receiveShadow=!0;sc.add(flr);
   const bones=bm.bones.map(()=>new ts),baseQ=[];
   bm.bones.forEach((b,i)=>{bones[i].position.set(b[1],b[2],b[3]);const q=new Je(b[4],b[5],b[6],b[7]);bones[i].quaternion.copy(q);baseQ.push(q);if(b[0]>=0)bones[b[0]].add(bones[i])});
