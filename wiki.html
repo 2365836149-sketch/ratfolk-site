@@ -151,9 +151,9 @@ h2.s{font-size:29px;margin:30px 0 12px;padding-bottom:7px;border-bottom:1.5px so
 <div class="mast"><div class="in"><a class="t" href="#home">鼠人百科</a><div class="find"><input id="q" type="search" placeholder="搜：宵禁、铁锭、领主、睡觉" aria-label="搜百科" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sug"><div id="sug" hidden></div></div></div></div>
 <div class="tabs"><div class="in" id="tabs"></div><div id="drop" hidden></div></div>
 <main class="in" id="page"></main>
-<footer><div class="in"><span>鼠人百科，2026-12-24 更新</span><a href="./">回首页</a><a href="./#download">下载游戏</a><a href="mailto:contact@ratfolk.app">contact@ratfolk.app</a><span>标题字体：站酷小薇体（OFL）</span></div></footer>
+<footer><div class="in"><span>鼠人百科，2026-12-25 更新</span><a href="./">回首页</a><a href="./#download">下载游戏</a><a href="mailto:contact@ratfolk.app">contact@ratfolk.app</a><span>标题字体：站酷小薇体（OFL）</span></div></footer>
 <dialog class="big" id="big" aria-label="看大图"><img alt=""><p></p><button>关上</button></dialog>
-<script src="data.js?v=1de72f58"></script>
+<script src="data.js?v=3f5bc9bf"></script>
 <script>
 {
 const {pages:P,cats:C,groups:G,start:ST,fresh:FR}=WIKI,$=i=>document.getElementById(i),page=$('page');
@@ -161,7 +161,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const by={},nm={},cb={};P.forEach(p=>{by[p.id]=p;nm[p.n]=p});C.forEach(c=>cb[c.id]=c);
 const src=i=>`img/${i}.webp`,wide=i=>/^[sg]_/.test(i),pic=i=>`<div class="pic"><img loading="lazy" src="${src(i)}" alt=""></div>`;
 // 3D 的包只跟官网走（V3 是包的指纹）；内部百科没有，点“试衣间”去官网
-const V3='099844cd';
+const V3='3a377627';
 const RAT3D=new Set(['tenant0','citizen0','tenant1','guard','lord','noble1','merchant1','citizen1']);
 const ratId=i=>{const m=/^fit_rat_([a-z0-9]+)$/.exec(i||'');return V3&&m&&RAT3D.has(m[1])?m[1]:null};
 let act3d=null,mod3d=null,bg3d=0,m3dMap=null,m3dReady=null,furs3d=[];
@@ -242,11 +242,13 @@ async function open3d(id,mode){
     ?`<button data-pose="idle" aria-pressed="true">待机</button><button data-pose="walk" aria-pressed="false">走路</button><button data-pose="mad" aria-pressed="false">瞪人</button><button data-pose="poke">戳一下</button><button class="sp" data-act3d="bg" title="切换背景 (按键 0)">换底</button><button data-act3d="snap" title="保存透明底 PNG">存图</button><button data-act3d="close">静图</button>`
     :`<button data-act3d="spin" aria-pressed="true">自动转</button><button data-act3d="reset">复位</button><button class="sp" data-act3d="bg" title="切换背景 (按键 0)">换底</button><button data-act3d="snap" title="保存透明底 PNG">存图</button><button data-act3d="close">静图</button>`;
   try{
-    mod3d=mod3d||await import('./rats.js?v=95f1fc55');
+    mod3d=mod3d||await import('./rats.js?v=edbc8e91');
     if(!$('stage3d')||$('stage3d')!==st||st.hidden)return;
     if(mode==='rat'){
-      const got=await mod3d.preview(st,{url:'rats.bin?v=95f1fc55',id});
+      const got=await mod3d.preview(st,{url:'rats.bin?v=edbc8e91',id});
       if(!st.isConnected||st.hidden){got.dispose();return}act3d=got;
+    // 剑挂腰上，长家伙、弓弩背背上；挂不住的（火把、罐子、渔网）没有这个按钮
+    got.onchange=()=>{const b=$('wd-stow'),s=got.stowable();if(b){b.hidden=!s;b.textContent=s==='draw'?'拿出来':'收起来'}$('wd-ctrl')?.querySelectorAll('[data-pose]').forEach(x=>x.hasAttribute('aria-pressed')&&x.setAttribute('aria-pressed',x.dataset.pose===got.pose()))};
       st.querySelector('.hint3d').textContent='拖动旋转 · 点击互动';
       act3d.cv.addEventListener('keydown',e=>{
         if(!act3d)return;
@@ -260,6 +262,8 @@ async function open3d(id,mode){
     }else{
       const got=await mod3d.previewItem(st,{base:'m3d',v:V3,id});
       if(!st.isConnected||st.hidden){got.dispose();return}act3d=got;
+    // 剑挂腰上，长家伙、弓弩背背上；挂不住的（火把、罐子、渔网）没有这个按钮
+    got.onchange=()=>{const b=$('wd-stow'),s=got.stowable();if(b){b.hidden=!s;b.textContent=s==='draw'?'拿出来':'收起来'}$('wd-ctrl')?.querySelectorAll('[data-pose]').forEach(x=>x.hasAttribute('aria-pressed')&&x.setAttribute('aria-pressed',x.dataset.pose===got.pose()))};
       st.querySelector('.hint3d').textContent='拖动 360° 旋转';
       act3d.cv.addEventListener('keydown',e=>{
         if(!act3d)return;
@@ -287,7 +291,7 @@ async function showWardrobe(initId){
   if(initId&&map[initId]){const hit=WD_TABS.find(t=>t.fn(map[initId]));if(hit)curTab=hit.id}
   page.innerHTML=`<p class="crumb"><a href="#home">百科</a> / 试衣间</p><h1 class="ttl">鼠人试衣间<small>自由搭衣甲、盾牌、武器和工具，支持 360° 拖转和透明底存图</small></h1>
   <div class="wd"><div class="wd-left"><div class="wd-stage" id="wd-stage" data-bg="0"><p class="hint3d">3D 鼠人加载中…</p></div>
-  <div class="wd-ctrl" id="wd-ctrl"><button data-pose="idle" aria-pressed="true">待机</button><button data-pose="walk" aria-pressed="false">走路</button><button data-pose="swing" aria-pressed="false">挥舞</button><button data-pose="mad" aria-pressed="false">瞪人</button><button data-pose="poke">戳一下</button><button class="sp" data-wd="rand">随机</button><button data-wd="clear">脱光</button><button data-wd="bg">换底</button><button data-wd="snap">存图</button></div>
+  <div class="wd-ctrl" id="wd-ctrl"><button data-pose="idle" aria-pressed="true">待机</button><button data-pose="walk" aria-pressed="false">走路</button><button data-pose="swing" aria-pressed="false">挥舞</button><button data-pose="mad" aria-pressed="false">瞪人</button><button data-pose="poke">戳一下</button><button data-wd="stow" id="wd-stow" hidden>收起来</button><button class="sp" data-wd="rand">随机</button><button data-wd="clear">脱光</button><button data-wd="bg">换底</button><button data-wd="snap">存图</button></div>
   <div class="wd-furs" id="wd-furs"><span>毛色</span>${furs3d.map((f,i)=>`<button data-fur="${i}" aria-pressed="${!i}" title="${f.n}" aria-label="${f.n}" style="background:rgb(${f.rgb.map(x=>Math.round(x*255))})"></button>`).join('')}</div>
   <div class="wd-worn" id="wd-worn"><span>未穿戴装备，点右侧任选一件</span></div></div>
   <div><div class="wd-tabs" id="wd-tabs">${WD_TABS.map(t=>`<button data-wtab="${t.id}" aria-pressed="${t.id===curTab}">${t.n}</button>`).join('')}</div><div class="wd-grid" id="wd-grid"></div></div></div>`;
@@ -302,9 +306,11 @@ async function showWardrobe(initId){
   };
   drawGrid();
   try{
-    mod3d=mod3d||await import('./rats.js?v=95f1fc55');
+    mod3d=mod3d||await import('./rats.js?v=edbc8e91');
     if(!$('wd-stage')||$('wd-stage')!==st)return;
     const got=await mod3d.wardrobe(st,{base:'m3d',v:V3});if(!st.isConnected){got.dispose();return}act3d=got;
+    // 剑挂腰上，长家伙、弓弩背背上；挂不住的（火把、罐子、渔网）没有这个按钮
+    got.onchange=()=>{const b=$('wd-stow'),s=got.stowable();if(b){b.hidden=!s;b.textContent=s==='draw'?'拿出来':'收起来'}$('wd-ctrl')?.querySelectorAll('[data-pose]').forEach(x=>x.hasAttribute('aria-pressed')&&x.setAttribute('aria-pressed',x.dataset.pose===got.pose()))};
     st.querySelector('.hint3d').textContent='拖动旋转 · 点击互动';
     if(initId&&map[initId]){await act3d.equip(initId);drawGrid()}
   }catch(err){
@@ -322,7 +328,8 @@ async function showWardrobe(initId){
     const wd=e.target.closest('[data-wd]');
     if(wd){
       const a=wd.dataset.wd;
-      if(a==='clear'){act3d.clearAll();drawGrid()}
+      if(a==='stow')act3d.stow();
+      else if(a==='clear'){act3d.clearAll();drawGrid()}
       else if(a==='bg'){bg3d=(bg3d+1)%4;st.dataset.bg=String(bg3d)}
       else if(a==='snap'){const el=document.createElement('a');el.href=act3d.snap();el.download='ratfolk-wardrobe.png';el.click()}
       else if(a==='rand'){
@@ -333,7 +340,7 @@ async function showWardrobe(initId){
           const pool=all.filter(([,v])=>v.k==='wear'&&v.slot===slot&&!v.slots.some(x=>full.has(x)));if(!pool.length)continue;
           const [k,v]=any(pool);v.slots.forEach(x=>full.add(x));await act3d.equip(k);if(!st.isConnected)return;drawGrid();
         }
-        if(Math.random()<.8)await act3d.equip(any(all.filter(([,v])=>v.k==='weapon'))[0]);
+        if(Math.random()<.8){await act3d.equip(any(all.filter(([,v])=>v.k==='weapon'))[0]);if(Math.random()<.3&&act3d.stowable?.()==='stow')act3d.stow()}
         drawGrid();
       }
     }
