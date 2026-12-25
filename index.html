@@ -142,6 +142,6 @@ $('tiles').innerHTML=TILES.map(t=>`<a href="${WIKI}#${t.id}"><div class="pic"><i
 <script type="module">
 // 首页那排鼠：图先顶着，页面好了再换成真 3D 的（会动的鼠/）。换不成就一直是图
 const box=document.getElementById('stage'),say=document.getElementById('say');
-const go=async()=>{if(navigator.connection?.saveData)return;try{const m=await import('./rats.js?v=a7a24a35');box.shu=await m.start(box,{url:'rats.bin?v=a7a24a35',say:t=>{say.textContent='';void say.offsetWidth;say.textContent=t}})}catch(e){console.warn('鼠没动起来',e)}};
+const go=async()=>{if(navigator.connection?.saveData)return;try{const m=await import('./rats.js?v=fbd19a78');box.shu=await m.start(box,{url:'rats.bin?v=fbd19a78',say:t=>{say.textContent='';void say.offsetWidth;say.textContent=t}})}catch(e){console.warn('鼠没动起来',e)}};
 if(document.readyState==='complete')go();else addEventListener('load',go);
 </script></body></html>

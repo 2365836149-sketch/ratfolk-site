@@ -232,6 +232,6 @@ new MutationObserver(()=>{
   const j=box.querySelector('.jail');
   if(j&&EXACT[j.textContent])j.textContent=EXACT[j.textContent];
 }).observe(box,{childList:true,subtree:true,characterData:true});
-const go=async()=>{if(navigator.connection?.saveData)return;try{const m=await import('../rats.js?v=a7a24a35');box.shu=await m.start(box,{url:'../rats.bin?v=a7a24a35',say:t=>{say.textContent='';void say.offsetWidth;say.textContent=trSay(t)}})}catch(e){console.warn('3D rats failed to load',e)}};
+const go=async()=>{if(navigator.connection?.saveData)return;try{const m=await import('../rats.js?v=fbd19a78');box.shu=await m.start(box,{url:'../rats.bin?v=fbd19a78',say:t=>{say.textContent='';void say.offsetWidth;say.textContent=trSay(t)}})}catch(e){console.warn('3D rats failed to load',e)}};
 if(document.readyState==='complete')go();else addEventListener('load',go);
 </script></body></html>
