@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>数据与隐私说明 — 鼠人 Ratfolk</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="《鼠人 Ratfolk》官网与游戏内自愿统计功能的数据处理与隐私说明。">
+<link rel="canonical" href="https://ratfolk.app/privacy.html">
+<link rel="alternate" hreflang="zh-CN" href="https://ratfolk.app/privacy.html">
+<link rel="alternate" hreflang="en" href="https://ratfolk.app/en/privacy.html">
+<style>
+@font-face{font-family:"XiaoWei";src:url(font/xiaowei.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--bg:#998f7f;--ink:#15100c;--dim:#2f2720;--line:#7f7566;--field:#aaa090;--rule:#15100c;
+--deep:#1d1511;--deep2:#2a201a;--cream:#f0e7d9;--cream2:#d8ccba;--red:#b3261a;--redt:#7d1309;
+--head:"XiaoWei","Songti SC","STSong","Noto Serif CJK SC",serif;--body:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1d1814;--ink:#f0e7d9;--dim:#b9ad9c;--line:#3d342c;--field:#2a231d;--rule:#8d8071;--redt:#ff9a86}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 var(--body)}
+h1,h2{font-family:var(--head);font-weight:400;line-height:1.2;margin:0}
+a{color:inherit;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:3px}
+code{font:600 .9em/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;padding:1px 6px;border-radius:3px;background:var(--field)}
+.in{max-width:860px;margin:auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.site{position:sticky;top:0;z-index:20;background:var(--deep);color:var(--cream)}
+.site .in{max-width:1240px;display:flex;align-items:center;gap:8px 20px;min-height:60px}
+.logo{font:400 30px/1 var(--head);text-decoration:none;margin-inline-end:auto;padding:8px 0}
+.site nav{display:flex;gap:2px}
+.site nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:var(--cream2);border-radius:4px}
+.site nav a:hover{color:var(--cream);background:#ffffff14}
+main{padding:clamp(36px,5vw,64px) 0 72px}
+h1{font-size:clamp(34px,5vw,48px);padding-bottom:12px;border-bottom:1.5px solid var(--rule);margin-bottom:10px}
+.meta{color:var(--dim);font-size:14.5px;margin:0 0 28px}
+h2{font-size:26px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+p,ul{margin:0 0 14px}
+ul{padding-left:22px}
+li{margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;border-bottom:1.5px solid var(--rule)}
+footer{background:var(--deep);color:var(--cream2);padding:26px 0 calc(30px + env(safe-area-inset-bottom));font-size:14px}
+footer .in{max-width:1240px;display:flex;gap:6px 22px;flex-wrap:wrap}
+</style></head><body>
+<header class="site"><div class="in"><a class="logo" href="./">鼠人</a><nav><a href="./">首页</a><a href="./#heard">进度</a><a href="wiki.html">百科</a><a href="en/privacy.html" lang="en">EN</a></nav></div></header>
+<main class="in">
+<h1>数据与隐私说明</h1>
+<p class="meta">生效与修订日期：2026-12-26 · 适用范围：ratfolk.app 网站与《鼠人 Ratfolk》客户端</p>
+
+<h2>一、基本原则</h2>
+<p>《鼠人 Ratfolk》为单人本地运行之游戏。官网（<code>ratfolk.app</code>）为纯静态站点，不使用任何跟踪型 Cookie、第三方统计脚本或广告组件。</p>
+<p>游戏内的「松鼠听见了」全服累计功能完全遵循<strong>自愿参与（Opt-in）</strong>原则：首次启动时，「算我一份」与「不要」两项并列呈现，均不预设选中。未作选择或选择「不要」时，客户端不会向服务器发送任何网络请求，亦不会在本机生成待发缓存文件。<strong>未满 16 周岁之用户请勿开启此功能。</strong></p>
+
+<h2>二、客户端传输的数据项</h2>
+<p>仅当玩家明确同意参与后，客户端方会以约每十分钟一次（或于游戏内天亮、切换存档、退出游戏时）在后台向记数接口发送数据包。单次请求仅包含以下六个字段，此外无任何附加内容：</p>
+<table>
+<thead><tr><th>字段</th><th>含义与用途</th><th>保留期限</th></tr></thead>
+<tbody>
+<tr><td><code>pack</code></td><td>本机随机生成的 32 位十六进制数据包编号，仅用于防止断网重发时重复计入。</td><td>服务端最多保留 10 日后自动清除</td></tr>
+<tr><td><code>id</code></td><td>本机随机生成的<strong>单日临时编号</strong>，每逢 UTC 零点自动更换新号，服务端无法跨日关联同一玩家。</td><td>服务端最多保留 7 日后自动清除</td></tr>
+<tr><td><code>points</code></td><td>本包周期内玩家亲手对世界内鼠民造成的苦难点数整数值。</td><td>汇入匿名总账</td></tr>
+<tr><td><code>rats</code></td><td>本包周期内受波及的鼠民个体数量（用于校验单包数值合理性）。</td><td>汇入匿名总账</td></tr>
+<tr><td><code>minutes</code></td><td>本包周期内的实际游玩分钟数（暂停与主菜单时间不计入）。</td><td>汇入匿名总账</td></tr>
+<tr><td><code>ver</code></td><td>游戏构建版本短标识，用于区分正式开发版与试玩版并排查异常数据。</td><td>随数据包生命周期清除</td></tr>
+</tbody>
+</table>
+
+<h2>三、永不收集的信息</h2>
+<ul>
+<li>不收集玩家姓名、昵称、电子邮箱、平台账号或任何个人身份信息；</li>
+<li>不上传游戏存档、世界种子、角色名称、截图或聊天文本；</li>
+<li>不采集操作系统型号、硬件配置、MAC 地址或设备序列号；</li>
+<li><strong>不落盘存储 IP 地址</strong>：服务端仅在内存中以进程启动时生成的一次性随机密钥对来源地址做瞬时速率限制（防刷），既不写入数据库，亦不写入日志文件。</li>
+</ul>
+
+<h2>四、随时撤回与本地清理</h2>
+<p>玩家可随时在游戏内「设置 → 玩法」中将「松鼠听见了」改为关闭。关闭瞬间，客户端会立即删除本机尚未发出的离线队列文件（<code>outcry.json</code>），并终止一切后续上报请求。</p>
+<p>由于服务端自设计之初即按日轮换匿名随机编号，且不保存任何设备标识或 IP 地址（遵循欧盟《通用数据保护条例》GDPR 第 25 条“默认与设计隐私保护”及第 11 条匿名化数据条款），已汇入全服总数的历史整数点值在技术上无法反向识别或关联至任何自然人。</p>
+
+<h2>五、联络方式</h2>
+<p>如对本说明或数据处理有任何疑问，请致信数据控制者联络邮箱：<a href="mailto:contact@ratfolk.app">contact@ratfolk.app</a>。</p>
+</main>
+<footer><div class="in"><span>鼠人 Ratfolk</span><a href="./">回首页</a><a href="wiki.html">鼠人百科</a><a href="mailto:contact@ratfolk.app">联系：contact@ratfolk.app</a><span>标题字体：站酷小薇体（OFL）</span></div></footer>
+</body></html>
