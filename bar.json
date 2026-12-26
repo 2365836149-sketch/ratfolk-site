@@ -1,0 +1,12 @@
+{
+  "api": "",
+  "asof": "2026-12-26",
+  "total": 0,
+  "most": 0,
+  "tiers": [
+    { "at": 50000,  "open": false, "zh": "林子边的风声", "en": "Whispers at the Wood's Edge" },
+    { "at": 150000, "open": false, "zh": "第一棵橡树",   "en": "The First Oak" },
+    { "at": 400000, "open": false, "zh": "松鼠的哨站",   "en": "The Squirrel Outpost" },
+    { "at": 900000, "open": false, "zh": "新篇章揭晓",   "en": "New Chapter Revealed" }
+  ]
+}
