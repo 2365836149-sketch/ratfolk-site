@@ -147,7 +147,7 @@ h2.s{font-size:29px;margin:30px 0 12px;padding-bottom:7px;border-bottom:1.5px so
 @media(max-width:720px){.mast .in,.cover,.art{grid-template-columns:minmax(0,1fr)}.cover img{height:190px;order:-1}.cover div{padding-top:14px}.box{grid-column:1;grid-row:auto;margin-bottom:18px}.homeside{grid-template-columns:minmax(0,1fr)}.cats,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs button,.tabs .in>a{padding:0 13px}#drop .in{grid-template-columns:repeat(2,minmax(0,1fr))}#drop{max-height:70vh;overflow-y:auto}.tabs{top:60px}.make a,.make span.p{width:78px}}
 @media(max-height:480px){.tabs{position:relative;top:0}}
 </style></head><body>
-<header class="site"><div class="in"><a class="logo" href="./">鼠人</a><nav><a class="hs" href="./#about">介绍</a><a href="./#news">公告</a><a class="hs" href="./#shots">截图</a><a href="./#download">下载</a><a class="on" href="#home">百科</a></nav></div></header>
+<header class="site"><div class="in"><a class="logo" href="./">鼠人</a><nav><a class="hs" href="./#about">介绍</a><a href="./#news">公告</a><a class="hs" href="./#shots">截图</a><a href="./#download">下载</a><a class="on" href="#home">百科</a><a href="en/" lang="en">EN</a></nav></div></header>
 <div class="mast"><div class="in"><a class="t" href="#home">鼠人百科</a><div class="find"><input id="q" type="search" placeholder="搜：宵禁、铁锭、领主、睡觉" aria-label="搜百科" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sug"><div id="sug" hidden></div></div></div></div>
 <div class="tabs"><div class="in" id="tabs"></div><div id="drop" hidden></div></div>
 <main class="in" id="page"></main>
@@ -386,6 +386,5 @@ function route(first){
 addEventListener('hashchange',route);
 ensureM3d().then(()=>{if(by[location.hash.slice(1)])route(true)});
 route(true);
-addEventListener('claude:export',e=>e.detail.setRows('#page',P.map(p=>({分类:cb[p.c].n,名字:p.n,说明:p.w||p.o||'',怎么做:p.h||''}))));
 }
 </script></body></html>
