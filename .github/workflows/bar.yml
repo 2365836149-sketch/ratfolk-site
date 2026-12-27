@@ -1,36 +1,38 @@
-name: 每天抄数 (bar.json)
+# “松鼠听见了”那条路：每小时问一回记数后端，过完的天算进正式总数。干什么、怎么用看 .github/bar/读我.md。
+name: 松鼠听见了
 
 on:
-  schedule:
-    - cron: "17 0 * * *"
+  # 每小时那一趟先关着：能下载的游戏里还没有“算我一份”，开了只会天天记零。上线那天去掉下面两行的 #，步骤看 .github/bar/读我.md
+  # schedule:
+  #   - cron: '25 * * * *'
+  push:
+    branches: [main]
+    paths: ['.github/bar/**', '.github/workflows/bar.yml', 'heard/*.json', 'bar.json', 'bar-days.json']
   workflow_dispatch:
 
 permissions:
   contents: write
+  issues: write
+  pages: write
 
 concurrency:
-  group: bar-sync
-  cancel-in-progress: false
+  group: bar
 
 jobs:
-  sync:
+  bar:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-      - name: 抄昨天为止的总数进 bar.json
-        run: node .github/bar/sync.mjs
-      - name: 有变动就提交
+      # 只拿用得着的几个小文件，不把几十兆的图拖下来；历史要整段的，文件被误删时好找回来
+      - name: 拿仓库
         run: |
-          if git diff --quiet -- bar.json; then
-            echo "bar.json 没有变化"
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          ASOF=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("bar.json","utf8")).asof)')
-          git add bar.json
-          git commit -m "松鼠听见了：抄数到 ${ASOF}"
-          git push
+          git clone -q --filter=blob:none --sparse "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" site
+          cd site
+          git sparse-checkout set heard .github
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: 抄数
+        working-directory: site
+        run: node .github/bar/bar.mjs

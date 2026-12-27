@@ -2,21 +2,24 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Privacy — Ratfolk</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Privacy notice for ratfolk.app and the optional “The squirrels heard” counter in Ratfolk.">
+<meta name="description" content="What Ratfolk collects, how long it is kept, and how to change your mind.">
 <link rel="canonical" href="https://ratfolk.app/en/privacy.html">
 <link rel="alternate" hreflang="zh-CN" href="https://ratfolk.app/privacy.html">
 <link rel="alternate" hreflang="en" href="https://ratfolk.app/en/privacy.html">
 <style>
 :root{color-scheme:light;--bg:#998f7f;--ink:#15100c;--dim:#2f2720;--line:#7f7566;--field:#aaa090;--rule:#15100c;
---deep:#1d1511;--deep2:#2a201a;--cream:#f0e7d9;--cream2:#d8ccba;--red:#b3261a;--redt:#7d1309;
+--deep:#1d1511;--deep2:#2a201a;--cream:#f0e7d9;--cream2:#d8ccba;--red:#b3261a;--redt:#7d1309;--pic:#998f7f;
 --head:"Georgia","Palatino Linotype","Book Antiqua","Times New Roman",serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1d1814;--ink:#f0e7d9;--dim:#b9ad9c;--line:#3d342c;--field:#2a231d;--rule:#8d8071;--redt:#ff9a86}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#1d1814;--ink:#f0e7d9;--dim:#b9ad9c;--line:#3d342c;--field:#2a231d;--rule:#8d8071;--redt:#ff9a86}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--body);overflow-x:hidden;overflow-x:clip}
-h1,h2{font-family:var(--head);font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h1,h2,h3.x{font-family:var(--head);font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+img{display:block;max-width:100%}
 a{color:inherit;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .in{max-width:1240px;margin:auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 .site{position:sticky;top:0;z-index:20;background:var(--deep);color:var(--cream)}
@@ -24,20 +27,32 @@ a{color:inherit;text-decoration-color:var(--red);text-decoration-thickness:1.5px
 .logo{font:400 28px/1 var(--head);text-decoration:none;margin-inline-end:auto;padding:8px 0}
 .site nav{display:flex;gap:2px}
 .site nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:var(--cream2);border-radius:4px}
-.site nav a:hover{color:var(--cream);background:#ffffff14}
+.site nav a:hover{color:var(--cream);background:#ffffff14}.site nav a.on{color:var(--cream);box-shadow:inset 0 -3px var(--red);border-radius:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:4px;border:1.5px solid var(--red);background:var(--red);color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{background:#96190f;border-color:#96190f}
+.btn.line{background:none;border-color:currentColor;color:inherit}.btn.line:hover{background:#15100c1f}
+.pic{background:var(--pic);border-radius:4px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+kbd{font:600 .86em/1.4 var(--body);display:inline-block;min-width:1.7em;text-align:center;padding:0 .4em;margin:0 1px;border-radius:4px;background:var(--deep);color:var(--cream)}
 footer{background:var(--deep);color:var(--cream2);padding:26px 0 calc(30px + env(safe-area-inset-bottom));font-size:14px}
 footer .in{display:flex;gap:6px 22px;flex-wrap:wrap}
-@media(max-width:620px){.site nav a{padding:0 8px;font-size:15px}.logo{font-size:24px}.site .in{gap:6px}}
+dialog.big{border:0;padding:0;background:none;color:var(--cream);max-width:96vw;max-height:96vh;max-height:96dvh;margin:auto}
+dialog.big::backdrop{background:#0d0906e6}
+dialog.big img{max-width:96vw;max-height:84vh;max-height:84dvh;margin:auto;border-radius:4px}
+dialog.big p{margin:10px 0 0;text-align:center}
+dialog.big button{display:block;margin:8px auto 0;min-height:44px;padding:0 22px;border:1.5px solid #8d8071;border-radius:4px;background:none;color:inherit}
+@media(max-width:620px){.site nav a{padding:0 8px;font-size:15px}.logo{font-size:24px}.site .in{gap:6px}.hs{display:none!important}}
 @media(max-height:480px){.site{position:static}html{scroll-padding-top:12px}}
-.priv{padding:clamp(32px,5vw,60px) 0 clamp(48px,7vw,90px)}
-.priv .in{max-width:860px}
-.priv h1{font-size:clamp(40px,6vw,64px)}.priv h2{font:400 clamp(25px,2.6vw,31px)/1.2 var(--head);margin:38px 0 8px}
-.priv p,.priv li{max-width:44em}.priv ul{margin:8px 0;padding-inline-start:1.25em}.priv li{margin-bottom:4px}
-.priv .when{color:var(--dim);margin:8px 0 0}
-.priv table{border-collapse:collapse;width:100%;margin-top:6px}.priv td{border-bottom:1px solid var(--line);padding:9px 0;vertical-align:top}.priv td+td{padding-inline-start:24px;width:46%}
+
+main{padding:clamp(32px,5vw,60px) 0 clamp(48px,7vw,90px)}
+main .in{max-width:860px}
+main h1{font-size:clamp(38px,5.6vw,60px)}main h2{font:400 clamp(23px,2.4vw,28px)/1.2 var(--head);margin:38px 0 8px}
+main p,main li{max-width:46em}main ul{margin:8px 0;padding-inline-start:1.25em}main li{margin-bottom:4px}
+main .when{color:var(--dim);margin:8px 0 0}
+main table{border-collapse:collapse;width:100%;margin-top:6px}main td{border-bottom:1px solid var(--line);padding:9px 0;vertical-align:top}main td+td{padding-inline-start:24px;width:46%}
 </style></head><body>
-<header class="site"><div class="in"><a class="logo" href="./">Ratfolk</a><nav><a href="./">Home</a><a href="./#heard">Squirrels</a><a href="../wiki.html">Wiki</a><a href="../privacy.html" lang="zh-CN">中文</a></nav></div></header>
-<main class="priv"><div class="in"><h1>Privacy</h1><p class="when">In effect from December 2026</p>
+<header class="site"><div class="in"><a class="logo" href="./">Ratfolk</a><nav><a href="./">Home</a><a href="../wiki.html">Wiki</a><a href="../privacy.html" lang="zh-CN">中文</a></nav></div></header>
+<main><div class="in"><h1>Privacy</h1><p class="when">In effect from December 2026</p>
 <p>Ratfolk needs no account and never asks your name. Only if you choose “Count me in” does the game send a few numbers. If you don't, it never goes online, and nothing is missing from the game.</p>
 <h2>Who is responsible</h2>
 <p>The developer of Ratfolk. Write to <a href="mailto:privacy@ratfolk.app">privacy@ratfolk.app</a>.</p>
@@ -55,7 +70,7 @@ footer .in{display:flex;gap:6px 22px;flex-wrap:wrap}
 <p>You can change your mind at any time: open Settings in the game, go to Gameplay, and turn off “The squirrels heard”. Nothing more is sent, and anything still waiting is deleted. What was sent before stays in the total and was lawful at the time.</p>
 <p>If you are under 16, please choose “No thanks”.</p>
 <h2>When you visit the website</h2>
-<p>The website uses no cookies, no analytics, and no fonts from other sites. The road on the home page asks the counter for today's total. While it asks, the counter can see your network address; we don't store it. GitHub keeps access logs under its own rules.</p>
+<p>The website uses no cookies, no analytics, and no fonts from other sites. GitHub keeps access logs under its own rules.</p>
 <h2>Your rights</h2>
 <p>You can write to us to ask whether we hold data about you, and to have it shown, corrected, deleted, restricted, or handed over, or to object to its use. To be clear: the numbers are erased after two days, and after that we can't tell which ones were yours either. If you think we got something wrong, you can also complain to your local data protection authority.</p>
 </div></main>
