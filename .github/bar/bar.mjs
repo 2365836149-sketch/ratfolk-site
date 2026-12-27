@@ -112,7 +112,7 @@ if (now) {
   if (tier?.at > 0 && total >= tier.at) {
     const show = `heard/${k + 1}.json`                   // 这一站的东西推上来了，就是点过头了
     if (fs.existsSync(show)) { Object.assign(tier, { open: true, show: JSON.parse(fs.readFileSync(show, 'utf8')) }); done.push(`放出来了：${tier.zh}`) }
-    else notes.push([`惨叫传到“${tier.zh}”了，等你说放`, `全体玩家一共 ${num(total)} 点，到了 ${num(tier.at)}。官网现在写的是“马上放出来”。到项目里说一声“放”，这一站就从黑影变成图。`])
+    else notes.push([`惨叫传到“${tier.zh}”了，等你说放`, `全体玩家一共 ${num(total)} 点，到了 ${num(tier.at)}。官网现在写的是“够了”。到项目里说一声“放”，这一站就打开。`])
   } else if (tier?.at > 0 && gap(tier.since, today) >= 42 && nice(total + wk) < tier.at)
     notes.push([`从 ${said(tier.since)}起六周了，“${tier.zh}”还没推满`, `现在 ${num(total)} 点，要 ${num(tier.at)}。说好六周没满就往近了改。改成 ${num(nice(total + wk))}，照这几天的快慢再过一周就到。到项目里说一声“改”，或者给个别的数。`])
   else if (k === 0 && !(tier.at > 0) && good(book).length >= 7 && wk > 0)
