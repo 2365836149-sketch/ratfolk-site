@@ -1,79 +1,63 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Data &amp; Privacy Notice — Ratfolk</title>
+<title>Privacy — Ratfolk</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Data handling and GDPR privacy notice for ratfolk.app and the optional opt-in telemetry in Ratfolk.">
+<meta name="description" content="Privacy notice for ratfolk.app and the optional “The squirrels heard” counter in Ratfolk.">
 <link rel="canonical" href="https://ratfolk.app/en/privacy.html">
 <link rel="alternate" hreflang="zh-CN" href="https://ratfolk.app/privacy.html">
 <link rel="alternate" hreflang="en" href="https://ratfolk.app/en/privacy.html">
 <style>
-@font-face{font-family:"XiaoWei";src:url(../font/xiaowei.woff2) format("woff2");font-display:swap}
 :root{color-scheme:light;--bg:#998f7f;--ink:#15100c;--dim:#2f2720;--line:#7f7566;--field:#aaa090;--rule:#15100c;
 --deep:#1d1511;--deep2:#2a201a;--cream:#f0e7d9;--cream2:#d8ccba;--red:#b3261a;--redt:#7d1309;
---head:"XiaoWei","Georgia","Times New Roman",serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+--head:"Georgia","Palatino Linotype","Book Antiqua","Times New Roman",serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1d1814;--ink:#f0e7d9;--dim:#b9ad9c;--line:#3d342c;--field:#2a231d;--rule:#8d8071;--redt:#ff9a86}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1d1814;--ink:#f0e7d9;--dim:#b9ad9c;--line:#3d342c;--field:#2a231d;--rule:#8d8071;--redt:#ff9a86}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--body)}
-h1,h2{font-family:var(--head);font-weight:400;line-height:1.2;margin:0}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--body);overflow-x:hidden;overflow-x:clip}
+h1,h2{font-family:var(--head);font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
 a{color:inherit;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:3px}
-code{font:600 .9em/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;padding:1px 6px;border-radius:3px;background:var(--field)}
-.in{max-width:860px;margin:auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.in{max-width:1240px;margin:auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 .site{position:sticky;top:0;z-index:20;background:var(--deep);color:var(--cream)}
-.site .in{max-width:1240px;display:flex;align-items:center;gap:8px 20px;min-height:60px}
-.logo{font:400 30px/1 var(--head);text-decoration:none;margin-inline-end:auto;padding:8px 0}
+.site .in{display:flex;align-items:center;gap:8px 20px;min-height:60px}
+.logo{font:400 28px/1 var(--head);text-decoration:none;margin-inline-end:auto;padding:8px 0}
 .site nav{display:flex;gap:2px}
 .site nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:var(--cream2);border-radius:4px}
 .site nav a:hover{color:var(--cream);background:#ffffff14}
-main{padding:clamp(36px,5vw,64px) 0 72px}
-h1{font-size:clamp(32px,4.5vw,46px);padding-bottom:12px;border-bottom:1.5px solid var(--rule);margin-bottom:10px}
-.meta{color:var(--dim);font-size:14.5px;margin:0 0 28px}
-h2{font-size:24px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-p,ul{margin:0 0 14px}
-ul{padding-left:22px}
-li{margin-bottom:6px}
-table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:15px}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600;border-bottom:1.5px solid var(--rule)}
 footer{background:var(--deep);color:var(--cream2);padding:26px 0 calc(30px + env(safe-area-inset-bottom));font-size:14px}
-footer .in{max-width:1240px;display:flex;gap:6px 22px;flex-wrap:wrap}
+footer .in{display:flex;gap:6px 22px;flex-wrap:wrap}
+@media(max-width:620px){.site nav a{padding:0 8px;font-size:15px}.logo{font-size:24px}.site .in{gap:6px}}
+@media(max-height:480px){.site{position:static}html{scroll-padding-top:12px}}
+.priv{padding:clamp(32px,5vw,60px) 0 clamp(48px,7vw,90px)}
+.priv .in{max-width:860px}
+.priv h1{font-size:clamp(40px,6vw,64px)}.priv h2{font:400 clamp(25px,2.6vw,31px)/1.2 var(--head);margin:38px 0 8px}
+.priv p,.priv li{max-width:44em}.priv ul{margin:8px 0;padding-inline-start:1.25em}.priv li{margin-bottom:4px}
+.priv .when{color:var(--dim);margin:8px 0 0}
+.priv table{border-collapse:collapse;width:100%;margin-top:6px}.priv td{border-bottom:1px solid var(--line);padding:9px 0;vertical-align:top}.priv td+td{padding-inline-start:24px;width:46%}
 </style></head><body>
-<header class="site"><div class="in"><a class="logo" href="./">Ratfolk</a><nav><a href="./">Home</a><a href="./#heard">Progress</a><a href="../wiki.html">Wiki</a><a href="../privacy.html" lang="zh-CN">中文</a></nav></div></header>
-<main class="in">
-<h1>Data &amp; Privacy Notice</h1>
-<p class="meta">Effective &amp; Last Updated: 2026-12-26 · Scope: ratfolk.app website and the Ratfolk game client</p>
-
-<h2>1. General Principles</h2>
-<p><em>Ratfolk</em> is a single-player game that runs locally on your machine. The official website (<code>ratfolk.app</code>) is a static site that uses no tracking cookies, third-party analytics scripts, or advertising beacons.</p>
-<p>The in-game community counter ("The Squirrels Heard") operates strictly on an <strong>explicit opt-in</strong> basis. On first launch, "Count me in" and "No thanks" are presented with equal prominence and neither option pre-selected. Unless you explicitly opt in, the game sends zero network requests and writes no telemetry queue file to disk. <strong>If you are under 16 years of age, please select "No thanks."</strong></p>
-
-<h2>2. Data Transmitted When Opted In</h2>
-<p>When enabled, the client dispatches a small JSON packet in the background roughly once every ten minutes (as well as at in-game dawn, world switch, or exit). Each packet contains strictly the following six fields and nothing else:</p>
-<table>
-<thead><tr><th>Field</th><th>Purpose</th><th>Retention</th></tr></thead>
-<tbody>
-<tr><td><code>pack</code></td><td>Randomly generated 32-character hex packet token used solely to prevent duplicate counting on retries.</td><td>Purged automatically within 10 days</td></tr>
-<tr><td><code>id</code></td><td>Randomly generated <strong>daily temporary token</strong> that rotates every UTC midnight, preventing cross-day linking of any player.</td><td>Purged automatically within 7 days</td></tr>
-<tr><td><code>points</code></td><td>Integer count of suffering points directly caused to NPC rats during the packet interval.</td><td>Aggregated into anonymous global total</td></tr>
-<tr><td><code>rats</code></td><td>Number of NPC rats affected during the interval (used for server-side bounds validation).</td><td>Aggregated into anonymous global total</td></tr>
-<tr><td><code>minutes</code></td><td>Active play minutes during the interval (paused and main-menu time excluded).</td><td>Aggregated into anonymous global total</td></tr>
-<tr><td><code>ver</code></td><td>Short build identifier distinguishing full and demo builds for integrity checks.</td><td>Purged with packet record</td></tr>
-</tbody>
-</table>
-
-<h2>3. Information Never Collected</h2>
-<ul>
-<li>No names, usernames, email addresses, platform account IDs, or personal identifiers;</li>
-<li>No save files, world seeds, character names, screenshots, or free-text input;</li>
-<li>No operating system details, hardware specifications, MAC addresses, or device serials;</li>
-<li><strong>No IP addresses written to disk</strong>: incoming addresses are hashed exclusively in volatile memory with an ephemeral per-boot random key for short-window rate limiting and are never written to the database or log files.</li>
-</ul>
-
-<h2>4. Withdrawal &amp; Local Deletion</h2>
-<p>You may disable "The Squirrels Heard" at any time under <strong>Settings → Gameplay</strong>. Turning it off immediately deletes any unsent local queue file (<code>outcry.json</code>) on your computer and halts all network activity.</p>
-<p>Because temporary tokens rotate daily and no persistent device identifiers or IP addresses are stored (in accordance with GDPR Article 25 Data Protection by Design and by Default, and Article 11), historical points already added to the global counter cannot be linked back to an identifiable individual.</p>
-
-<h2>5. Contact</h2>
-<p>For any questions regarding data handling or privacy rights, please contact the developer at <a href="mailto:contact@ratfolk.app">contact@ratfolk.app</a>.</p>
-</main>
-<footer><div class="in"><span>Ratfolk</span><a href="./">Home</a><a href="../wiki.html">Wiki</a><a href="mailto:contact@ratfolk.app">Contact: contact@ratfolk.app</a><span>Heading font: ZCOOL XiaoWei (OFL)</span></div></footer>
+<header class="site"><div class="in"><a class="logo" href="./">Ratfolk</a><nav><a href="./">Home</a><a href="./#heard">Squirrels</a><a href="../wiki.html">Wiki</a><a href="../privacy.html" lang="zh-CN">中文</a></nav></div></header>
+<main class="priv"><div class="in"><h1>Privacy</h1><p class="when">In effect from December 2026</p>
+<p>Ratfolk needs no account and never asks your name. Only if you choose “Count me in” does the game send a few numbers. If you don't, it never goes online, and nothing is missing from the game.</p>
+<h2>Who is responsible</h2>
+<p>The developer of Ratfolk. Write to <a href="mailto:privacy@ratfolk.app">privacy@ratfolk.app</a>.</p>
+<h2>What the game sends if you choose “Count me in”</h2>
+<p>While you play, it sends one small packet about every ten minutes, plus one at dawn, when you change worlds, and when you quit. A packet holds only this:</p>
+<ul><li>how many points of pain you caused in that time, and how many rats you hurt</li><li>how many minutes you played</li><li>which version of the game it is</li><li>two random numbers: one for the packet, so it can't be counted twice, and one for you that changes every day and is used to apply the daily limit per player</li></ul>
+<p>It never sends your name, email, saves, what computer you have, or where you are.</p>
+<p>When something is sent, the machine receiving it can always see your network address (IP). We don't store it. We only combine it with a random text for that day to make a code that stops one person from posing as a hundred. The random text is deleted the next day, and after that nobody can work back from the code to the address.</p>
+<h2>How long it is kept</h2>
+<table><tbody><tr><td>Your daily number, the network code, and the figures in each packet</td><td>erased after two days</td></tr><tr><td>Packet numbers</td><td>deleted after nine days</td></tr><tr><td>Daily totals for all players: points, players, minutes</td><td>kept, and public on this site; nobody can be recognised in them</td></tr><tr><td>Packets waiting on your own computer while you are offline</td><td>seven days at most, deleted at once if you change to “No thanks”</td></tr></tbody></table>
+<h2>Where it is kept</h2>
+<p>The counter and its database run on machines rented from <a href="https://altare.gg/en/privacy">Altare</a>, a US company, with the database in Europe. The website is hosted by <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> in the United States. They run the machines for us and can see your network address while doing so. Nobody else gets anything.</p>
+<h2>Legal basis, and how to change your mind</h2>
+<p>We rely on the consent you give in the game (Art. 6(1)(a) GDPR, § 25(1) TDDDG). Turning the network address into a code serves to keep out fake numbers (Art. 6(1)(f) GDPR).</p>
+<p>You can change your mind at any time: open Settings in the game, go to Gameplay, and turn off “The squirrels heard”. Nothing more is sent, and anything still waiting is deleted. What was sent before stays in the total and was lawful at the time.</p>
+<p>If you are under 16, please choose “No thanks”.</p>
+<h2>When you visit the website</h2>
+<p>The website uses no cookies, no analytics, and no fonts from other sites. The road on the home page asks the counter for today's total. While it asks, the counter can see your network address; we don't store it. GitHub keeps access logs under its own rules.</p>
+<h2>Your rights</h2>
+<p>You can write to us to ask whether we hold data about you, and to have it shown, corrected, deleted, restricted, or handed over, or to object to its use. To be clear: the numbers are erased after two days, and after that we can't tell which ones were yours either. If you think we got something wrong, you can also complain to your local data protection authority.</p>
+</div></main>
+<footer><div class="in"><span>Ratfolk — indie game in development</span><a href="./">Home</a><a href="../wiki.html">Wiki</a><a href="mailto:privacy@ratfolk.app">Privacy: privacy@ratfolk.app</a><span>Heading font: ZCOOL XiaoWei (OFL)</span></div></footer>
 </body></html>

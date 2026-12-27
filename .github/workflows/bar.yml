@@ -1,0 +1,36 @@
+name: 每天抄数 (bar.json)
+
+on:
+  schedule:
+    - cron: "17 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bar-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 抄昨天为止的总数进 bar.json
+        run: node .github/bar/sync.mjs
+      - name: 有变动就提交
+        run: |
+          if git diff --quiet -- bar.json; then
+            echo "bar.json 没有变化"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ASOF=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("bar.json","utf8")).asof)')
+          git add bar.json
+          git commit -m "松鼠听见了：抄数到 ${ASOF}"
+          git push
