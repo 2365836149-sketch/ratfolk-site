@@ -69,73 +69,6 @@ section h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}
 .feat .pic{width:112px;height:112px;grid-row:span 2}
 .feat h3{font:400 22px/1.2 var(--head);margin:0 0 6px}.feat p{margin:0;color:var(--cream2);font-size:15px;line-height:1.6}
 .gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 12px}
-#heard{padding-bottom:0}
-#heard .sub,.push p{text-wrap:pretty}
-#heard .say{font:400 clamp(25px,3vw,38px)/1.32 var(--head);margin:0}#heard .say span{display:block;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}#heard .say span+span{margin-top:.14em}
-#heard .asof{margin:10px 0 0;color:var(--dim);font-size:14.5px;max-width:52em;min-height:1.7em}
-.road{--h:min(19vw,238px);--w:clamp(60px,6vw,80px);margin-top:clamp(16px,2.6vw,32px);overflow:hidden;overflow:clip;background:linear-gradient(#847a69,#bdb29c) 0 0/100% var(--h) no-repeat}
-.stops{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));list-style:none;margin:0 auto;padding-top:0;padding-bottom:0}
-.stops::before,.wave::before{content:"";position:absolute;left:-60vw;right:-60vw}
-.stops::before{top:0;height:var(--h);background:url(../heard/far.webp) 50% 100%/auto calc(var(--h)*.31) repeat-x;opacity:.3}
-.stops li{position:relative;z-index:1;padding:calc(var(--h) + var(--w) + 16px) 10px 26px;text-align:center}
-.pic2{position:absolute;left:0;right:0;top:0;height:var(--h)}
-.pic2 img{position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);max-width:none;height:auto}
-.pic2 .a0{width:411.7%;left:auto;right:-14%;transform:none}.a1{width:134%}.a2{width:92%}.a3{width:124%}.a4{width:131%}.pic2 .a5{width:276%;left:2%;transform:none}
-.next .pic2::before,.open .pic2::before{content:"";position:absolute;left:50%;bottom:11%;width:calc(var(--h)*.76);aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:#e3d9c3}
-.open .pic2::before{background:#b3261a}
-.stops h3{font:400 clamp(19px,1.8vw,25px)/1.2 var(--head);margin:0 0 4px;text-wrap:balance}
-.stops p{margin:0;font-size:14.5px;line-height:1.55;color:var(--dim);text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
-.stops strong{display:block;margin-top:5px;font-size:15.5px}.stops strong:empty{display:none}
-.wave{position:absolute;z-index:2;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));top:var(--h);height:var(--w)}
-.wave::before{top:0;bottom:0;background:#15100c}
-.wave svg{position:absolute;left:0;top:8%;width:100%;height:84%;display:block}
-.wave path{fill:none;stroke-width:2.6}.hush path{stroke:#574a3d}.loud path{stroke:#d8402c}
-.wave .loud{clip-path:inset(0 100% 0 0)}
-.wave i{position:absolute;inset:0;border-right:2px solid #f0e7d9;transform:translateX(-100%);pointer-events:none}
-.wave.go .loud,.wave.go i{transition:clip-path 1.8s cubic-bezier(.3,.1,.2,1),transform 1.8s cubic-bezier(.3,.1,.2,1)}
-.wave.go .loud{clip-path:inset(0 calc(100% - var(--p)*100%) 0 0)}
-.wave.go i{transform:translateX(calc(var(--p)*100% - 100%))}
-.wave.lost .loud{-webkit-mask:linear-gradient(90deg,#000 calc(var(--p)*100% - 14%),transparent calc(var(--p)*100%));mask:linear-gradient(90deg,#000 calc(var(--p)*100% - 14%),transparent calc(var(--p)*100%))}
-.wave.lost i{display:none}
-.shown figure{margin:clamp(24px,4vw,44px) 0 0}
-.shown img{width:100%;border-radius:4px}
-.shown figcaption{display:flex;gap:2px 18px;align-items:baseline;flex-wrap:wrap;margin-top:12px;font-size:17px}
-.shown b{font:400 27px/1.2 var(--head)}
-.push{display:flex;gap:16px 40px;align-items:center;flex-wrap:wrap;margin-top:clamp(20px,3vw,34px)}
-.push p{margin:0;max-width:36em;flex:0 1 auto}
-.push .btn{flex:none}
-details.how{margin-top:22px;border-top:1.5px solid var(--rule)}
-details.how summary{display:flex;align-items:center;min-height:52px;cursor:pointer;font-weight:600;list-style:none}
-details.how summary::-webkit-details-marker{display:none}
-details.how summary::after{content:attr(data-open);margin-inline-start:auto;font-weight:400;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}
-details.how[open] summary::after{content:attr(data-shut)}
-.how .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:10px 56px;padding:4px 0 26px}
-.how table{border-collapse:collapse;width:100%;font-size:15px}
-.how td{border-bottom:1px solid var(--line);padding:7px 0;vertical-align:top}.how td+td{text-align:right;padding-inline-start:18px;font-variant-numeric:tabular-nums}
-.how ul{margin:0;padding-inline-start:1.2em;font-size:15px;line-height:1.7}.how li{margin-bottom:6px}
-@media(min-width:761px) and (max-width:1000px){.stops p{word-break:normal}}
-@media(max-width:760px){
-.road{background:#a79c88;color:#15100c}.stops p{color:#2f2720}
-.road .stops{display:block;padding:0}
-.stops::before{display:none}
-.stops li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%);align-items:end;gap:0 6px;min-height:138px;padding:0 0 0 66px;border-bottom:4px solid #15100c;overflow:hidden;text-align:start}
-.words{padding:16px 0 14px}.stops li:first-child .words{padding-bottom:34px}
-.stops h3{font-size:22px}
-.pic2{position:relative;left:auto;right:auto;grid-column:2;grid-row:1;height:100%;min-height:138px}
-.pic2 .a0{width:325%;right:-25%}.pic2 .a1{width:112%}.pic2 .a2{width:80%}.pic2 .a3{width:100%}.pic2 .a4{width:auto;height:calc(100% + 12px)}.pic2 .a5{width:200%;left:4%}
-.next .pic2::before,.open .pic2::before{width:116px;bottom:9px}
-.wave{left:0;top:0;bottom:0;right:auto;width:50px;height:auto}
-.wave::before{left:0;right:0}
-.wave svg{left:10%;top:0;width:80%;height:100%}
-.wave .loud{clip-path:inset(0 0 100% 0)}
-.wave i{border-right:0;border-bottom:2px solid #f0e7d9;transform:translateY(-100%)}
-.wave.go .loud{clip-path:inset(0 0 calc(100% - var(--p)*100%) 0)}
-.wave.go i{transform:translateY(calc(var(--p)*100% - 100%))}
-.wave.lost .loud{-webkit-mask:linear-gradient(#000 calc(var(--p)*100% - 8%),transparent calc(var(--p)*100%));mask:linear-gradient(#000 calc(var(--p)*100% - 8%),transparent calc(var(--p)*100%))}
-.how .cols{grid-template-columns:minmax(0,1fr)}
-.shown img{aspect-ratio:16/9;object-fit:cover;object-position:72% 50%}.shown figcaption{font-size:16px;text-wrap:pretty}.shown b{font-size:24px;flex-basis:100%}
-}
-@media(prefers-reduced-motion:reduce){.wave.go .loud,.wave.go i{transition:none}}
 .gal button{border:0;padding:0;background:none;text-align:start;display:block}
 .gal .pic{aspect-ratio:16/9}.gal span{display:block;margin-top:6px;font-size:14.5px;line-height:1.45}
 .gal button{grid-column:span 2}.gal button:nth-child(-n+2){grid-column:span 3}
@@ -159,7 +92,7 @@ details.post dl{padding-bottom:20px}
 @media(max-width:980px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.post dl{columns:1}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal button:nth-child(n){grid-column:auto}.gal button:first-child{grid-column:1/-1}}
 @media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.feats,.dl{grid-template-columns:minmax(0,1fr)}.feats{gap:24px}.feat{grid-template-columns:88px minmax(0,1fr)}.feat .pic{width:88px;height:88px}.post{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles a{font-size:16px}}
 </style></head><body>
-<header class="site"><div class="in"><a class="logo" href="#top">Ratfolk</a><nav><a class="hs" href="#about">About</a><a class="hs" href="#heard">Squirrels</a><a href="#news">Updates</a><a class="hs" href="#shots">Screenshots</a><a href="#download">Download</a><a href="../wiki.html">Wiki</a><a href="../" lang="zh-CN">中文</a></nav></div></header>
+<header class="site"><div class="in"><a class="logo" href="#top">Ratfolk</a><nav><a class="hs" href="#about">About</a><a href="#news">Updates</a><a class="hs" href="#shots">Screenshots</a><a href="#download">Download</a><a href="../wiki.html">Wiki</a><a href="../" lang="zh-CN">中文</a></nav></div></header>
 <div class="hero" id="top"><div class="in"><h1>Ratfolk</h1><div><p>A world of nothing but rats. Steal, rob, and brawl as you please—every rat knows your face and remembers what you did.</p><div class="go"><a class="btn" href="#download">Download Free</a><a class="btn line" href="../wiki.html">Browse Wiki</a></div></div></div>
 <div class="stage" id="stage"><img class="lineup" src="../img/lineup.webp" width="2240" height="430" alt="Nine rats standing in a lineup: tenant farmers, townsfolk, an executioner, a guard, the lord, a noble, a merchant, and a child."></div><p id="say" role="status"></p></div>
 
@@ -178,16 +111,6 @@ details.post dl{padding-bottom:20px}
 </div></div></div>
 
 <main>
-<section id="heard"><div class="in"><h2>The squirrels heard</h2>
-<p class="sub">Everything you do to the rat town is added up across all players. The screams travel down this road into the woods, and at each stop they reach, the squirrels show a little more of themselves.</p>
-<p class="say" id="hd-say" role="status">Counting…</p><p class="asof" id="hd-asof"></p></div>
-<div class="road" id="hd-road"></div>
-<div class="in"><div class="shown" id="hd-shown"></div>
-<div class="push"><p>Want to give it a push? Download the game, choose “Count me in” the first time you open it, then do what you were going to do anyway. Say no and nothing in the game changes.<br><a href="privacy.html">Privacy</a></p><a class="btn" href="#download">Go to downloads</a></div>
-<details class="how"><summary data-open="Show" data-shut="Hide">How points are counted</summary><div class="cols">
-<table><tbody><tr><td>Beaten from full health to death</td><td>100</td></tr><tr><td>Cut open alive, burning, poisoned, bleeding, choking on water</td><td>double for the same blood</td></tr><tr><td>Losing an arm, a leg, or the tail</td><td>50</td></tr><tr><td>From not sad at all to heartbroken</td><td>50</td></tr><tr><td>From fearless to scared stiff</td><td>10, three times a day at most</td></tr><tr><td>Held, tied up, hung on a hook, enslaved</td><td>5 a minute</td></tr><tr><td>Peed on, pelted with dung, dropped in a cesspit</td><td>5 each time</td></tr></tbody></table>
-<ul><li>It doesn't matter what you did, only how much the rats really suffered. Smashing an empty house is worth nothing.</li><li>Only what you do with your own paws counts. Rats fighting each other, you getting hurt, and killing bugs don't.</li><li>One rat is worth at most 300 points a day, one player at most 20,000.</li><li>All players together can cover at most a seventh of the way to a stop per day. The rest carries over to the next day.</li><li>Once a distance is announced it can only get shorter, never longer.</li></ul>
-</div></details></div></section>
 <section id="shots"><div class="in"><h2>Screenshots</h2><p class="sub">Captured straight from gameplay. Click any image to enlarge.</p><div class="gal" id="gal"></div></div></section>
 <section id="news"><div class="in"><h2>Updates</h2><p class="sub">Every new build is posted here, newest first.</p><div id="posts"></div></div></section>
 <div class="dark" id="download" style="padding-top:clamp(40px,6vw,72px)"><div class="in"><h2 style="font-size:clamp(30px,4vw,44px);margin-bottom:10px">Download</h2>
@@ -196,7 +119,7 @@ details.post dl{padding-bottom:20px}
 <p class="fine">Saves live on your own machine. Newer builds usually load old saves, though occasionally a major update will require starting a new world.</p></div></div>
 <section id="wiki"><div class="in"><div class="top"><div><h2>Ratfolk Wiki</h2><p class="sub">What you can do, what keys to press, and how to craft everything—438 illustrated pages, all searchable (currently in Chinese), plus an interactive 3D fitting room for armor, clothes, weapons, and tools.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn line" href="../wiki.html#wardrobe">3D Fitting Room</a><a class="btn" href="../wiki.html">Open Wiki</a></div></div><div class="tiles" id="tiles"></div></div></section>
 </main>
-<footer><div class="in"><span>Ratfolk — indie game in development</span><a href="mailto:contact@ratfolk.app">Contact: contact@ratfolk.app</a><a href="privacy.html">Privacy</a><span>Updated 2026-12-26</span><span>Heading font: ZCOOL XiaoWei (OFL)</span></div></footer>
+<footer><div class="in"><span>Ratfolk — indie game in development</span><a href="mailto:contact@ratfolk.app">Contact: contact@ratfolk.app</a><a href="privacy.html">Privacy</a><span>Updated 2026-12-27</span><span>Heading font: ZCOOL XiaoWei (OFL)</span></div></footer>
 <dialog class="big" id="big" aria-label="Full-size screenshot"><img alt=""><p></p><button>Close</button></dialog>
 <script>
 {
@@ -270,10 +193,6 @@ linux:`<ol><li>Extract the archive, open a terminal in that folder, and run <cod
 $('dl').innerHTML=Object.entries(DL).map(([k,d])=>`<div><h3>${esc(d.label)}</h3><a class="btn" href="${esc(d.url)}">Download Full Build<small>${esc(d.size)}, zip</small></a>${DLD[k]?`<a class="btn line demo" href="${esc(DLD[k].url)}">Download Demo</a>`:''}${d.pan?`<a href="${esc(d.pan)}">Mirror Download</a>`:''}${HOW[k]||''}</div>`).join('');
 $('tiles').innerHTML=TILES.map(t=>`<a href="${WIKI}#${t.id}"><div class="pic"><img loading="lazy" src="../img/${t.im}.webp" alt=""></div>${esc(t.n)}</a>`).join('');
 }
-</script>
-<script type="module">
-import {start} from '../heard/heard.js';
-start(document.getElementById('hd-road'),{lang:'en',bar:new URL('../bar.json',document.baseURI),say:document.getElementById('hd-say'),asof:document.getElementById('hd-asof'),shown:document.getElementById('hd-shown')});
 </script>
 <script type="module">
 // Interactive 3D rat lineup: translates rats.js Chinese lines into English without modifying rats.js

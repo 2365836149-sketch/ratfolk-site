@@ -2,22 +2,27 @@
 <html lang="zh-CN"><head><meta charset="utf-8">
 <title>隐私说明 — 鼠人 Ratfolk</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="《鼠人 Ratfolk》官网与“松鼠听见了”的隐私说明。">
+<meta name="description" content="《鼠人 Ratfolk》收哪些数、放多久、怎么反悔。">
 <link rel="canonical" href="https://ratfolk.app/privacy.html">
 <link rel="alternate" hreflang="zh-CN" href="https://ratfolk.app/privacy.html">
 <link rel="alternate" hreflang="en" href="https://ratfolk.app/en/privacy.html">
 <style>
+/* 鼠人官网和百科共用。字体和配色照《鼠人素材总清单》：站酷小薇体标题，灰褐底、深褐栏、暗红。字体裁成子集自己带，不连外网。 */
 @font-face{font-family:"XiaoWei";src:url(font/xiaowei.woff2) format("woff2");font-display:swap}
 :root{color-scheme:light;--bg:#998f7f;--ink:#15100c;--dim:#2f2720;--line:#7f7566;--field:#aaa090;--rule:#15100c;
---deep:#1d1511;--deep2:#2a201a;--cream:#f0e7d9;--cream2:#d8ccba;--red:#b3261a;--redt:#7d1309;
+--deep:#1d1511;--deep2:#2a201a;--cream:#f0e7d9;--cream2:#d8ccba;--red:#b3261a;--redt:#7d1309;--pic:#998f7f;
 --head:"XiaoWei","Songti SC","STSong","Noto Serif CJK SC",serif;--body:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",system-ui,sans-serif}
+/* 暗色两处写一样的：跟系统走、手动选。不用 light-dark()，老手机和微信、抖音里的浏览器不认 */
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1d1814;--ink:#f0e7d9;--dim:#b9ad9c;--line:#3d342c;--field:#2a231d;--rule:#8d8071;--redt:#ff9a86}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#1d1814;--ink:#f0e7d9;--dim:#b9ad9c;--line:#3d342c;--field:#2a231d;--rule:#8d8071;--redt:#ff9a86}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--body);overflow-x:hidden;overflow-x:clip}
-h1,h2{font-family:var(--head);font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h1,h2,h3.x{font-family:var(--head);font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+img{display:block;max-width:100%}
 a{color:inherit;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .in{max-width:1240px;margin:auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 .site{position:sticky;top:0;z-index:20;background:var(--deep);color:var(--cream)}
@@ -25,20 +30,32 @@ a{color:inherit;text-decoration-color:var(--red);text-decoration-thickness:1.5px
 .logo{font:400 30px/1 var(--head);text-decoration:none;margin-inline-end:auto;padding:8px 0}
 .site nav{display:flex;gap:2px}
 .site nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:var(--cream2);border-radius:4px}
-.site nav a:hover{color:var(--cream);background:#ffffff14}
+.site nav a:hover{color:var(--cream);background:#ffffff14}.site nav a.on{color:var(--cream);box-shadow:inset 0 -3px var(--red);border-radius:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:4px;border:1.5px solid var(--red);background:var(--red);color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{background:#96190f;border-color:#96190f}
+.btn.line{background:none;border-color:currentColor;color:inherit}.btn.line:hover{background:#15100c1f}
+.pic{background:var(--pic);border-radius:4px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+kbd{font:600 .86em/1.4 var(--body);display:inline-block;min-width:1.7em;text-align:center;padding:0 .4em;margin:0 1px;border-radius:4px;background:var(--deep);color:var(--cream)}
 footer{background:var(--deep);color:var(--cream2);padding:26px 0 calc(30px + env(safe-area-inset-bottom));font-size:14px}
 footer .in{display:flex;gap:6px 22px;flex-wrap:wrap}
-@media(max-width:620px){.site nav a{padding:0 8px;font-size:15px}.logo{font-size:26px}.site .in{gap:6px}}
+dialog.big{border:0;padding:0;background:none;color:var(--cream);max-width:96vw;max-height:96vh;max-height:96dvh;margin:auto}
+dialog.big::backdrop{background:#0d0906e6}
+dialog.big img{max-width:96vw;max-height:84vh;max-height:84dvh;margin:auto;border-radius:4px}
+dialog.big p{margin:10px 0 0;text-align:center}
+dialog.big button{display:block;margin:8px auto 0;min-height:44px;padding:0 22px;border:1.5px solid #8d8071;border-radius:4px;background:none;color:inherit}
+@media(max-width:620px){.site nav a{padding:0 8px;font-size:15px}.logo{font-size:26px}.site .in{gap:6px}.hs{display:none!important}}
 @media(max-height:480px){.site{position:static}html{scroll-padding-top:12px}}
-.priv{padding:clamp(32px,5vw,60px) 0 clamp(48px,7vw,90px)}
-.priv .in{max-width:860px}
-.priv h1{font-size:clamp(40px,6vw,64px)}.priv h2{font:400 clamp(25px,2.6vw,31px)/1.2 var(--head);margin:38px 0 8px}
-.priv p,.priv li{max-width:44em}.priv ul{margin:8px 0;padding-inline-start:1.25em}.priv li{margin-bottom:4px}
-.priv .when{color:var(--dim);margin:8px 0 0}
-.priv table{border-collapse:collapse;width:100%;margin-top:6px}.priv td{border-bottom:1px solid var(--line);padding:9px 0;vertical-align:top}.priv td+td{padding-inline-start:24px;width:46%}
+
+main{padding:clamp(32px,5vw,60px) 0 clamp(48px,7vw,90px)}
+main .in{max-width:860px}
+main h1{font-size:clamp(40px,6vw,64px)}main h2{font:400 clamp(25px,2.6vw,31px)/1.2 var(--head);margin:38px 0 8px}
+main p,main li{max-width:44em}main ul{margin:8px 0;padding-inline-start:1.25em}main li{margin-bottom:4px}
+main .when{color:var(--dim);margin:8px 0 0}
+main table{border-collapse:collapse;width:100%;margin-top:6px}main td{border-bottom:1px solid var(--line);padding:9px 0;vertical-align:top}main td+td{padding-inline-start:24px;width:46%}
 </style></head><body>
-<header class="site"><div class="in"><a class="logo" href="./">鼠人</a><nav><a href="./">首页</a><a href="./#heard">松鼠</a><a href="wiki.html">百科</a><a href="en/privacy.html" lang="en">EN</a></nav></div></header>
-<main class="priv"><div class="in"><h1>隐私说明</h1><p class="when">2026 年 12 月起</p>
+<header class="site"><div class="in"><a class="logo" href="./">鼠人</a><nav><a href="./">首页</a><a href="wiki.html">百科</a><a href="en/privacy.html" lang="en">EN</a></nav></div></header>
+<main><div class="in"><h1>隐私说明</h1><p class="when">2026 年 12 月起</p>
 <p>玩《鼠人》不用账号，也不问你叫什么。只有你点了“算我一份”，游戏才往外发几个数。不点，它一次都不连网，玩法一样不少。</p>
 <h2>谁在管</h2>
 <p>《鼠人》的开发者。有事写信到 <a href="mailto:privacy@ratfolk.app">privacy@ratfolk.app</a>。</p>
@@ -56,7 +73,7 @@ footer .in{display:flex;gap:6px 22px;flex-wrap:wrap}
 <p>随时能反悔：游戏里打开“设置”，在“玩法”那一页把“松鼠听见了”关掉，以后不再发，攒着没发的也一起删。反悔以前发过的，已经算进总数，那时候是合规的。</p>
 <p>没满 16 岁请选“不要”。</p>
 <h2>看官网的时候</h2>
-<p>官网不用 cookie，不装统计，字体也是自己带的。首页那条路会去问记数的机器今天一共多少点，问的时候那边看得见你的网络地址，我们不存。GitHub 会按它自己的规矩记访问日志。</p>
+<p>官网不用 cookie，不装统计，字体也是自己带的。GitHub 会按它自己的规矩记访问日志。</p>
 <h2>你能要求什么</h2>
 <p>你可以写信来问我们手上有没有你的数，要求看、改、删、停用、带走，或者反对我们用。先说清楚：编号两天就抹了，抹了以后我们自己也认不出哪些是你的。觉得我们做得不对，也可以找你当地的数据保护机构投诉。</p>
 </div></main>
