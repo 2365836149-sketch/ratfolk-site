@@ -3,6 +3,9 @@
 <title>鼠人百科</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="鼠人游戏百科：能干的事、按键、去哪找什么、东西怎么做。">
+<link rel="canonical" href="https://ratfolk.app/wiki.html">
+<link rel="alternate" hreflang="zh-CN" href="https://ratfolk.app/wiki.html">
+<link rel="alternate" hreflang="en" href="https://ratfolk.app/en/wiki.html">
 <style>
 /* 鼠人官网和百科共用。字体和配色照《鼠人素材总清单》：站酷小薇体标题，灰褐底、深褐栏、暗红。字体裁成子集自己带，不连外网。 */
 @font-face{font-family:"XiaoWei";src:url(font/xiaowei.woff2) format("woff2");font-display:swap}
@@ -147,7 +150,7 @@ h2.s{font-size:29px;margin:30px 0 12px;padding-bottom:7px;border-bottom:1.5px so
 @media(max-width:720px){.mast .in,.cover,.art{grid-template-columns:minmax(0,1fr)}.cover img{height:190px;order:-1}.cover div{padding-top:14px}.box{grid-column:1;grid-row:auto;margin-bottom:18px}.homeside{grid-template-columns:minmax(0,1fr)}.cats,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs button,.tabs .in>a{padding:0 13px}#drop .in{grid-template-columns:repeat(2,minmax(0,1fr))}#drop{max-height:70vh;overflow-y:auto}.tabs{top:60px}.make a,.make span.p{width:78px}}
 @media(max-height:480px){.tabs{position:relative;top:0}}
 </style></head><body>
-<header class="site"><div class="in"><a class="logo" href="./">鼠人</a><nav><a class="hs" href="./#about">介绍</a><a href="./#news">公告</a><a class="hs" href="./#shots">截图</a><a href="./#download">下载</a><a class="on" href="#home">百科</a><a href="./en/" lang="en">EN</a></nav></div></header>
+<header class="site"><div class="in"><a class="logo" href="./">鼠人</a><nav><a class="hs" href="./#about">介绍</a><a class="hs" href="woods.html">林子</a><a href="./#news">公告</a><a class="hs" href="./#shots">截图</a><a href="./#download">下载</a><a class="on" href="#home">百科</a><a id="lang-sw" data-to="en/wiki.html" href="en/wiki.html" lang="en">EN</a></nav></div></header>
 <div class="mast"><div class="in"><a class="t" href="#home">鼠人百科</a><div class="find"><input id="q" type="search" placeholder="搜：宵禁、铁锭、领主、睡觉" aria-label="搜百科" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sug"><div id="sug" hidden></div></div></div></div>
 <div class="tabs"><div class="in" id="tabs"></div><div id="drop" hidden></div></div>
 <main class="in" id="page"></main>
@@ -165,6 +168,9 @@ const V3='7f93c2e7';
 const RAT3D=new Set(['tenant0','citizen0','tenant1','guard','lord','noble1','merchant1','citizen1']);
 const ratId=i=>{const m=/^fit_rat_([a-z0-9]+)$/.exec(i||'');return V3&&m&&RAT3D.has(m[1])?m[1]:null};
 let act3d=null,mod3d=null,bg3d=0,m3dMap=null,m3dReady=null,furs3d=[];
+const sw=$('lang-sw');
+const syncLang=()=>{if(!sw)return;let h=location.hash;if((h==='#wardrobe'||h.startsWith('#wardrobe:'))&&act3d?.equipped){const eq=act3d.equipped();h=eq.length?'#wardrobe:'+eq.join(','):'#wardrobe'}sw.href=sw.dataset.to+h};
+if(sw){sw.addEventListener('click',syncLang);sw.addEventListener('pointerdown',syncLang)}
 const ensureM3d=()=>m3dReady||(m3dReady=!V3?Promise.resolve({}):fetch('m3d/index.json?v='+V3).then(r=>r.ok?r.json():null).then(d=>{m3dMap=d?d.items:{};furs3d=d?d.furs:[];return m3dMap}).catch(()=>{m3dMap={};return m3dMap}));
 // 石、铜、铁三档同名的家伙，名字后头注上料
 const name3d=k=>{const v=m3dMap[k]||{},n=v.name||k,m=/^item_.*?([012])$/.exec(k);return m&&Object.entries(m3dMap).some(([o,x])=>o!==k&&x.name===n&&x.k===v.k)?`${n}（${'石铜铁'[m[1]]}）`:n};
@@ -283,8 +289,9 @@ const WD_TABS=[
 ];
 async function showWardrobe(initId){
   const map=await ensureM3d();
+  const ids=(initId||'').split(',').filter(k=>map[k]);
   let curTab='head';
-  if(initId&&map[initId]){const hit=WD_TABS.find(t=>t.fn(map[initId]));if(hit)curTab=hit.id}
+  if(ids[0]){const hit=WD_TABS.find(t=>t.fn(map[ids[0]]));if(hit)curTab=hit.id}
   page.innerHTML=`<p class="crumb"><a href="#home">百科</a> / 试衣间</p><h1 class="ttl">鼠人试衣间<small>自由搭衣甲、盾牌、武器和工具，支持 360° 拖转和透明底存图</small></h1>
   <div class="wd"><div class="wd-left"><div class="wd-stage" id="wd-stage" data-bg="0"><p class="hint3d">3D 鼠人加载中…</p></div>
   <div class="wd-ctrl" id="wd-ctrl"><button data-pose="idle" aria-pressed="true">待机</button><button data-pose="walk" aria-pressed="false">走路</button><button data-pose="swing" aria-pressed="false">挥舞</button><button data-pose="mad" aria-pressed="false">瞪人</button><button data-pose="poke">戳一下</button><button data-wd="stow" id="wd-stow" hidden>收起来</button><button class="sp" data-wd="rand">随机</button><button data-wd="clear">脱光</button><button data-wd="bg">换底</button><button data-wd="snap">存图</button></div>
@@ -299,6 +306,7 @@ async function showWardrobe(initId){
     grid.innerHTML=list.map(([k,v])=>`<button class="wd-item" data-equip="${k}" aria-pressed="${eq.has(k)}">${v.k==='wear'?pic(k):`<div class="pic"><img loading="lazy" src="${th3(k)}" alt=""></div>`}<span>${esc(name3d(k))}</span></button>`).join('');
     if(!eq.size)wornEl.innerHTML='<span>未穿戴装备，点右侧任选一件</span>';
     else wornEl.innerHTML=[...eq].map(k=>`<button class="wd-chip" data-equip="${k}" title="点击卸下">${esc(name3d(k))} ×</button>`).join('');
+    syncLang();
   };
   drawGrid();
   try{
@@ -308,7 +316,7 @@ async function showWardrobe(initId){
     // 剑挂腰上，长家伙、弓弩背背上；挂不住的（火把、罐子、渔网）没有这个按钮
     got.onchange=()=>{const b=$('wd-stow'),s=got.stowable();if(b){b.hidden=!s;b.textContent=s==='draw'?'拿出来':'收起来'}$('wd-ctrl')?.querySelectorAll('[data-pose]').forEach(x=>x.hasAttribute('aria-pressed')&&x.setAttribute('aria-pressed',x.dataset.pose===got.pose()))};
     st.querySelector('.hint3d').textContent='拖动旋转 · 点击互动';
-    if(initId&&map[initId]){await act3d.equip(initId);drawGrid()}
+    if(ids.length){for(const k of ids)await act3d.equip(k);drawGrid()}
   }catch(err){
     st.querySelector('.hint3d').textContent='3D 试衣间加载失败（当前浏览器可能不支持 WebGL）';
     return;
@@ -376,12 +384,12 @@ function results(){const v=q.value.trim(),L=v?find(v):[];page.innerHTML=`<h1 cla
 function route(first){
   kill3d();
   const h=location.hash.slice(1),isWd=h==='wardrobe'||h.startsWith('wardrobe:'),p=by[h],c=cb[h];
-  if(isWd)showWardrobe(h.includes(':')?h.split(':')[1]:'');
+  if(isWd)showWardrobe(h.includes(':')?h.slice(h.indexOf(':')+1):'');
   else if(p)entry(p);else if(c)cat(c);else if(h==='search')results();else home();
   const g=p||c?G.findIndex(g=>g.c.includes(p?p.c:c.id)):-1;
   $('tabs').querySelectorAll('[data-g]').forEach(b=>b.classList.toggle('on',b.dataset.g===(isWd?'wardrobe':g>=0?String(g):p||c||h==='search'?'':'home')));
   const on=$('tabs').querySelector('.on');if(on)$('tabs').scrollLeft=on.offsetLeft-($('tabs').clientWidth-on.offsetWidth)/2;
-  document.title=(isWd?'鼠人试衣间，':p?p.n+'，':c?c.n+'，':'')+'鼠人百科';if(first!==true)scrollTo(0,0);
+  document.title=(isWd?'鼠人试衣间，':p?p.n+'，':c?c.n+'，':'')+'鼠人百科';syncLang();if(first!==true)scrollTo(0,0);
 }
 addEventListener('hashchange',route);
 ensureM3d().then(()=>{if(by[location.hash.slice(1)])route(true)});

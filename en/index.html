@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Ratfolk</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A world of nothing but rats. Steal, rob, and brawl as you please—every rat knows your face and remembers what you did.">
+<meta name="description" content="A world of nothing but rats. Steal, rob, and fight as you please, but every rat knows your face and remembers what you did.">
 <meta property="og:title" content="Ratfolk"><meta property="og:description" content="A world of nothing but rats. Every rat knows your face and remembers what you did."><meta property="og:image" content="https://ratfolk.app/shots/s01.webp">
 <link rel="canonical" href="https://ratfolk.app/en/">
 <link rel="alternate" hreflang="zh-CN" href="https://ratfolk.app/">
@@ -77,7 +77,7 @@ section h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}
 .post dl{margin:0;columns:2;column-gap:36px}.post dl div{break-inside:avoid;padding-bottom:14px}
 .post dt{font-weight:600}.post dd{margin:0;font-size:15px;line-height:1.65}
 details.post{display:block;padding:0}details.post summary{display:flex;align-items:baseline;gap:4px 18px;flex-wrap:wrap;min-height:60px;padding:16px 0;cursor:pointer;list-style:none}
-details.post summary::-webkit-details-marker{display:none}details.post summary::after{content:"Expand";margin-inline-start:auto;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}details.post[open] summary::after{content:"Collapse"}
+details.post summary::-webkit-details-marker{display:none}details.post summary::after{content:"Show";margin-inline-start:auto;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}details.post[open] summary::after{content:"Hide"}
 details.post dl{padding-bottom:20px}
 .dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .dl h3{font:400 30px/1.1 var(--head);margin:0 0 12px}
@@ -92,22 +92,22 @@ details.post dl{padding-bottom:20px}
 @media(max-width:980px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.post dl{columns:1}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal button:nth-child(n){grid-column:auto}.gal button:first-child{grid-column:1/-1}}
 @media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.feats,.dl{grid-template-columns:minmax(0,1fr)}.feats{gap:24px}.feat{grid-template-columns:88px minmax(0,1fr)}.feat .pic{width:88px;height:88px}.post{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles a{font-size:16px}}
 </style></head><body>
-<header class="site"><div class="in"><a class="logo" href="#top">Ratfolk</a><nav><a class="hs" href="#about">About</a><a class="hs" href="woods.html">Woods</a><a href="#news">Updates</a><a class="hs" href="#shots">Screenshots</a><a href="#download">Download</a><a href="../wiki.html">Wiki</a><a href="../" lang="zh-CN">中文</a></nav></div></header>
-<div class="hero" id="top"><div class="in"><h1>Ratfolk</h1><div><p>A world of nothing but rats. Steal, rob, and brawl as you please—every rat knows your face and remembers what you did.</p><div class="go"><a class="btn" href="#download">Download Free</a><a class="btn line" href="../wiki.html">Browse Wiki</a></div></div></div>
-<div class="stage" id="stage"><img class="lineup" src="../img/lineup.webp" width="2240" height="430" alt="Nine rats standing in a lineup: tenant farmers, townsfolk, an executioner, a guard, the lord, a noble, a merchant, and a child."></div><p id="say" role="status"></p></div>
+<header class="site"><div class="in"><a class="logo" href="#top">Ratfolk</a><nav><a class="hs" href="#about">About</a><a class="hs" href="woods.html">Woods</a><a href="#news">Updates</a><a class="hs" href="#shots">Screenshots</a><a href="#download">Download</a><a href="wiki.html">Wiki</a><a id="lang-sw" data-to="../" href="../" lang="zh-CN">中文</a></nav></div></header>
+<div class="hero" id="top"><div class="in"><h1>Ratfolk</h1><div><p>A world of nothing but rats. Steal, rob, and fight as you please, but every rat knows your face and remembers what you did.</p><div class="go"><a class="btn" href="#download">Free Download</a><a class="btn line" href="wiki.html">Read the Wiki</a></div></div></div>
+<div class="stage" id="stage"><img class="lineup" src="../img/lineup.webp" width="2240" height="430" alt="Nine rats in different outfits standing in a row: tenants, townsfolk, an executioner, a guard, the lord, a noble, a merchant, and a child."></div><p id="say" role="status"></p></div>
 
 <div class="dark" id="about" style="padding-top:clamp(40px,6vw,72px)"><div class="in"><h2 style="font-size:clamp(30px,4vw,44px)">What Is This Game?</h2>
-<p class="sub" style="margin-top:10px">A single-player 3D sandbox. Play as one rat in a living rat town—scrape by, fit in, or tear the whole place apart. Contains stylized gore and dismemberment (gore detail can be lowered in Settings).</p>
+<p class="sub" style="margin-top:10px">Single-player 3D sandbox. You control one rat in a rat town that goes about its own life. Get by peacefully, or turn the whole place upside down. Includes stylized gore and dismemberment, which can be toned down in Settings.</p>
 <div class="feats">
-<div class="feat"><div class="pic"><img src="../img/item_FireJar0.webp" alt="Fire jar"></div><h3>No Invisible Walls on Crime</h3><p>Steal, mug, or torch a house—nobody stops your hand. But you leave tracks on the ground, and whatever gets on your coat can give you away.</p></div>
-<div class="feat"><div class="pic"><img src="../img/fit_rat_tenant1.webp" alt="Tenant rat"></div><h3>Every Rat Has a Life</h3><p>No two look alike. Each has its own temperament and routine—chatting, making friends, falling in love, asking favors. And every dirty trick you can pull, they can pull too.</p></div>
-<div class="feat"><div class="pic"><img src="../img/pub_stocks.webp" alt="Pillory stocks"></div><h3>It's Only a Crime If They See You</h3><p>No witnesses, no case. Get caught, and guards haul you to a cage and drag you before the throne: fines, lockup, flogging, or the pillory.</p></div>
-<div class="feat"><div class="pic"><img src="../img/org_heart.webp" alt="A heart"></div><h3>Open Them Up</h3><p>Haul a body onto an operating table, take a knife to the belly, and pull out the heart, liver, lungs, and guts one by one. Works on living rats too—if you tie them down first.</p></div>
-<div class="feat"><div class="pic"><img src="../img/arm_rathead.webp" alt="Severed rat head"></div><h3>Public Executions</h3><p>Commit a capital crime and you're marched to the scaffold. The executioner drops the axe in front of the whole town and holds the head up for all to see. Next time, it could be yours.</p></div>
-<div class="feat"><div class="pic"><img src="../img/item_Hide0.webp" alt="A rat hide"></div><h3>Skin, Butcher, Wear</h3><p>Flay corpses, carve the meat, strip the bones. Turn a pelt into a coat and walk through town—the victim's family will recognize it and swear a blood feud.</p></div>
-<div class="feat"><div class="pic"><img src="../img/b_keep.webp" alt="Castle keep"></div><h3>From Wild to Medieval</h3><p>Houses go up block by block as the town grows, builds walls, and digs moats on its own. Crafts live in each rat's head—if the last master dies without teaching anyone, the craft is lost.</p></div>
-<div class="feat"><div class="pic"><img src="../img/furn_Throne.webp" alt="Throne"></div><h3>Become the Lord</h3><p>Recruit followers, form a gang—there's more than one road to the throne. Once you sit in it, the castle is yours to furnish, the taxes yours to collect, and the laws yours to write.</p></div>
-<div class="feat"><div class="pic"><img src="../img/rat_child.webp" alt="Child rat"></div><h3>One Life, One Bloodline</h3><p>Customize your rat, pick an origin, and dive in. Die, and you continue as your child. Die with no heir, and the world ends—recorded as a chronicle.</p></div>
+<div class="feat"><div class="pic"><img src="../img/item_FireJar0.webp" alt="Fire jar"></div><h3>Nobody Stops Your Hand</h3><p>Steal what you want, rob who you want, or set a house on fire. You leave tracks on the ground, and whatever gets on your coat becomes evidence that gives you away.</p></div>
+<div class="feat"><div class="pic"><img src="../img/fit_rat_tenant1.webp" alt="A tenant rat"></div><h3>Every Rat Lives Its Own Life</h3><p>No two look alike, and each has its own temper and daily life. They talk, make friends, court one another, and ask favors of you. Every wicked thing you can do, they will do too.</p></div>
+<div class="feat"><div class="pic"><img src="../img/pub_stocks.webp" alt="Pillory stocks"></div><h3>Only a Crime If Seen</h3><p>If nobody sees it, nobody knows. Get seen, and guards come to haul you into a cell and drag you before the throne: fines, the cage, a flogging on the bench, or the pillory.</p></div>
+<div class="feat"><div class="pic"><img src="../img/org_heart.webp" alt="A heart"></div><h3>Cut Them Open</h3><p>Carry a corpse onto the slab, slice open the belly yourself, and pull out the heart, liver, lungs, and guts piece by piece. It works on the living too, once you tie them down.</p></div>
+<div class="feat"><div class="pic"><img src="../img/arm_rathead.webp" alt="Severed rat head"></div><h3>Beheaded Before the Town</h3><p>For a capital crime, the condemned is marched up the scaffold. The executioner drops the axe before the whole town and holds up the head for all to see. Next time it could be you.</p></div>
+<div class="feat"><div class="pic"><img src="../img/item_Hide0.webp" alt="A hide"></div><h3>Skin Them, Eat the Meat</h3><p>Corpses can be skinned, butchered for meat, and stripped to the bone. Stitch the hide into clothes and wear it outside, and the dead rat's family will recognize it and swear a blood feud.</p></div>
+<div class="feat"><div class="pic"><img src="../img/b_keep.webp" alt="Castle keep"></div><h3>From the Wilds to the Middle Ages</h3><p>Houses are laid block by block as the town grows on its own, raises walls, and digs a moat. Every craft lives inside the rats who know it; if a master dies before passing it on, the craft is lost.</p></div>
+<div class="feat"><div class="pic"><img src="../img/furn_Throne.webp" alt="Throne"></div><h3>Take the Throne</h3><p>Gather followers or form a gang. There is more than one way to become lord. Once you sit on the throne, the castle is yours to arrange, taxes are yours to collect, and the laws are yours to set.</p></div>
+<div class="feat"><div class="pic"><img src="../img/rat_child.webp" alt="A young rat"></div><h3>One Life</h3><p>Shape your face, pick your birth, and begin. When you die, you play on as your child. Leave no heir behind and the world ends for good, written down as a chronicle.</p></div>
 </div></div></div>
 
 <style>
@@ -124,32 +124,32 @@ details.post dl{padding-bottom:20px}
 <script>if("IntersectionObserver"in window){const d=document.getElementById("woods"),o=new IntersectionObserver(e=>{if(e[0].isIntersecting){o.disconnect();setTimeout(()=>d.classList.add("on"),500);setTimeout(()=>d.classList.remove("on"),2600)}},{threshold:.55});o.observe(d)}</script>
 
 <main>
-<section id="shots"><div class="in"><h2>Screenshots</h2><p class="sub">Captured straight from gameplay. Click any image to enlarge.</p><div class="gal" id="gal"></div></div></section>
-<section id="news"><div class="in"><h2>Updates</h2><p class="sub">Every new build is posted here, newest first.</p><div id="posts"></div></div></section>
+<section id="shots"><div class="in"><h2>Screenshots</h2><p class="sub">Taken straight from the game. Click any picture to view it full-size.</p><div class="gal" id="gal"></div></div></section>
+<section id="news"><div class="in"><h2>Updates</h2><p class="sub">Every new build is listed here, newest at the top.</p><div id="posts"></div></div></section>
 <div class="dark" id="download" style="padding-top:clamp(40px,6vw,72px)"><div class="in"><h2 style="font-size:clamp(30px,4vw,44px);margin-bottom:10px">Download</h2>
-<p class="sub">Full build in development (packaged 2026-12-21), free to play—expect bugs. The Demo starts in the Medieval era and lasts 7 days if you just want to try it first.</p>
+<p class="sub">Full build in development (packaged 2026-12-21), free, still has bugs. The demo only opens the Medieval start and runs for 7 days, if you want to try it first.</p>
 <div class="dl" id="dl"></div>
-<p class="fine">Saves live on your own machine. Newer builds usually load old saves, though occasionally a major update will require starting a new world.</p></div></div>
-<section id="wiki"><div class="in"><div class="top"><div><h2>Ratfolk Wiki</h2><p class="sub">What you can do, what keys to press, and how to craft everything—439 illustrated pages, all searchable (currently in Chinese), plus an interactive 3D fitting room for armor, clothes, weapons, and tools.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn line" href="../wiki.html#wardrobe">3D Fitting Room</a><a class="btn" href="../wiki.html">Open Wiki</a></div></div><div class="tiles" id="tiles"></div></div></section>
+<p class="fine">Saves stay on your own computer. Newer builds usually load old saves; when an update cannot read an older save, start a new world.</p></div></div>
+<section id="wiki"><div class="in"><div class="top"><div><h2>Ratfolk Wiki</h2><p class="sub">What you can do in the game, which keys to press, and how everything is made: 439 illustrated, searchable pages, plus a 3D fitting room to try on clothes, armor, weapons, and tools.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn line" href="wiki.html#wardrobe">3D Fitting Room</a><a class="btn" href="wiki.html">Open Wiki</a></div></div><div class="tiles" id="tiles"></div></div></section>
 </main>
-<footer><div class="in"><span>Ratfolk — indie game in development</span><a href="mailto:contact@ratfolk.app">Contact: contact@ratfolk.app</a><a href="privacy.html">Privacy</a><span>Updated 2026-12-27</span><span>Heading font: ZCOOL XiaoWei (OFL)</span></div></footer>
+<footer><div class="in"><span>Ratfolk, in independent development</span><a href="mailto:contact@ratfolk.app">Contact: contact@ratfolk.app</a><a href="privacy.html">Privacy</a><span>Updated 2026-12-30</span><span>Heading font: ZCOOL XiaoWei (OFL)</span></div></footer>
 <dialog class="big" id="big" aria-label="Full-size screenshot"><img alt=""><p></p><button>Close</button></dialog>
 <script>
 {
 const SHOTS=[
-  {"src": "../shots/s01.webp", "thumb": "../shots/s01-s.webp", "cap": "Over-the-shoulder view walking through town"},
-  {"src": "../shots/s02.webp", "thumb": "../shots/s02-s.webp", "cap": "Every rat has its own look and wardrobe"},
-  {"src": "../shots/s03.webp", "thumb": "../shots/s03-s.webp", "cap": "Public beheading for a capital crime"},
-  {"src": "../shots/s04.webp", "thumb": "../shots/s04-s.webp", "cap": "Opening a body on the table, organ by organ"},
-  {"src": "../shots/s05.webp", "thumb": "../shots/s05-s.webp", "cap": "Holding the severed head up to the crowd"},
-  {"src": "../shots/s06.webp", "thumb": "../shots/s06-s.webp", "cap": "Town and castle, built block by block"},
-  {"src": "../shots/s07.webp", "thumb": "../shots/s07-s.webp", "cap": "Someone's house goes up in flames at night"},
-  {"src": "../shots/s08.webp", "thumb": "../shots/s08-s.webp", "cap": "Caught red-handed: locked in the pillory"},
-  {"src": "../shots/s09.webp", "thumb": "../shots/s09-s.webp", "cap": "Sentenced to a flogging on the bench"},
-  {"src": "../shots/s10.webp", "thumb": "../shots/s10-s.webp", "cap": "Dragged before the throne to face the lord"},
-  {"src": "../shots/s11.webp", "thumb": "../shots/s11-s.webp", "cap": "Every rat knows you—and remembers what you did"},
-  {"src": "../shots/s12.webp", "thumb": "../shots/s12-s.webp", "cap": "A night in the cage before morning court"},
-  {"src": "../shots/s13.webp", "thumb": "../shots/s13-s.webp", "cap": "Enterable interiors with functional furniture"},
+  {"src": "../shots/s01.webp", "thumb": "../shots/s01-s.webp", "cap": "Following behind your own shoulder through the streets"},
+  {"src": "../shots/s02.webp", "thumb": "../shots/s02-s.webp", "cap": "No two rats share the same face or clothes"},
+  {"src": "../shots/s03.webp", "thumb": "../shots/s03-s.webp", "cap": "A capital crime: beheaded in front of the whole town"},
+  {"src": "../shots/s04.webp", "thumb": "../shots/s04-s.webp", "cap": "Cutting open a belly on the slab and taking the organs out one by one"},
+  {"src": "../shots/s05.webp", "thumb": "../shots/s05-s.webp", "cap": "Holding up the severed head for the crowd to see"},
+  {"src": "../shots/s06.webp", "thumb": "../shots/s06-s.webp", "cap": "The town and castle, laid block by block"},
+  {"src": "../shots/s07.webp", "thumb": "../shots/s07-s.webp", "cap": "A house burning in the middle of the night"},
+  {"src": "../shots/s08.webp", "thumb": "../shots/s08-s.webp", "cap": "What happens when you get caught: locked in the pillory"},
+  {"src": "../shots/s09.webp", "thumb": "../shots/s09-s.webp", "cap": "Pinned to the bench for a flogging"},
+  {"src": "../shots/s10.webp", "thumb": "../shots/s10-s.webp", "cap": "Brought before the throne to be judged by the lord"},
+  {"src": "../shots/s11.webp", "thumb": "../shots/s11-s.webp", "cap": "Every rat knows your face and remembers what you did"},
+  {"src": "../shots/s12.webp", "thumb": "../shots/s12-s.webp", "cap": "Locked up for the night, tried in the morning"},
+  {"src": "../shots/s13.webp", "thumb": "../shots/s13-s.webp", "cap": "You can walk into every house, and every piece of furniture has a use"},
   {"src": "../shots/s14.webp", "thumb": "../shots/s14-s.webp", "cap": "A town that grows on its own"}
 ],
 DL={
@@ -163,18 +163,18 @@ DLD={
   "linux": {"label": "Linux Demo", "size": "~180 MB", "url": "https://github.com/2365836149-sketch/ratfolk-site/releases/latest/download/Ratfolk-Demo-Linux.zip", "pan": ""}
 },
 NEWS=[
-  {"date": "2026-12-21", "title": "Coin, Bloodlines, and Sleep", "items": [
-    ["Coin Actually Matters", "Poll taxes, land rent, and stall fees collected by guards now go straight into the castle treasury, which pays workers' wages and guards' salaries. Rob the treasury dry and public workshops halt while guards go unpaid. Can't pay your taxes? Your family pitches in—owe too much, and you're bound into the lord's service."],
-    ["Trade on Your Own Terms", "Any household with surplus grain or goods can haul them to an empty market stall, or trade door-to-door. The new barter screen handles buying and selling in one deal, calculating change and bag space for you. The town buys grain when it's cheap and releases stock when prices climb."],
-    ["Work the Lord's Fields", "Three broad fields now surround the medieval town, parceled into strips by household size. Harvest the wheat and pay your rent. After the cut, anyone can glean the leftover ears—even rats with no land and no coin can scrape a meal."],
-    ["Bloodlines", "Looks, size, strength, lifespan, and temperament are inherited half from each parent. Littermates turn out differently, and traits from grandparents can skip a generation and resurface. Strong rats are clumsy with fine work—nobody gets to be good at everything. Rats even have preferences when picking a mate."],
-    ["Four Stages of Life", "Child, youth, prime, and elder. Physical decline only sets in during old age—slower feet, weaker swings—with most rats living forty-odd days. Naturally long-lived rats also grow up more slowly."],
-    ["Sleep & Stamina", "No more passing out on a fixed bedtime. The longer you stay awake and the harder you work, the sleepier you get, shaped by each rat's own body clock—early birds and night owls alike. Rats finish their current errand before turning in; pushing through exhaustion slows you down and weakens your swings until you collapse where you stand. Check the Stamina bar in the top-left corner."],
-    ["Also New", "Era-themed UI that stays out of the way; several new tutorial hints; well-trodden paths wear into real roads; you can now add a back room onto your house."]
+  {"date": "2026-12-21", "title": "Money, Bloodlines, and Daily Rhythm", "items": [
+    ["Money Has a Use", "Head tax, land rent, and market stall fees collected by guards now go into the public treasury in the castle, which pays wages to working rats and pay to the guards. Steal the treasury empty and public workshops stop while guards go unpaid. If you fall short on tax, your household pools its coins to cover it; owe too much and you are sold into the lord's service."],
+    ["Buy and Sell Yourself", "Any household with spare grain or goods can carry it to an empty market stall to sell, or knock on doors to strike a deal. The new trade panel lets you buy and sell in a single deal, working out the change and free bag slots for you. Public granaries buy grain when it is cheap and release it when prices rise."],
+    ["Farming the Lord's Land", "Three open fields now border a medieval town, split by the lord into narrow strips according to how many mouths each household feeds. Reap the wheat and pay your share as rent. Anyone can glean loose ears left on harvested ground, so even rats without land or coin can find a meal."],
+    ["Bloodlines", "Face, build, strength, lifespan, and temper come half from the father and half from the mother. Brothers and sisters from the same litter turn out different, and a grandparent's look can resurface a generation later. Strong rats have clumsy paws; no rat is good at everything. Rats also have their own tastes in faces when choosing a mate."],
+    ["Four Stages of Life", "Childhood, youth, prime, and old age. Constitution only begins to fall in old age, slowing your step and weakening your arms, with most rats living forty-odd days. Rats born long-lived also take longer to grow up."],
+    ["Sleep and Alertness", "Rats no longer drop asleep at a fixed hour. The longer you stay awake and the heavier the work, the sleepier you grow, and each rat has its own body clock, with early sleepers and night owls alike. A rat finishes the errand in its paws before going to bed; push past exhaustion and your walk slows and your blows weaken until you collapse on the spot. Watch the Alertness bar in the top-left corner to see how drowsy you are."],
+    ["Also in This Build", "The interface changes its look with each era and stays clear of the view; a few more starter hints were added; walking the same route wears a path into the ground; houses can add a back room."]
   ]},
-  {"date": "2026-12-16", "title": "Playable Demo Is Out", "items": [
-    ["Demo Build", "Starts in the Medieval era and runs for 7 in-game days—download this if you just want a quick taste."],
-    ["Smoother Camera", "Switching to cutscenes, spectating another rat, or taking over as your heir now glides smoothly instead of snapping."]
+  {"date": "2026-12-16", "title": "Demo Build Released", "items": [
+    ["Demo", "Only opens the Medieval start and runs for 7 days. Download this if you want to see whether the game is to your taste first."],
+    ["Smoother Camera", "Entering cutscenes, following another rat, or passing into your heir now glides smoothly instead of jumping in one cut."]
   ]}
 ],
 TILES=[
@@ -182,16 +182,16 @@ TILES=[
   {"id": "c-657b183", "n": "NPC Daily Life", "im": "fit_rat_tenant1"},
   {"id": "c-f62e320", "n": "Crime & Law", "im": "pub_stocks"},
   {"id": "c-5336db5", "n": "Building & Towns", "im": "b_keep"},
-  {"id": "c-7a4c4af", "n": "Wild Resources", "im": "res_Bush0"},
+  {"id": "c-7a4c4af", "n": "Wild Resources", "im": "g_res_Bush0"},
   {"id": "c-a3f497b", "n": "Coin & Livelihood", "im": "item_Coin0"},
   {"id": "c-44a3d9a", "n": "Weapons", "im": "item_Greatsword0"},
   {"id": "c-e51e7c0", "n": "Clothing & Armor", "im": "wear_bascinet"},
   {"id": "c-20dce2c", "n": "Tools", "im": "item_IronPick0"},
   {"id": "c-99e7b5b", "n": "Food & Medicine", "im": "item_Honey0"},
   {"id": "c-da0b5bf", "n": "Rat Meat & Organs", "im": "item_Heart0"},
-  {"id": "c-600ef49", "n": "Furniture", "im": "furn_Throne"}
+  {"id": "c-600ef49", "n": "Furniture", "im": "s_fu_throne"}
 ],
-WIKI="../wiki.html";
+WIKI="wiki.html";
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 $('gal').innerHTML=SHOTS.map((s,i)=>`<button data-i="${i}"><div class="pic"><img loading="lazy" src="${i>1?s.thumb:s.src}" alt=""></div><span>${esc(s.cap)}</span></button>`).join('');
 const big=$('big');
@@ -200,52 +200,52 @@ big.onclick=e=>{if(e.target.tagName!=='IMG')big.close()};
 const dl=p=>`<dl>${p.items.map(([h,t])=>`<div><dt>${esc(h)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>`;
 $('posts').innerHTML=NEWS.map((p,i)=>i?`<details class="post"><summary><h3>${esc(p.title)}</h3><time>${esc(p.date)}</time></summary>${dl(p)}</details>`:`<article class="post"><div><h3>${esc(p.title)}</h3><time>${esc(p.date)}</time></div>${dl(p)}</article>`).join('');
 const HOW={
-win:`<ol><li>Extract the entire folder (don't pull out just the .exe), then double-click <b>Ratfolk.exe</b>.</li><li>If Windows SmartScreen pops up ("Windows protected your PC"), click <b>More info</b> → <b>Run anyway</b>.</li></ol>`,
-mac:`<ol><li>Unzip and drag <b>鼠人</b> (Ratfolk) into your <b>Applications</b> folder.</li><li>macOS 15+: Double-click once to trigger the warning, then open <b>System Settings → Privacy &amp; Security</b>, scroll to the bottom, and click <b>Open Anyway</b>.</li><li>macOS 14 and earlier: Right-click the app → <b>Open</b> → <b>Open</b>.</li><li>Still blocked? Open Terminal, run <code>xattr -cr /Applications/鼠人.app</code>, then double-click again.</li><li>macOS blocks it only because the game isn't Apple-notarized yet—it's not a virus.</li></ol>`,
-linux:`<ol><li>Extract the archive, open a terminal in that folder, and run <code>chmod +x Ratfolk.x86_64 && ./Ratfolk.x86_64</code>.</li><li>Requires a Vulkan-capable GPU.</li></ol>`};
+win:`<ol><li>Unzip the whole folder (do not pull out just the .exe), then double-click <b>Ratfolk.exe</b>.</li><li>If Windows SmartScreen pops up ("Windows protected your PC"), click <b>More info</b>, then <b>Run anyway</b>.</li></ol>`,
+mac:`<ol><li>Unzip and drag <b>鼠人</b> into <b>Applications</b>.</li><li>macOS 15 and later: double-click once, then open <b>System Settings → Privacy &amp; Security</b>, scroll to the bottom, and click <b>Open Anyway</b>.</li><li>macOS 14 and earlier: right-click the app → <b>Open</b> → <b>Open</b>.</li><li>If it still refuses: open Terminal, paste <code>xattr -cr /Applications/鼠人.app</code>, press Return, and double-click again.</li><li>macOS blocks it because we have not paid for an Apple signature yet, not because it is malware.</li></ol>`,
+linux:`<ol><li>Unzip, open a terminal in the folder, and run <code>chmod +x Ratfolk.x86_64 && ./Ratfolk.x86_64</code>.</li><li>Requires a graphics card with Vulkan support.</li></ol>`};
 $('dl').innerHTML=Object.entries(DL).map(([k,d])=>`<div><h3>${esc(d.label)}</h3><a class="btn" href="${esc(d.url)}">Download Full Build<small>${esc(d.size)}, zip</small></a>${DLD[k]?`<a class="btn line demo" href="${esc(DLD[k].url)}">Download Demo</a>`:''}${d.pan?`<a href="${esc(d.pan)}">Mirror Download</a>`:''}${HOW[k]||''}</div>`).join('');
 $('tiles').innerHTML=TILES.map(t=>`<a href="${WIKI}#${t.id}"><div class="pic"><img loading="lazy" src="../img/${t.im}.webp" alt=""></div>${esc(t.n)}</a>`).join('');
+const sw=$('lang-sw');if(sw){const sync=()=>{sw.href=sw.dataset.to+location.hash};sync();addEventListener('hashchange',sync);sw.addEventListener('click',sync);sw.addEventListener('pointerdown',sync)}
 }
 </script>
 <script type="module">
-// Interactive 3D rat lineup: translates rats.js Chinese lines into English without modifying rats.js
+// Interactive 3D rat lineup: translates all rats.js Chinese lines and canvas label into English without modifying rats.js
 const box=document.getElementById('stage'),say=document.getElementById('say');
 const WHO={'戴兜帽的佃农':'the hooded tenant','戴绿帽的市民':'the townsrat in the green cap','佃农':'the tenant','市民':'the townsrat','卫兵':'the guard','领主':'the lord','贵族':'the noble','商人':'the merchant'};
 const HAT={'王冠':'crown','头盔':'helmet','草帽':'straw hat','兜帽':'hood','帽子':'hat'};
 const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
 const trWho=s=>WHO[s]||s;
-const trList=s=>s.split('、').map(trWho).join(', ');
 const EXACT={
-  '点一下是揍，按住能拎起来扔。它们都记仇。':'Click to punch, hold to pick one up and throw it. They all hold grudges.',
+  '点一下是揍，按住能拎起来扔。它们都记仇。':'Click to hit one, or hold to pick it up and throw it. They all hold grudges.',
   '卫兵：按住它！':'Guard: Hold it down!',
-  '全镇：按住它！':'The whole town: Grab it!',
-  '你被按住了。':"You're pinned.",
+  '全镇：按住它！':'The whole town: Pin it down!',
+  '你被按住了。':'They pinned you down.',
   '关三天。':'Three days in the cage.',
-  '放你出来了。它们可没忘。':"You're out. They haven't forgotten.",
-  '全镇都还记着你的仇。':'The whole town still holds a grudge.'
+  '放你出来了。它们可没忘。':'You are out. They have not forgotten.',
+  '全镇都还记着你的仇。':'The whole town still holds a grudge against you.'
 };
 function trSay(t){
   if(!t)return '';
   if(EXACT[t])return EXACT[t];
   let m;
-  if((m=t.match(/^(.+?)都躺下了你还打，(\d+) 笔了。$/)))return `${cap(trWho(m[1]))} is already down and you're still hitting—that's ${m[2]} counts.`;
-  if((m=t.match(/^(.+?)的(王冠|头盔|草帽|兜帽|帽子)飞了。$/)))return `Knocked ${trWho(m[1])}'s ${HAT[m[2]]||m[2]} right off.`;
-  if((m=t.match(/^(.+?)又被撂倒了，(\d+) 笔都记着。$/)))return `Floored ${trWho(m[1])} again—all ${m[2]} counts noted.`;
-  if((m=t.match(/^(.+?)被你撂倒了。$/)))return `You floored ${trWho(m[1])}.`;
-  if((m=t.match(/^(.+?)记住你了。$/)))return `${cap(trWho(m[1]))} is going to remember that.`;
+  if((m=t.match(/^(.+?)都躺下了你还打，(\d+) 笔了。$/)))return `${cap(trWho(m[1]))} is already on the ground and you are still swinging. That makes ${m[2]} counts.`;
+  if((m=t.match(/^(.+?)的(王冠|头盔|草帽|兜帽|帽子)飞了。$/)))return `Knocked ${trWho(m[1])}'s ${HAT[m[2]]||m[2]} off.`;
+  if((m=t.match(/^(.+?)又被撂倒了，(\d+) 笔都记着。$/)))return `Knocked ${trWho(m[1])} down again. All ${m[2]} counts are remembered.`;
+  if((m=t.match(/^(.+?)被你撂倒了。$/)))return `You knocked ${trWho(m[1])} down.`;
+  if((m=t.match(/^(.+?)记住你了。$/)))return `${cap(trWho(m[1]))} will remember your face.`;
   if((m=t.match(/^(.+?)：又是你。$/)))return `${cap(trWho(m[1]))}: You again.`;
-  if((m=t.match(/^(.+?)被你拎起来了。$/)))return `Picked up ${trWho(m[1])}.`;
-  if((m=t.match(/^(.+?)飞出去了。$/)))return `Sent ${trWho(m[1])} flying.`;
-  if((m=t.match(/^(.+?)撞倒了(.+?)。$/)))return `${cap(trWho(m[1]))} bowled straight into ${trWho(m[2])}.`;
-  if((m=t.match(/^一下撂倒 (\d+) 只。$/)))return `${m[1]} down in one throw.`;
-  if((m=t.match(/^(.+?)等还记着你上回干的事。$/)))return `${cap(trList(m[1]))} and others still remember what you pulled last time.`;
-  if((m=t.match(/^(.+?)还记着你上回干的事。$/)))return `${cap(trList(m[1]))} still remembers what you pulled last time.`;
+  if((m=t.match(/^(.+?)被你拎起来了。$/)))return `Picked ${trWho(m[1])} up.`;
+  if((m=t.match(/^(.+?)飞出去了。$/)))return `Threw ${trWho(m[1])} across the ground.`;
+  if((m=t.match(/^(.+?)撞倒了(.+?)。$/)))return `${cap(trWho(m[1]))} crashed into ${trWho(m[2])}.`;
+  if((m=t.match(/^一下撂倒 (\d+) 只。$/)))return `Knocked ${m[1]} down in one throw.`;
+  if((m=t.match(/^(.+?)和另外 (\d+) 只还记着你上回干的事。$/)))return `${cap(trWho(m[1]))} and ${m[2]} ${m[2]==='1'?'other':'others'} still remember what you did last time.`;
+  if((m=t.match(/^(.+?)还记着你上回干的事。$/)))return `${cap(trWho(m[1]))} still remembers what you did last time.`;
   return t;
 }
 new MutationObserver(()=>{
   const j=box.querySelector('.jail');
   if(j&&EXACT[j.textContent])j.textContent=EXACT[j.textContent];
 }).observe(box,{childList:true,subtree:true,characterData:true});
-const go=async()=>{if(navigator.connection?.saveData)return;try{const m=await import('../rats.js?v=5b4dfd43');box.shu=await m.start(box,{url:'../rats.bin?v=5b4dfd43',say:t=>{say.textContent='';void say.offsetWidth;say.textContent=trSay(t)}})}catch(e){console.warn('3D rats failed to load',e)}};
+const go=async()=>{if(navigator.connection?.saveData)return;try{const m=await import('../rats.js?v=5b4dfd43');box.shu=await m.start(box,{url:'../rats.bin?v=5b4dfd43',say:t=>{say.textContent='';void say.offsetWidth;say.textContent=trSay(t)}});box.shu?.cv?.setAttribute('aria-label','Nine rats standing in a row. Click to hit one, hold to pick it up and throw it.')}catch(e){console.warn('3D rats failed to load',e)}};
 if(document.readyState==='complete')go();else addEventListener('load',go);
 </script></body></html>
